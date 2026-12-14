@@ -889,6 +889,14 @@ function generateCommonHTML(currentNoteId = null) {
       .sidebar.closed {
         transform: translateX(-100%);
       }
+      @media (min-width: 769px) {
+        [data-sidebar="closed"] .sidebar {
+          transform: translateX(-100%);
+        }
+        [data-sidebar="closed"] main {
+          margin-left: 0;
+        }
+      }
       
       .folder-section {
         margin-bottom: 1rem;
@@ -1020,13 +1028,24 @@ function generateCommonHTML(currentNoteId = null) {
         const sidebar = document.getElementById('sidebar');
         const main = document.getElementById('main');
         const overlay = document.querySelector('.overlay');
-        
-        sidebar.classList.toggle('closed');
-        main.classList.toggle('expanded');
-        
+
         if (window.innerWidth <= 768) {
           sidebar.classList.toggle('open');
           overlay.classList.toggle('show');
+          return;
+        }
+
+        const root = document.documentElement;
+        const willClose = root.getAttribute('data-sidebar') !== 'closed'
+          && !sidebar.classList.contains('closed');
+        sidebar.classList.toggle('closed', willClose);
+        main.classList.toggle('expanded', willClose);
+        if (willClose) {
+          root.setAttribute('data-sidebar', 'closed');
+          localStorage.setItem('sidebar', 'closed');
+        } else {
+          root.removeAttribute('data-sidebar');
+          localStorage.setItem('sidebar', 'open');
         }
       }
       
@@ -1246,6 +1265,9 @@ notes.forEach(note => {
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       const theme = savedTheme || (prefersDark ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
+      if (localStorage.getItem('sidebar') === 'closed') {
+        document.documentElement.setAttribute('data-sidebar', 'closed');
+      }
     })();
   </script>
   <style>
@@ -1301,6 +1323,7 @@ notes.forEach(note => {
       gap: 1.5rem;
       color: var(--text-secondary);
       font-size: 0.875rem;
+      margin-bottom: 1.75rem;
     }
     .meta-item {
       display: flex;
@@ -1420,29 +1443,29 @@ notes.forEach(note => {
       border-top: 1px solid var(--border-primary);
       margin: 1.5rem 0;
     }
-    .related { 
-      margin-top: 3rem; 
-      padding-top: 1.5rem; 
-      border-top: 1px solid var(--border-primary); 
+    .related {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-primary);
     }
-    .related h2 { 
-      font-size: 1.1rem; 
+    .related h2 {
+      font-size: 1rem;
       color: var(--text-secondary);
       margin-top: 0;
-      margin-bottom: 1rem;
+      margin-bottom: 0.75rem;
     }
     .related-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 1rem;
-      margin-bottom: 2rem;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 0.625rem;
+      margin-bottom: 1.5rem;
     }
     .related-card {
       display: block;
       background: var(--bg-secondary);
       border: 1px solid var(--border-primary);
       border-radius: 2px;
-      padding: 1rem;
+      padding: 0.625rem 0.75rem;
       transition: border-color 0.2s, background-color 0.2s;
       text-decoration: none;
     }
@@ -1453,34 +1476,36 @@ notes.forEach(note => {
     }
     .related-card-title {
       font-weight: 600;
+      font-size: 0.875rem;
+      line-height: 1.45;
       color: var(--text-primary);
       display: block;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.3rem;
       text-decoration: none;
     }
     .related-card:hover .related-card-title {
       color: var(--accent-primary);
     }
     .related-card-snippet {
-      font-size: 0.8125rem;
+      font-size: 0.75rem;
       color: var(--text-secondary);
-      line-height: 1.4;
+      line-height: 1.45;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
     .hub-section {
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
     }
     .hub-title {
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.9375rem;
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--text-secondary);
-      margin-bottom: 1rem;
+      margin-bottom: 0.625rem;
     }
     .hub-title svg {
       opacity: 0.5;
@@ -1608,6 +1633,9 @@ notes.forEach(note => {
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       const theme = savedTheme || (prefersDark ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
+      if (localStorage.getItem('sidebar') === 'closed') {
+        document.documentElement.setAttribute('data-sidebar', 'closed');
+      }
     })();
   </script>
   <style>
