@@ -1603,12 +1603,21 @@ notes.forEach(note => {
       padding-bottom: 1rem;
     }
     .related-card-thumbnail {
-      width: 64px;
-      height: 64px;
+      width: 76px;
+      align-self: stretch;
       flex-shrink: 0;
       object-fit: cover;
-      border-radius: 2px;
-      border: 1px solid var(--border-primary);
+      margin: -0.625rem -0.75rem -0.625rem 0;
+      border-radius: 0 2px 2px 0;
+    }
+    .related-card-title {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .related-card.has-thumbnail .related-card-title {
+      -webkit-line-clamp: 2;
     }
     .related-direction {
       position: absolute;
@@ -1696,7 +1705,7 @@ notes.forEach(note => {
             <h2>Direct References (${directRefs.length})</h2>
             <div class="related-grid">
               ${directRefs.map(({ note: n, direction }) => `
-                <a href="${n.id}.html" class="related-card">
+                <a href="${n.id}.html" class="related-card${getThumbnail(n.content) ? ' has-thumbnail' : ' '}">
                   <div class="related-card-text${direction !== 'out' ? ' has-direction' : ''}">
                     <div class="related-card-title">${escapeHtml(n.title)}</div>
                     <div class="related-card-snippet">${escapeHtml(
@@ -1722,7 +1731,7 @@ notes.forEach(note => {
                 </div>
                 <div class="related-grid">
                   ${connections.map(n => `
-                    <a href="${n.id}.html" class="related-card">
+                    <a href="${n.id}.html" class="related-card${getThumbnail(n.content) ? ' has-thumbnail' : ' '}">
                       <div class="related-card-text">
                         <div class="related-card-title">${escapeHtml(n.title)}</div>
                         <div class="related-card-snippet">${escapeHtml(getSnippet(n.content))}</div>
