@@ -1,4 +1,45 @@
 import fs from 'fs';
+import sanitizeHtml from 'sanitize-html';
+
+// Notes may contain raw HTML (including iframe embeds) and it should render
+// in Rhizonote preview and here alike. Sanitizing strips scripts, event
+// handlers and javascript: URLs while keeping ordinary markup.
+// Keep this policy in sync with utils/sanitize.ts in morvra/rhizonote.
+function sanitizeNoteHtml(html) {
+  return sanitizeHtml(html, {
+    allowedTags: sanitizeHtml.defaults.allowedTags.concat([
+      'iframe', 'details', 'summary', 'img', 'input', 'ruby', 'rt', 'rp',
+      'figure', 'figcaption', 'video', 'audio', 'source',
+    ]),
+    allowedAttributes: {
+      '*': ['class', 'style', 'id', 'title'],
+      a: ['href', 'target', 'rel'],
+      img: ['src', 'alt', 'width', 'height', 'loading'],
+      iframe: ['src', 'width', 'height', 'allow', 'allowfullscreen', 'frameborder', 'loading'],
+      details: ['open'],
+      input: ['type', 'checked', 'disabled'],
+      td: ['align', 'colspan', 'rowspan'],
+      th: ['align', 'colspan', 'rowspan'],
+      ol: ['start'],
+      source: ['src', 'type'],
+      video: ['src', 'controls', 'width', 'height', 'poster'],
+      audio: ['src', 'controls'],
+    },
+    allowedSchemes: ['http', 'https', 'mailto'],
+    allowedSchemesByTag: {
+      img: ['http', 'https', 'data'],
+      iframe: ['http', 'https'],
+    },
+  });
+}
+
+function escapeHtml(text) {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
 function renderMarkdownToHTML(content, allNotes) {
   // コードブロックを一時退避
@@ -16,12 +57,6 @@ function renderMarkdownToHTML(content, allNotes) {
     inlineCodes.push(code);
     return `__INLINE_CODE_${index}__`;
   });
-
-  // エスケープ
-  html = html
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
 
   // 見出し
   html = html
@@ -71,12 +106,12 @@ function renderMarkdownToHTML(content, allNotes) {
     }
 
     // 引用の処理
-    if (line.startsWith('&gt; ')) {
+    if (line.startsWith('> ')) {
       if (!inBlockquote) {
         inBlockquote = true;
         blockquoteBuffer = [];
       }
-      blockquoteBuffer.push(line.substring(5));
+      blockquoteBuffer.push(line.substring(2));
       continue;
     } else if (inBlockquote) {
       processedLines.push(`<blockquote>${blockquoteBuffer.join('<br>')}</blockquote>`);
@@ -120,20 +155,20 @@ function renderMarkdownToHTML(content, allNotes) {
 
   // コードブロックを復元
   codeBlocks.forEach((code, index) => {
-    html = html.replace(`__CODE_BLOCK_${index}__`, 
-      `<pre><code>${code}</code></pre>`);
+    html = html.replace(`__CODE_BLOCK_${index}__`,
+      `<pre><code>${escapeHtml(code)}</code></pre>`);
   });
 
   // インラインコードを復元
   inlineCodes.forEach((code, index) => {
-    html = html.replace(`__INLINE_CODE_${index}__`, 
-      `<code>${code}</code>`);
+    html = html.replace(`__INLINE_CODE_${index}__`,
+      `<code>${escapeHtml(code)}</code>`);
   });
 
   // 改行
   html = html.replace(/\n/g, '<br>');
 
-  return html;
+  return sanitizeNoteHtml(html);
 }
 
 function renderTable(lines) {
@@ -961,12 +996,12 @@ function generateCommonHTML(currentNoteId = null) {
       }
     `,
     scripts: `
-      const allNoteIds = ${JSON.stringify(notes.map(n => n.id))};
+      const allNoteIds = ${JSON.stringify(notes.map(n => n.id)).replace(/</g, '\\u003c')};
       const allNotes = ${JSON.stringify(notes.map(n => ({
         id: n.id,
         title: n.title,
         content: n.content
-      })))};
+      }))).replace(/</g, '\\u003c')};
       
       function toggleTheme() {
         const currentTheme = document.documentElement.getAttribute('data-theme');
