@@ -165,8 +165,15 @@ function renderMarkdownToHTML(content, allNotes) {
       `<code>${escapeHtml(code)}</code>`);
   });
 
-  // 改行
-  html = html.replace(/\n/g, '<br>');
+  // 改行: 通常テキストではそのまま改行する（1つで改行、空行の数だけ空く）。
+  // 見出し・リスト・引用などのブロック要素の前後の改行は落として、
+  // 余白はCSSのマージンで付ける（エディタで見た感じに寄せる）。
+  const blockTags = 'h[1-6]|ul|ol|li|blockquote|pre|table|thead|tbody|tr|hr|div|figure|figcaption|details|summary|img|iframe|video';
+  html = html
+    .replace(new RegExp(`\\n+(</?(?:${blockTags})\\b[^>]*>)`, 'g'), '$1')
+    .replace(new RegExp(`(</?(?:${blockTags})\\b[^>]*>)\\n+`, 'g'), '$1')
+    .replace(/^\n+|\n+$/g, '')
+    .replace(/\n/g, '<br>');
 
   return sanitizeNoteHtml(html);
 }
@@ -1290,7 +1297,6 @@ notes.forEach(note => {
     }
     .wiki-link {
       color: var(--accent-primary);
-      font-weight: 600;
       text-decoration: none;
       border-bottom: 1px dashed var(--accent-secondary);
     }
@@ -1336,13 +1342,20 @@ notes.forEach(note => {
       opacity: 0.7;
       margin-top: 2px;
     }
-    h2 { 
-      margin-top: 2rem;
+    h2 {
+      margin: 1.75rem 0 0.5rem;
       color: var(--text-primary);
+      line-height: 1.45;
     }
     h3 {
-      margin-top: 1.5rem;
+      margin: 1.4rem 0 0.4rem;
       color: var(--text-primary);
+      line-height: 1.45;
+    }
+    h4, h5, h6 {
+      margin: 1.1rem 0 0.35rem;
+      color: var(--text-primary);
+      line-height: 1.45;
     }
     blockquote {
       border-left: 3px solid var(--accent-secondary);
@@ -1372,10 +1385,11 @@ notes.forEach(note => {
       padding: 0;
     }
     img {
+      display: block;
       max-width: 100%;
       height: auto;
-      border-radius: 8px;
-      margin: 1rem 0;
+      border-radius: 4px;
+      margin: 0.5rem 0;
     }
     table {
       border-collapse: collapse;
@@ -1396,7 +1410,7 @@ notes.forEach(note => {
       color: var(--text-primary);
     }
     ul, ol {
-      margin: 0;
+      margin: 0.4rem 0;
       padding-left: 1.6rem;
     }
     .content ul:not(.task-list) {
