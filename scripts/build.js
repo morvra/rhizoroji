@@ -470,25 +470,19 @@ function buildSite() {
   
   // ファビコンSVGを生成
   const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <style>
-    @media (prefers-color-scheme: dark) {
-      .tea-cup { fill: #f1f5f9; }
-      .steam { stroke: #cbd5e1; }
-    }
-    @media (prefers-color-scheme: light) {
-      .tea-cup { fill: #1f2937; }
-      .steam { stroke: #6b7280; }
-    }
-  </style>
-  <!-- 茶碗 -->
-  <path class="tea-cup" d="M16 32 C16 32 18 44 20 48 C22 52 26 54 32 54 C38 54 42 52 44 48 C46 44 48 32 48 32 L16 32 Z"/>
-  <ellipse class="tea-cup" cx="32" cy="32" rx="16" ry="4"/>
   <!-- 湯気 -->
-  <path class="steam" fill="none" stroke-width="2" stroke-linecap="round" d="M24 28 Q22 24 24 20"/>
-  <path class="steam" fill="none" stroke-width="2" stroke-linecap="round" d="M32 26 Q30 22 32 18"/>
-  <path class="steam" fill="none" stroke-width="2" stroke-linecap="round" d="M40 28 Q38 24 40 20"/>
+  <path fill="none" stroke="#96c188" stroke-width="3" stroke-linecap="round" d="M24 16 Q21 11 24 6"/>
+  <path fill="none" stroke="#96c188" stroke-width="3" stroke-linecap="round" d="M38 16 Q35 11 38 6"/>
+  <!-- 茶碗 -->
+  <path fill="#4c7036" d="M8 26 L56 26 C56 26 54 44 46 51 C41 55 23 55 18 51 C10 44 8 26 8 26 Z"/>
+  <!-- 抹茶の表面 -->
+  <ellipse cx="32" cy="26" rx="24" ry="5" fill="#96c188"/>
+  <!-- 泡の渦 -->
+  <path fill="none" stroke="#eef5e4" stroke-width="2.4" stroke-linecap="round" d="M20 26 Q26 22.5 33 25 Q39 27 44 25"/>
+  <!-- 高台 -->
+  <path fill="#3a5829" d="M24 55 L40 55 L38 59 L26 59 Z"/>
 </svg>`;
-  
+
   fs.writeFileSync('public/favicon.svg', faviconSvg);
   
   // フォルダ構造を構築
@@ -610,40 +604,44 @@ function generateCommonHTML(currentNoteId = null) {
     `,
     styles: `
       :root {
-        --bg-primary: #f9fafb;
-        --bg-secondary: white;
-        --bg-tertiary: #f3f4f6;
-        --text-primary: #1f2937;
-        --text-secondary: #6b7280;
-        --text-tertiary: #9ca3af;
-        --border-primary: #e5e7eb;
-        --border-secondary: #d1d5db;
-        --accent-primary: #4f46e5;
-        --accent-secondary: #7c3aed;
-        --link-color: #60a5fa;
-        --shadow-sm: rgba(0,0,0,0.05);
-        --shadow-md: rgba(0,0,0,0.1);
-        --code-bg: #1f2937;
-        --code-text: #e5e7eb;
-        --overlay-bg: rgba(0, 0, 0, 0.5);
+        /* 和紙と抹茶 */
+        --bg-primary: #faf6ec;
+        --bg-secondary: #fffdf6;
+        --bg-tertiary: #f1ead6;
+        --text-primary: #2f3527;
+        --text-secondary: #5f6a55;
+        --text-tertiary: #97a18a;
+        --border-primary: #e3dcc6;
+        --border-secondary: #cfc5a6;
+        --accent-primary: #4c7036;
+        --accent-secondary: #96c188;
+        --accent-soft: rgba(150, 193, 136, 0.28);
+        --link-color: #4c7036;
+        --shadow-sm: rgba(76, 90, 54, 0.08);
+        --shadow-md: rgba(76, 90, 54, 0.16);
+        --code-bg: #2e4023;
+        --code-text: #e8f0dc;
+        --overlay-bg: rgba(47, 53, 39, 0.45);
       }
       
       [data-theme="dark"] {
-        --bg-primary: #0f172a;
-        --bg-secondary: #1e293b;
-        --bg-tertiary: #334155;
-        --text-primary: #f1f5f9;
-        --text-secondary: #cbd5e1;
-        --text-tertiary: #94a3b8;
-        --border-primary: #334155;
-        --border-secondary: #475569;
-        --accent-primary: #818cf8;
-        --accent-secondary: #a78bfa;
-        --link-color: #60a5fa;
+        /* 夜の茶室 */
+        --bg-primary: #1a2016;
+        --bg-secondary: #232b1d;
+        --bg-tertiary: #2c3624;
+        --text-primary: #ece7d8;
+        --text-secondary: #b9c2a8;
+        --text-tertiary: #84916f;
+        --border-primary: #39442d;
+        --border-secondary: #4c5a3a;
+        --accent-primary: #96c188;
+        --accent-secondary: #b5d6a4;
+        --accent-soft: rgba(150, 193, 136, 0.2);
+        --link-color: #b5d6a4;
         --shadow-sm: rgba(0,0,0,0.3);
         --shadow-md: rgba(0,0,0,0.5);
-        --code-bg: #0f172a;
-        --code-text: #cbd5e1;
+        --code-bg: #141a10;
+        --code-text: #d9e6c8;
         --overlay-bg: rgba(0, 0, 0, 0.7);
       }
       
@@ -654,10 +652,16 @@ function generateCommonHTML(currentNoteId = null) {
         transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
       }
       body {
-        font-family: system-ui, -apple-system, sans-serif;
-        background: var(--bg-primary);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+        background-color: var(--bg-primary);
+        /* 和紙の質感: 微細な繊維ノイズ */
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45 0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
         color: var(--text-primary);
         scrollbar-gutter: stable;
+        line-height: 1.75;
+      }
+      [data-theme="dark"] body {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.85 0 0 0 0 0.88 0 0 0 0 0.7 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
       }
       
       /* スクロールバーのスタイル統一 */
@@ -688,7 +692,6 @@ function generateCommonHTML(currentNoteId = null) {
         position: sticky;
         top: 0;
         z-index: 100;
-        box-shadow: 0 1px 3px var(--shadow-sm);
       }
       .header-content {
         max-width: 1400px;
@@ -700,7 +703,8 @@ function generateCommonHTML(currentNoteId = null) {
       .site-title {
         font-size: 1.5rem;
         font-weight: 700;
-        color: var(--text-primary);
+        letter-spacing: 0.04em;
+        color: var(--accent-primary);
         text-decoration: none;
       }
       .site-title:hover {
@@ -858,13 +862,9 @@ function generateCommonHTML(currentNoteId = null) {
         line-height: 1.4;
       }
       .search-result-highlight {
-        background: #fef3c7;
-        font-weight: 500;
-        color: #92400e;
-      }
-      [data-theme="dark"] .search-result-highlight {
-        background: #713f12;
-        color: #fef3c7;
+        background: var(--accent-soft);
+        font-weight: 600;
+        color: var(--accent-primary);
       }
       .search-no-results {
         padding: 2rem;
@@ -947,13 +947,14 @@ function generateCommonHTML(currentNoteId = null) {
       }
       .folder-notes a:hover {
         text-decoration: none;
-        background: var(--bg-tertiary);
+        background: var(--accent-soft);
         color: var(--text-primary);
       }
       .folder-notes a.active {
-        background: var(--bg-tertiary);
+        background: var(--accent-soft);
         color: var(--accent-primary);
         font-weight: 600;
+        box-shadow: inset 3px 0 0 var(--accent-primary);
       }
       
       /* メインコンテンツ */
@@ -1251,30 +1252,50 @@ notes.forEach(note => {
     ${common.styles}
     
     .article-container {
-      max-width: 800px;
+      max-width: 760px;
       margin: 0 auto;
-      background: var(--bg-secondary);
-      padding: 2rem;
-      border-radius: 0.5rem;
-      box-shadow: 0 1px 3px var(--shadow-sm);
+      padding: 2rem 1rem 3rem;
     }
-    a { 
-      color: var(--link-color); 
-      text-decoration: none; 
+    a {
+      color: var(--link-color);
+      text-decoration: underline;
+      text-decoration-color: var(--accent-secondary);
+      text-underline-offset: 3px;
     }
-    a:hover { 
-      text-decoration: underline; 
+    a:hover {
+      text-decoration-color: var(--accent-primary);
+      background: var(--accent-soft);
     }
     .wiki-link {
-      color: var(--accent-secondary);
-      font-weight: 500;
+      color: var(--accent-primary);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dashed var(--accent-secondary);
     }
-    h1 { 
-      border-bottom: 2px solid var(--border-primary); 
+    .wiki-link:hover {
+      background: var(--accent-soft);
+      border-bottom-style: solid;
+    }
+    h1 {
+      border-bottom: 2px solid var(--accent-secondary);
       padding-bottom: 0.5rem;
       margin-bottom: 0.5rem;
       color: var(--text-primary);
+      line-height: 1.4;
     }
+    .content h1::before,
+    .content h2::before,
+    .content h3::before,
+    .content h4::before {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      color: var(--accent-secondary);
+      font-weight: 400;
+      margin-right: 0.35em;
+    }
+    .content h1::before { content: "#"; }
+    .content h2::before { content: "##"; }
+    .content h3::before { content: "###"; }
+    .content h4::before { content: "####"; }
     .meta {
       display: flex;
       gap: 1.5rem;
@@ -1301,13 +1322,10 @@ notes.forEach(note => {
       color: var(--text-primary);
     }
     blockquote {
-      border-left: 4px solid var(--border-secondary);
-      padding-left: 1rem;
-      margin: 0;
+      border-left: 3px solid var(--accent-secondary);
+      margin: 0.75rem 0;
       color: var(--text-secondary);
-      background: var(--bg-tertiary);
-      padding: 0.75rem 1rem;
-      border-radius: 0 4px 4px 0;
+      padding: 0.25rem 1rem;
     }
     code {
       background: var(--bg-tertiary);
@@ -1356,7 +1374,26 @@ notes.forEach(note => {
     }
     ul, ol {
       margin: 0;
-      padding-left: 2rem;
+      padding-left: 1.6rem;
+    }
+    .content ul:not(.task-list) {
+      list-style: none;
+      padding-left: 1.2rem;
+    }
+    .content ul:not(.task-list) > li {
+      position: relative;
+    }
+    .content ul:not(.task-list) > li::before {
+      content: "-";
+      position: absolute;
+      left: -1.2rem;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      color: var(--accent-primary);
+      font-weight: 700;
+    }
+    .content ol > li::marker {
+      color: var(--accent-primary);
+      font-weight: 600;
     }
     ul ul, ol ol, ul ol, ol ul {
       margin: 0.25rem 0;
@@ -1404,14 +1441,13 @@ notes.forEach(note => {
       display: block;
       background: var(--bg-secondary);
       border: 1px solid var(--border-primary);
-      border-radius: 0.5rem;
+      border-radius: 2px;
       padding: 1rem;
-      transition: all 0.2s;
+      transition: border-color 0.2s, background-color 0.2s;
       text-decoration: none;
     }
     .related-card:hover {
       background: var(--bg-secondary);
-      box-shadow: 0 2px 8px var(--shadow-sm);
       border-color: var(--accent-primary);
       text-decoration: none;
     }
@@ -1450,7 +1486,7 @@ notes.forEach(note => {
       opacity: 0.5;
     }
     .hub-title a {
-      color: var(--accent-secondary);
+      color: var(--accent-primary);
       text-decoration: none;
     }
     .hub-title a:hover {
@@ -1594,16 +1630,15 @@ notes.forEach(note => {
     .card {
       background: var(--bg-secondary);
       border: 1px solid var(--border-primary);
-      border-radius: 0.75rem;
+      border-radius: 2px;
       overflow: hidden;
-      transition: box-shadow 0.2s, border-color 0.2s;
+      transition: border-color 0.2s;
       display: flex;
       flex-direction: column;
       height: 220px;
       text-decoration: none;
     }
     .card:hover {
-      box-shadow: 0 4px 12px var(--shadow-md);
       border-color: var(--accent-primary);
     }
     .card-thumbnail {
