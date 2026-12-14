@@ -139,6 +139,7 @@ function renderMarkdownToHTML(content, allNotes) {
   html = processNestedLists(html);
 
   // Markdown リンクと画像（URLリンク化の前に処理）
+  html = html.replace(/\[!\[([^\]]*)\]\(([^)]+)\)\]\(([^)]+)\)/g, '<a href="$3" target="_blank" rel="noopener"><img src="$2" alt="$1"></a>');
   html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1">');
   html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 
@@ -171,6 +172,13 @@ function renderMarkdownToHTML(content, allNotes) {
   // - 空行が2つ以上続く分は、段落の間に <br> を足して空きを保つ
   // - 見出し・リスト・引用などのブロック要素の前後の改行は落として、
   //   余白はCSSのマージンで付ける（エディタで見た感じに寄せる）
+  // リンク付き画像は段落化で <a> と <img> に割れないよう退避する
+  const linkedImages = [];
+  html = html.replace(/<a href="[^"]*"[^>]*><img [^>]*><\/a>/g, (m) => {
+    linkedImages.push(m);
+    return `__LINKED_IMG_${linkedImages.length - 1}__`;
+  });
+
   const blockTags = 'h[1-6]|ul|ol|li|blockquote|pre|table|thead|tbody|tr|hr|div|figure|figcaption|details|summary|img|iframe|video|p';
   // 空行なしでリスト・画像に続くテキストは説明文（lead-in）として印を付ける
   html = html.replace(/([^\n])\n(<(?:ul|ol|img)\b)/g, '$1<!--lead-in-->$2');
@@ -212,6 +220,10 @@ function renderMarkdownToHTML(content, allNotes) {
   const tail = html.slice(lastIndex);
   result += depth === 0 ? paragraphize(tail) : tail;
   html = result;
+
+  linkedImages.forEach((img, index) => {
+    html = html.replace(`__LINKED_IMG_${index}__`, img);
+  });
 
   return sanitizeNoteHtml(html);
 }
