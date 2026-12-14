@@ -1603,12 +1603,19 @@ notes.forEach(note => {
       padding-bottom: 1rem;
     }
     .related-card-thumbnail {
+      position: absolute;
+      top: 0;
+      right: 0;
       width: 76px;
-      align-self: stretch;
-      flex-shrink: 0;
+      height: 100%;
       object-fit: cover;
-      margin: -0.625rem -0.75rem -0.625rem 0;
       border-radius: 0 2px 2px 0;
+    }
+    .related-card.has-thumbnail .related-card-text {
+      padding-right: 84px;
+    }
+    .related-card.has-thumbnail .related-card-snippet {
+      -webkit-line-clamp: 2;
     }
     .related-card-title {
       display: -webkit-box;
