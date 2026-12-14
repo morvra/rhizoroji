@@ -1747,15 +1747,8 @@ notes.forEach(note => {
           ${directRefs.length > 0 ? `
             <h2>Direct References (${directRefs.length})</h2>
             <div class="related-grid">
-              ${directRefs.slice(0, RELATED_LIMIT).map(directCard).join('')}
+              ${directRefs.map(directCard).join('')}
             </div>
-            ${directRefs.length > RELATED_LIMIT ? `
-            <details class="related-more">
-              <summary>すべて表示（あと${directRefs.length - RELATED_LIMIT}件）</summary>
-              <div class="related-grid">
-                ${directRefs.slice(RELATED_LIMIT).map(directCard).join('')}
-              </div>
-            </details>` : ''}
           ` : ''}
           
           ${relatedNotes.twoHop.size > 0 ? `
