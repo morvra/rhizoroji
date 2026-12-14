@@ -1309,6 +1309,12 @@ function getMentionSnippet(content, target) {
     .trim();
 }
 
+// サムネイル抽出（本文の最初の画像）
+function getThumbnail(content) {
+  const match = content.match(/!\[.*?\]\((.*?)\)/);
+  return match ? match[1] : null;
+}
+
 // ノート生成部分を修正
 notes.forEach(note => {
   const relatedNotes = findRelatedNotes(note, notes);
@@ -1554,7 +1560,8 @@ notes.forEach(note => {
     }
     .related-card {
       position: relative;
-      display: block;
+      display: flex;
+      gap: 0.5rem;
       background: var(--bg-secondary);
       border: 1px solid var(--border-primary);
       border-radius: 2px;
@@ -1588,9 +1595,24 @@ notes.forEach(note => {
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+    .related-card-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .related-card-text.has-direction {
+      padding-bottom: 1rem;
+    }
+    .related-card-thumbnail {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 1px solid var(--border-primary);
+    }
     .related-direction {
       position: absolute;
-      right: 0.45rem;
+      left: 0.45rem;
       bottom: 0.4rem;
       color: var(--text-tertiary);
       line-height: 0;
@@ -1675,10 +1697,13 @@ notes.forEach(note => {
             <div class="related-grid">
               ${directRefs.map(({ note: n, direction }) => `
                 <a href="${n.id}.html" class="related-card">
-                  <div class="related-card-title">${escapeHtml(n.title)}</div>
-                  <div class="related-card-snippet">${escapeHtml(
-                    (direction !== 'out' ? getMentionSnippet(n.content, note.title) : null) || getSnippet(n.content)
-                  )}</div>
+                  <div class="related-card-text${direction !== 'out' ? ' has-direction' : ''}">
+                    <div class="related-card-title">${escapeHtml(n.title)}</div>
+                    <div class="related-card-snippet">${escapeHtml(
+                      (direction !== 'out' ? getMentionSnippet(n.content, note.title) : null) || getSnippet(n.content)
+                    )}</div>
+                  </div>
+                  ${getThumbnail(n.content) ? `<img class="related-card-thumbnail" src="${escapeHtml(getThumbnail(n.content))}" alt="" loading="lazy">` : ''}
                   ${directionIcon(direction)}
                 </a>
               `).join('')}
@@ -1698,8 +1723,11 @@ notes.forEach(note => {
                 <div class="related-grid">
                   ${connections.map(n => `
                     <a href="${n.id}.html" class="related-card">
-                      <div class="related-card-title">${escapeHtml(n.title)}</div>
-                      <div class="related-card-snippet">${escapeHtml(getSnippet(n.content))}</div>
+                      <div class="related-card-text">
+                        <div class="related-card-title">${escapeHtml(n.title)}</div>
+                        <div class="related-card-snippet">${escapeHtml(getSnippet(n.content))}</div>
+                      </div>
+                      ${getThumbnail(n.content) ? `<img class="related-card-thumbnail" src="${escapeHtml(getThumbnail(n.content))}" alt="" loading="lazy">` : ''}
                     </a>
                   `).join('')}
                 </div>
@@ -1725,12 +1753,6 @@ notes.forEach(note => {
   const sortedNotes = [...notes].sort((a, b) => (b.metadata?.updated || 0) - (a.metadata?.updated || 0));
 
   const { folders: folderList, rootNotes } = buildFolderStructure(notes);
-
-  // サムネイル抽出関数
-  function getThumbnail(content) {
-    const match = content.match(/!\[.*?\]\((.*?)\)/);
-    return match ? match[1] : null;
-  }
 
   // トップページ用の共通部品を取得
   const commonIndex = generateCommonHTML(null);
