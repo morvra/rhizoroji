@@ -750,6 +750,7 @@ function generateCommonHTML(currentNoteId = null) {
       }
       .site-title:hover {
         text-decoration: none;
+        background: none;
       }
       .menu-button {
         background: none;
