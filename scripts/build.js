@@ -172,6 +172,8 @@ function renderMarkdownToHTML(content, allNotes) {
   // - 見出し・リスト・引用などのブロック要素の前後の改行は落として、
   //   余白はCSSのマージンで付ける（エディタで見た感じに寄せる）
   const blockTags = 'h[1-6]|ul|ol|li|blockquote|pre|table|thead|tbody|tr|hr|div|figure|figcaption|details|summary|img|iframe|video|p';
+  // 空行なしでリスト・画像に続くテキストは説明文（lead-in）として印を付ける
+  html = html.replace(/([^\n])\n(<(?:ul|ol|img)\b)/g, '$1<!--lead-in-->$2');
   html = html
     .replace(new RegExp(`\\n+(</?(?:${blockTags})\\b[^>]*>)`, 'g'), '$1')
     .replace(new RegExp(`(</?(?:${blockTags})\\b[^>]*>)\\n+`, 'g'), '$1')
@@ -184,9 +186,11 @@ function renderMarkdownToHTML(content, allNotes) {
       const extra = chunk.length - 2;
       return extra > 0 ? '<br>'.repeat(extra) : '';
     }
-    const trimmed = chunk.replace(/^\n+|\n+$/g, '');
+    let trimmed = chunk.replace(/^\n+|\n+$/g, '');
     if (!trimmed.trim()) return '';
-    return `<p>${trimmed.replace(/\n/g, '<br>')}</p>`;
+    const isLeadIn = trimmed.endsWith('<!--lead-in-->');
+    if (isLeadIn) trimmed = trimmed.slice(0, -'<!--lead-in-->'.length);
+    return `<p${isLeadIn ? ' class="lead-in"' : ''}>${trimmed.replace(/\n/g, '<br>')}</p>`;
   }).join('');
 
   const blockTagRe = new RegExp(`</?(?:${blockTags})\\b[^>]*>`, 'g');
@@ -546,10 +550,12 @@ function buildSite() {
       }
     });
     
-    // フォルダをアルファベット順にソート
+    // フォルダはアルファベット順、ノートは更新日の新しい順
+    const byUpdatedDesc = (a, b) => (b.metadata?.updated || 0) - (a.metadata?.updated || 0);
     const sortedFolders = Array.from(folders.entries())
       .sort((a, b) => a[0].localeCompare(b[0]))
-      .map(([name, notes]) => ({ name, notes }));
+      .map(([name, notes]) => ({ name, notes: notes.sort(byUpdatedDesc) }));
+    rootNotes.sort(byUpdatedDesc);
     
     return { folders: sortedFolders, rootNotes };
   }
@@ -1358,6 +1364,14 @@ notes.forEach(note => {
     .content p {
       margin: 0 0 1em;
     }
+    .content p.lead-in {
+      margin-bottom: 0.25em;
+    }
+    .content p.lead-in + ul,
+    .content p.lead-in + ol,
+    .content p.lead-in + img {
+      margin-top: 0;
+    }
     .content h1::before { content: "#"; }
     .content h2::before { content: "##"; }
     .content h3::before { content: "###"; }
@@ -1658,8 +1672,8 @@ notes.forEach(note => {
   fs.writeFileSync(`public/${note.id}.html`, html);
 });
   
-  // 作成日で降順ソート
-  const sortedNotes = [...notes].sort((a, b) => b.metadata.created - a.metadata.created);
+  // 更新日で降順ソート
+  const sortedNotes = [...notes].sort((a, b) => (b.metadata?.updated || 0) - (a.metadata?.updated || 0));
 
   const { folders: folderList, rootNotes } = buildFolderStructure(notes);
 
