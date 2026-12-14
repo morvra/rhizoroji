@@ -1561,6 +1561,8 @@ notes.forEach(note => {
     .related-card {
       position: relative;
       display: flex;
+      height: 6.25rem;
+      overflow: hidden;
       gap: 0.5rem;
       background: var(--bg-secondary);
       border: 1px solid var(--border-primary);
