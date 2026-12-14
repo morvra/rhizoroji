@@ -1638,6 +1638,18 @@ notes.forEach(note => {
     .hub-section {
       margin-bottom: 1.5rem;
     }
+    .related-more {
+      margin-top: 0.5rem;
+    }
+    .related-more summary {
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .related-more .related-grid {
+      margin-top: 0.625rem;
+    }
     .hub-title {
       display: flex;
       align-items: center;
@@ -1708,12 +1720,7 @@ notes.forEach(note => {
           ? '<span class="related-direction" title="Mutual link"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-4 4 4 4"/><path d="M4 11h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>'
           : '';
 
-        return `
-        <div class="related">
-          ${directRefs.length > 0 ? `
-            <h2>Direct References (${directRefs.length})</h2>
-            <div class="related-grid">
-              ${directRefs.map(({ note: n, direction }) => `
+        const directCard = ({ note: n, direction }) => `
                 <a href="${n.id}.html" class="related-card${getThumbnail(n.content) ? ' has-thumbnail' : ' '}">
                   <div class="related-card-text${direction !== 'out' ? ' has-direction' : ''}">
                     <div class="related-card-title">${escapeHtml(n.title)}</div>
@@ -1724,8 +1731,31 @@ notes.forEach(note => {
                   ${getThumbnail(n.content) ? `<img class="related-card-thumbnail" src="${escapeHtml(getThumbnail(n.content))}" alt="" loading="lazy">` : ''}
                   ${directionIcon(direction)}
                 </a>
-              `).join('')}
+              `;
+        const hubCard = (n) => `
+                    <a href="${n.id}.html" class="related-card${getThumbnail(n.content) ? ' has-thumbnail' : ' '}">
+                      <div class="related-card-text">
+                        <div class="related-card-title">${escapeHtml(n.title)}</div>
+                        <div class="related-card-snippet">${escapeHtml(getSnippet(n.content))}</div>
+                      </div>
+                      ${getThumbnail(n.content) ? `<img class="related-card-thumbnail" src="${escapeHtml(getThumbnail(n.content))}" alt="" loading="lazy">` : ''}
+                    </a>
+                  `;
+        const RELATED_LIMIT = 12;
+        return `
+        <div class="related">
+          ${directRefs.length > 0 ? `
+            <h2>Direct References (${directRefs.length})</h2>
+            <div class="related-grid">
+              ${directRefs.slice(0, RELATED_LIMIT).map(directCard).join('')}
             </div>
+            ${directRefs.length > RELATED_LIMIT ? `
+            <details class="related-more">
+              <summary>すべて表示（あと${directRefs.length - RELATED_LIMIT}件）</summary>
+              <div class="related-grid">
+                ${directRefs.slice(RELATED_LIMIT).map(directCard).join('')}
+              </div>
+            </details>` : ''}
           ` : ''}
           
           ${relatedNotes.twoHop.size > 0 ? `
@@ -1739,16 +1769,15 @@ notes.forEach(note => {
                   <a href="${hub.id}.html">${hub.title}</a>
                 </div>
                 <div class="related-grid">
-                  ${connections.map(n => `
-                    <a href="${n.id}.html" class="related-card${getThumbnail(n.content) ? ' has-thumbnail' : ' '}">
-                      <div class="related-card-text">
-                        <div class="related-card-title">${escapeHtml(n.title)}</div>
-                        <div class="related-card-snippet">${escapeHtml(getSnippet(n.content))}</div>
-                      </div>
-                      ${getThumbnail(n.content) ? `<img class="related-card-thumbnail" src="${escapeHtml(getThumbnail(n.content))}" alt="" loading="lazy">` : ''}
-                    </a>
-                  `).join('')}
+                  ${connections.slice(0, RELATED_LIMIT).map(hubCard).join('')}
                 </div>
+                ${connections.length > RELATED_LIMIT ? `
+                <details class="related-more">
+                  <summary>すべて表示（あと${connections.length - RELATED_LIMIT}件）</summary>
+                  <div class="related-grid">
+                    ${connections.slice(RELATED_LIMIT).map(hubCard).join('')}
+                  </div>
+                </details>` : ''}
               </div>
             `).join('')}
           ` : ''}
