@@ -443,7 +443,8 @@ function findRelatedNotes(note, allNotes) {
   const directNotes = [
     ...result.outgoing.filter(n => !n.isGhost),
     ...result.backlinks
-  ];
+  ].filter((n, i, self) => i === self.findIndex(s2 => s2.id === n.id));
+  const assignedIds = new Set();
   
   directNotes.forEach(directNote => {
     const relatedViaThis = [];
@@ -481,10 +482,11 @@ function findRelatedNotes(note, allNotes) {
       }
     });
     
-    // 重複削除
-    const uniqueRelated = relatedViaThis.filter((n, i, self) => 
-      i === self.findIndex(s => s.title === n.title)
+    // 重複削除（他グループに出たものは出さない。最初のグループだけ）
+    const uniqueRelated = relatedViaThis.filter((n, i, self) =>
+      i === self.findIndex(s => s.title === n.title) && !assignedIds.has(n.id)
     );
+    uniqueRelated.forEach(n => assignedIds.add(n.id));
     
     if (uniqueRelated.length > 0) {
       result.twoHop.set(directNote, uniqueRelated);
@@ -1283,6 +1285,18 @@ function getSnippet(content) {
     .slice(0, 120);
 }
 
+// 言及箇所のスニペット（バックリンク／相互リンク用。対象タイトルへの [[リンク]] の前後）
+function getMentionSnippet(content, target) {
+  const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const match = content.match(new RegExp(`(.{0,40}\\[\\[${escaped}\\]\\].{0,40})`, 'i'));
+  if (!match) return null;
+  return match[1]
+    .replace(/!\[.*?\]\(.*?\)/g, '')
+    .replace(/\[\[(.*?)\]\]/g, '$1')
+    .replace(/\n+/g, ' ')
+    .trim();
+}
+
 // ノート生成部分を修正
 notes.forEach(note => {
   const relatedNotes = findRelatedNotes(note, notes);
@@ -1522,11 +1536,12 @@ notes.forEach(note => {
     }
     .related-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
       gap: 0.625rem;
       margin-bottom: 1.5rem;
     }
     .related-card {
+      position: relative;
       display: block;
       background: var(--bg-secondary);
       border: 1px solid var(--border-primary);
@@ -1542,8 +1557,8 @@ notes.forEach(note => {
     }
     .related-card-title {
       font-weight: 600;
-      font-size: 0.875rem;
-      line-height: 1.45;
+      font-size: 0.8125rem;
+      line-height: 1.4;
       color: var(--text-primary);
       display: block;
       margin-bottom: 0.3rem;
@@ -1553,13 +1568,20 @@ notes.forEach(note => {
       color: var(--accent-primary);
     }
     .related-card-snippet {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--text-secondary);
       line-height: 1.45;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
+    }
+    .related-direction {
+      position: absolute;
+      right: 0.45rem;
+      bottom: 0.4rem;
+      color: var(--text-tertiary);
+      line-height: 0;
     }
     .hub-section {
       margin-bottom: 1.5rem;
@@ -1619,18 +1641,33 @@ notes.forEach(note => {
         
         if (!hasRelated) return '';
         
+        const backlinkIds = new Set(relatedNotes.backlinks.map(n => n.id));
+        const outgoingIds = new Set(relatedNotes.outgoing.map(n => n.id));
         const directRefs = [...relatedNotes.outgoing, ...relatedNotes.backlinks]
-          .filter((n, i, self) => i === self.findIndex(s => s.title === n.title));
-        
+          .filter((n, i, self) => i === self.findIndex(s2 => s2.title === n.title))
+          .map(n => ({
+            note: n,
+            direction: outgoingIds.has(n.id) && backlinkIds.has(n.id) ? 'mutual'
+              : backlinkIds.has(n.id) ? 'in' : 'out',
+          }));
+        const directionIcon = (direction) => direction === 'in'
+          ? '<span class="related-direction" title="Backlink"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7 7 17"/><path d="M16 17H7V8"/></svg></span>'
+          : direction === 'mutual'
+          ? '<span class="related-direction" title="Mutual link"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-4 4 4 4"/><path d="M4 11h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>'
+          : '';
+
         return `
         <div class="related">
           ${directRefs.length > 0 ? `
-            <h2>Direct References</h2>
+            <h2>Direct References (${directRefs.length})</h2>
             <div class="related-grid">
-              ${directRefs.map(n => `
+              ${directRefs.map(({ note: n, direction }) => `
                 <a href="${n.id}.html" class="related-card">
-                  <div class="related-card-title">${n.title}</div>
-                  <div class="related-card-snippet">${getSnippet(n.content)}</div>
+                  <div class="related-card-title">${escapeHtml(n.title)}</div>
+                  <div class="related-card-snippet">${escapeHtml(
+                    (direction !== 'out' ? getMentionSnippet(n.content, note.title) : null) || getSnippet(n.content)
+                  )}</div>
+                  ${directionIcon(direction)}
                 </a>
               `).join('')}
             </div>
@@ -1649,8 +1686,8 @@ notes.forEach(note => {
                 <div class="related-grid">
                   ${connections.map(n => `
                     <a href="${n.id}.html" class="related-card">
-                      <div class="related-card-title">${n.title}</div>
-                      <div class="related-card-snippet">${getSnippet(n.content)}</div>
+                      <div class="related-card-title">${escapeHtml(n.title)}</div>
+                      <div class="related-card-snippet">${escapeHtml(getSnippet(n.content))}</div>
                     </a>
                   `).join('')}
                 </div>
