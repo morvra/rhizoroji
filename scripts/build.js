@@ -165,15 +165,49 @@ function renderMarkdownToHTML(content, allNotes) {
       `<code>${escapeHtml(code)}</code>`);
   });
 
-  // 改行: 通常テキストではそのまま改行する（1つで改行、空行の数だけ空く）。
-  // 見出し・リスト・引用などのブロック要素の前後の改行は落として、
-  // 余白はCSSのマージンで付ける（エディタで見た感じに寄せる）。
-  const blockTags = 'h[1-6]|ul|ol|li|blockquote|pre|table|thead|tbody|tr|hr|div|figure|figcaption|details|summary|img|iframe|video';
+  // 段落と改行:
+  // - 空行で区切られた通常テキストは <p> 段落にする
+  // - 段落内の単独改行は <br> でそのまま改行する
+  // - 空行が2つ以上続く分は、段落の間に <br> を足して空きを保つ
+  // - 見出し・リスト・引用などのブロック要素の前後の改行は落として、
+  //   余白はCSSのマージンで付ける（エディタで見た感じに寄せる）
+  const blockTags = 'h[1-6]|ul|ol|li|blockquote|pre|table|thead|tbody|tr|hr|div|figure|figcaption|details|summary|img|iframe|video|p';
   html = html
     .replace(new RegExp(`\\n+(</?(?:${blockTags})\\b[^>]*>)`, 'g'), '$1')
     .replace(new RegExp(`(</?(?:${blockTags})\\b[^>]*>)\\n+`, 'g'), '$1')
-    .replace(/^\n+|\n+$/g, '')
-    .replace(/\n/g, '<br>');
+    .replace(/^\n+|\n+$/g, '');
+
+  // ブロック要素の外にある通常テキストだけを段落化する（入れ子は深さで追跡）
+  const paragraphize = (text) => text.split(/(\n{2,})/).map((chunk, i) => {
+    if (i % 2 === 1) {
+      // 空行の区切り: 2つ目以降の空行ぶんだけ <br> を足す
+      const extra = chunk.length - 2;
+      return extra > 0 ? '<br>'.repeat(extra) : '';
+    }
+    const trimmed = chunk.replace(/^\n+|\n+$/g, '');
+    if (!trimmed.trim()) return '';
+    return `<p>${trimmed.replace(/\n/g, '<br>')}</p>`;
+  }).join('');
+
+  const blockTagRe = new RegExp(`</?(?:${blockTags})\\b[^>]*>`, 'g');
+  let result = '';
+  let depth = 0;
+  let lastIndex = 0;
+  let match;
+  while ((match = blockTagRe.exec(html)) !== null) {
+    const textBefore = html.slice(lastIndex, match.index);
+    result += depth === 0 ? paragraphize(textBefore) : textBefore;
+    const tag = match[0];
+    const isClosing = tag.startsWith('</');
+    const isVoid = /^<(hr|img)\b/.test(tag) || tag.endsWith('/>');
+    if (!isVoid) depth += isClosing ? -1 : 1;
+    if (depth < 0) depth = 0;
+    result += tag;
+    lastIndex = match.index + tag.length;
+  }
+  const tail = html.slice(lastIndex);
+  result += depth === 0 ? paragraphize(tail) : tail;
+  html = result;
 
   return sanitizeNoteHtml(html);
 }
@@ -1319,6 +1353,9 @@ notes.forEach(note => {
       color: var(--accent-secondary);
       font-weight: 400;
       margin-right: 0.35em;
+    }
+    .content p {
+      margin: 0 0 1em;
     }
     .content h1::before { content: "#"; }
     .content h2::before { content: "##"; }
