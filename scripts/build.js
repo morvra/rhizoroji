@@ -517,19 +517,20 @@ function findRelatedNotes(note, allNotes) {
     return set;
   };
   const ghostCandidates = new Set();
-  [note, ...directNotes].forEach(n => {
-    linksOf(n).forEach(link => {
-      if (link !== note.title && !existingTitles.has(link)) ghostCandidates.add(link);
-    });
+  linksOf(note).forEach(link => {
+    if (link !== note.title && !existingTitles.has(link)) ghostCandidates.add(link);
   });
   const ghostGroups = [];
   ghostCandidates.forEach(ghostTitle => {
     const linking = allNotes.filter(n => n.id !== note.id && linksOf(n).has(ghostTitle));
     const total = linking.length + (linksOf(note).has(ghostTitle) ? 1 : 0);
     if (total < 2 || linking.length === 0) return;
-    const nonDirect = linking.filter(n => !directIds.has(n.id) && !assignedIds.has(n.id));
-    const cards = (nonDirect.length > 0 ? nonDirect : linking)
+    // 同じノートは関連リンク全体で1回だけ出す
+    const cards = linking
+      .filter(n => !directIds.has(n.id) && !assignedIds.has(n.id))
       .sort((a, b) => (b.metadata?.updated || 0) - (a.metadata?.updated || 0));
+    if (cards.length === 0) return;
+    cards.forEach(n => assignedIds.add(n.id));
     ghostGroups.push({ title: ghostTitle, cards, total });
   });
   ghostGroups
@@ -1713,7 +1714,7 @@ notes.forEach(note => {
       font-size: 0.875rem;
       font-weight: 600;
       color: var(--text-secondary);
-      margin-bottom: 0.625rem;
+      margin-bottom: 0.25rem;
     }
     .hub-title svg {
       opacity: 0.5;
