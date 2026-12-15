@@ -504,7 +504,40 @@ function findRelatedNotes(note, allNotes) {
       result.twoHop.set(directNote, uniqueRelated);
     }
   });
-  
+
+  // 実在しないリンク先（ゴースト）でも、複数の公開ノートから
+  // リンクされていれば Related via の見出しとして出す。
+  // 例: AとBが[[X]]を共有していたら、Aのページに via X でBが出る。
+  const existingTitles = new Set(allNotes.map(n => n.title));
+  const linksOf = (n) => {
+    const set = new Set();
+    const re = /\[\[(.*?)\]\]/g;
+    let m;
+    while ((m = re.exec(n.content)) !== null) set.add(m[1]);
+    return set;
+  };
+  const ghostCandidates = new Set();
+  [note, ...directNotes].forEach(n => {
+    linksOf(n).forEach(link => {
+      if (link !== note.title && !existingTitles.has(link)) ghostCandidates.add(link);
+    });
+  });
+  const ghostGroups = [];
+  ghostCandidates.forEach(ghostTitle => {
+    const linking = allNotes.filter(n => n.id !== note.id && linksOf(n).has(ghostTitle));
+    const total = linking.length + (linksOf(note).has(ghostTitle) ? 1 : 0);
+    if (total < 2 || linking.length === 0) return;
+    const nonDirect = linking.filter(n => !directIds.has(n.id) && !assignedIds.has(n.id));
+    const cards = (nonDirect.length > 0 ? nonDirect : linking)
+      .sort((a, b) => (b.metadata?.updated || 0) - (a.metadata?.updated || 0));
+    ghostGroups.push({ title: ghostTitle, cards, total });
+  });
+  ghostGroups
+    .sort((a, b) => b.total - a.total || a.title.localeCompare(b.title))
+    .forEach(g => {
+      result.twoHop.set({ id: null, title: g.title, isGhost: true }, g.cards);
+    });
+
   return result;
 }
 
@@ -1782,7 +1815,7 @@ notes.forEach(note => {
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
                     <path d="M8 3v10M3 8h10M5 5l6 6M11 5l-6 6"/>
                   </svg>
-                  <a href="${hub.id}.html">${hub.title}</a>
+                  ${hub.id ? `<a href="${hub.id}.html">${escapeHtml(hub.title)}</a>` : `<span>${escapeHtml(hub.title)}</span>`}
                 </div>
                 <div class="related-grid">
                   ${connections.slice(0, RELATED_LIMIT).map(hubCard).join('')}
