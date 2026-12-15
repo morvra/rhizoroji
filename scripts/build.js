@@ -44,7 +44,14 @@ function escapeHtml(text) {
 function renderMarkdownToHTML(content, allNotes) {
   // コードブロックを一時退避
   const codeBlocks = [];
-  let html = content.replace(/```([\s\S]*?)```/g, (match, code) => {
+  // The fence's language tag (```ts) is metadata, not code: drop it,
+  // matching Rhizonote's Reading view.
+  let html = content.replace(/```[^\n`]*\n([\s\S]*?)```/g, (match, code) => {
+    const index = codeBlocks.length;
+    codeBlocks.push(code.replace(/\n$/, ''));
+    return `__CODE_BLOCK_${index}__`;
+  });
+  html = html.replace(/```([\s\S]*?)```/g, (match, code) => {
     const index = codeBlocks.length;
     codeBlocks.push(code);
     return `__CODE_BLOCK_${index}__`;
