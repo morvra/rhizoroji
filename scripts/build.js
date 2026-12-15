@@ -1645,6 +1645,8 @@ notes.forEach(note => {
       display: block;
       margin-bottom: 0.3rem;
       text-decoration: none;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
     .related-card:hover .related-card-title {
       color: var(--accent-primary);
