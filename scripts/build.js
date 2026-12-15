@@ -1668,6 +1668,7 @@ notes.forEach(note => {
     .related-card-thumbnail {
       position: absolute;
       top: 0;
+      margin: 0;
       right: 0;
       width: 76px;
       height: 100%;
@@ -1695,6 +1696,11 @@ notes.forEach(note => {
       bottom: 0.4rem;
       color: var(--text-tertiary);
       line-height: 0;
+    }
+    @media (max-width: 768px) {
+      .related-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
     .hub-section {
       margin-bottom: 1.5rem;
@@ -1956,7 +1962,7 @@ notes.forEach(note => {
       transition: border-color 0.2s;
       display: flex;
       flex-direction: column;
-      height: 220px;
+      height: 200px;
       text-decoration: none;
     }
     .card:hover {
@@ -1972,6 +1978,7 @@ notes.forEach(note => {
     .card-thumbnail img {
       width: 100%;
       height: 100%;
+      margin: 0;
       object-fit: cover;
       opacity: 0.9;
       transition: opacity 0.2s;
@@ -2022,15 +2029,17 @@ notes.forEach(note => {
       -webkit-line-clamp: 2;
     }
     .card.no-thumbnail {
-      height: auto;
-      min-height: 180px;
+      height: 200px;
     }
     
     /* レスポンシブ（カードグリッド） */
     @media (max-width: 768px) {
       .cards-grid {
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-        gap: 1rem;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+      }
+      .card, .card.no-thumbnail {
+        height: 176px;
       }
     }
   </style>
@@ -2052,16 +2061,16 @@ notes.forEach(note => {
         
         return `
           <a href="${note.id}.html" class="card ${thumbnail ? 'has-thumbnail' : 'no-thumbnail'}">
-            ${thumbnail ? `
-              <div class="card-thumbnail">
-                <img src="${thumbnail}" alt="${note.title}" loading="lazy">
-              </div>
-            ` : ''}
             <div class="card-body">
               <div class="card-title">${note.title}</div>
               <div class="card-snippet">${snippet || '<em style="opacity: 0.5;">No content</em>'}</div>
               <div class="card-date">${new Date(note.metadata?.created || 0).toLocaleDateString('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '-')}</div>
             </div>
+            ${thumbnail ? `
+              <div class="card-thumbnail">
+                <img src="${thumbnail}" alt="${note.title}" loading="lazy">
+              </div>
+            ` : ''}
           </a>
         `;
       }).join('')}
