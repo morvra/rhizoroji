@@ -1315,6 +1315,23 @@ function getThumbnail(content) {
   return match ? match[1] : null;
 }
 
+const SITE_URL = 'https://morvra.github.io/rhizoroji/';
+
+// meta description / OGP（本文スニペットとサムネから自動生成）
+function metaTags({ title, description, url, image, type }) {
+  const desc = (description || '').trim() || 'Rhizoroji';
+  const img = image && /^https?:\/\//.test(image) ? image : SITE_URL + 'favicon.svg';
+  return `
+  <meta name="description" content="${escapeHtml(desc)}">
+  <meta property="og:title" content="${escapeHtml(title)}">
+  <meta property="og:description" content="${escapeHtml(desc)}">
+  <meta property="og:type" content="${type}">
+  <meta property="og:url" content="${escapeHtml(url)}">
+  <meta property="og:image" content="${escapeHtml(img)}">
+  <meta property="og:site_name" content="Rhizoroji">
+  <meta name="twitter:card" content="summary">`;
+}
+
 // ノート生成部分を修正
 notes.forEach(note => {
   const relatedNotes = findRelatedNotes(note, notes);
@@ -1337,7 +1354,13 @@ notes.forEach(note => {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${note.title} - Rhizoroji</title>
+  <title>${escapeHtml(note.title)} - Rhizoroji</title>${metaTags({
+    title: note.title + ' - Rhizoroji',
+    description: getSnippet(note.content),
+    url: SITE_URL + note.id + '.html',
+    image: getThumbnail(note.content),
+    type: 'article',
+  })}
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>
     (function initTheme() {
@@ -1789,8 +1812,12 @@ notes.forEach(note => {
   fs.writeFileSync(`public/${note.id}.html`, html);
 });
   
-  // 更新日で降順ソート
-  const sortedNotes = [...notes].sort((a, b) => (b.metadata?.updated || 0) - (a.metadata?.updated || 0));
+  // Rhizorojiフォルダの Top ノートがトップページのコンテンツ
+  const topNote = notes.find(n => n.folderName === 'Rhizoroji' && n.title === 'Top') || null;
+  // ページ一覧は作成日の新しい順（Top自体は除く）
+  const sortedNotes = notes
+    .filter(n => !topNote || n.id !== topNote.id)
+    .sort((a, b) => (b.metadata?.created || 0) - (a.metadata?.created || 0));
 
   const { folders: folderList, rootNotes } = buildFolderStructure(notes);
 
@@ -1802,7 +1829,13 @@ notes.forEach(note => {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rhizoroji</title>
+  <title>Rhizoroji</title>${metaTags({
+    title: 'Rhizoroji',
+    description: topNote ? getSnippet(topNote.content) : '',
+    url: SITE_URL,
+    image: topNote ? getThumbnail(topNote.content) : null,
+    type: 'website',
+  })}
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>
     (function initTheme() {
@@ -1818,6 +1851,48 @@ notes.forEach(note => {
   <style>
     ${commonIndex.styles}
     
+    /* Topノートのコンテンツ */
+    .top-content {
+      max-width: 760px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+    .top-content p { margin: 0 0 1em; }
+    .top-content a {
+      color: var(--link-color);
+      text-decoration: underline;
+      text-decoration-color: var(--accent-secondary);
+      text-underline-offset: 3px;
+    }
+    .top-content a:hover {
+      text-decoration-color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+    .top-content .wiki-link {
+      color: var(--accent-primary);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--accent-secondary);
+    }
+    .top-content .wiki-link:hover {
+      background: var(--accent-soft);
+      border-bottom-style: solid;
+    }
+    .top-content ul:not(.task-list) {
+      list-style: none;
+      padding-left: 0;
+    }
+    .top-content ul:not(.task-list) > li::before {
+      content: "- ";
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      color: var(--accent-secondary);
+    }
+    .top-content img { max-width: 100%; }
+    .card-date {
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+      margin-top: auto;
+      padding-top: 0.5rem;
+    }
     /* ページタイトル */
     .page-header {
       margin-bottom: 2rem;
@@ -1924,6 +1999,7 @@ notes.forEach(note => {
   ${commonIndex.sidebar}
 
   <main id="main">
+    ${topNote ? `<div class="top-content content">${renderMarkdownToHTML(topNote.content, notes)}</div>` : ''}
     <div class="page-header">
       <p>${sortedNotes.length} notes published</p>
     </div>
@@ -1943,6 +2019,7 @@ notes.forEach(note => {
             <div class="card-body">
               <div class="card-title">${note.title}</div>
               <div class="card-snippet">${snippet || '<em style="opacity: 0.5;">No content</em>'}</div>
+              <div class="card-date">${new Date(note.metadata?.created || 0).toLocaleDateString('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '-')}</div>
             </div>
           </a>
         `;
