@@ -1465,6 +1465,27 @@ notes.forEach(note => {
     .content p.lead-in + img {
       margin-top: 0;
     }
+    /* Headings and lists get a uniform 1rem above and below. The lead-in
+       rules above still win for a caption-like paragraph directly above a
+       list/image, so that pair stays tight. */
+    .content h1,
+    .content h2,
+    .content h3,
+    .content h4,
+    .content h5,
+    .content h6 {
+      margin: 1rem 0;
+    }
+    .content ul,
+    .content ol {
+      margin: 1rem 0;
+    }
+    .content ul ul,
+    .content ol ol,
+    .content ul ol,
+    .content ol ul {
+      margin: 0.25rem 0;
+    }
     .content h1::before { content: "#"; }
     .content h2::before { content: "##"; }
     .content h3::before { content: "###"; }
