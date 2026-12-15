@@ -1701,7 +1701,7 @@ notes.forEach(note => {
     }
     @media (max-width: 768px) {
       .related-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
       }
     }
     .hub-section {
