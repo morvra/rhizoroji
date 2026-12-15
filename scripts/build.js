@@ -721,8 +721,8 @@ function generateCommonHTML(currentNoteId = null) {
         --link-color: #4c7036;
         --shadow-sm: rgba(76, 90, 54, 0.08);
         --shadow-md: rgba(76, 90, 54, 0.16);
-        --code-bg: #2e4023;
-        --code-text: #e8f0dc;
+        --code-bg: #f1ead6;
+        --code-text: #2f3527;
         --overlay-bg: rgba(47, 53, 39, 0.45);
       }
       
@@ -742,8 +742,8 @@ function generateCommonHTML(currentNoteId = null) {
         --link-color: #b5d6a4;
         --shadow-sm: rgba(0,0,0,0.3);
         --shadow-md: rgba(0,0,0,0.5);
-        --code-bg: #141a10;
-        --code-text: #d9e6c8;
+        --code-bg: #2c3624;
+        --code-text: #ece7d8;
         --overlay-bg: rgba(0, 0, 0, 0.7);
       }
       
@@ -1548,7 +1548,7 @@ notes.forEach(note => {
       background: var(--code-bg);
       color: var(--code-text);
       padding: 1rem;
-      border-radius: 8px;
+      border-radius: 0;
       overflow-x: auto;
       margin: 0.75rem 0;
     }
