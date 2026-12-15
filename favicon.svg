@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 湯気 -->
+  <path fill="none" stroke="#96c188" stroke-width="3" stroke-linecap="round" d="M24 16 Q21 11 24 6"/>
+  <path fill="none" stroke="#96c188" stroke-width="3" stroke-linecap="round" d="M38 16 Q35 11 38 6"/>
+  <!-- 茶碗 -->
+  <path fill="#4c7036" d="M8 26 L56 26 C56 26 54 44 46 51 C41 55 23 55 18 51 C10 44 8 26 8 26 Z"/>
+  <!-- 抹茶の表面 -->
+  <ellipse cx="32" cy="26" rx="24" ry="5" fill="#96c188"/>
+  <!-- 泡の渦 -->
+  <path fill="none" stroke="#eef5e4" stroke-width="2.4" stroke-linecap="round" d="M20 26 Q26 22.5 33 25 Q39 27 44 25"/>
+  <!-- 高台 -->
+  <path fill="#3a5829" d="M24 55 L40 55 L38 59 L26 59 Z"/>
+</svg>
