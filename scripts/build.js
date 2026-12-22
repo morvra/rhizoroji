@@ -1644,7 +1644,7 @@ notes.forEach(note => {
     }
     .related-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 0.625rem;
       margin-bottom: 1.5rem;
     }
