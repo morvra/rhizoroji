@@ -1446,6 +1446,7 @@ notes.forEach(note => {
       border-bottom-style: solid;
     }
     h1 {
+      font-size: 1.5rem;
       border-bottom: 2px solid var(--accent-secondary);
       padding-bottom: 0.5rem;
       margin-bottom: 0.5rem;
@@ -1992,7 +1993,7 @@ notes.forEach(note => {
       transition: border-color 0.2s;
       display: flex;
       flex-direction: column;
-      height: 200px;
+      min-height: 200px;
       text-decoration: none;
     }
     .card:hover {
@@ -2036,6 +2037,7 @@ notes.forEach(note => {
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       line-height: 1.4;
+      flex-shrink: 0;
       transition: color 0.2s;
       text-decoration: none;
       word-break: break-word;
@@ -2050,7 +2052,7 @@ notes.forEach(note => {
       overflow: hidden;
       text-overflow: ellipsis;
       display: -webkit-box;
-      -webkit-line-clamp: 5;
+      -webkit-line-clamp: 4;
       -webkit-box-orient: vertical;
       text-decoration: none;
       word-break: break-word;
@@ -2059,7 +2061,7 @@ notes.forEach(note => {
       -webkit-line-clamp: 2;
     }
     .card.no-thumbnail {
-      height: 200px;
+      min-height: 200px;
     }
     
     /* レスポンシブ（カードグリッド） */
@@ -2069,7 +2071,7 @@ notes.forEach(note => {
         gap: 0.75rem;
       }
       .card, .card.no-thumbnail {
-        height: 176px;
+        min-height: 176px;
       }
     }
   </style>
