@@ -41,6 +41,37 @@ function escapeHtml(text) {
     .replace(/"/g, '&quot;');
 }
 
+const youtubeIdFromLine = (line) => {
+  const t = line.trim();
+  if (!/^https?:\/\/\S+$/.test(t)) return null;
+  const m = t.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|live\/|embed\/)|youtu\.be\/|youtube-nocookie\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
+  return m ? m[1] : null;
+};
+const xPostUrlFromLine = (line) => {
+  const t = line.trim();
+  return /^https?:\/\/(?:www\.)?(?:x\.com|twitter\.com)\/[^/]+\/status\/\d+/.test(t) ? t : null;
+};
+// X oEmbed HTML prefetched at build time (static embed, no widgets.js).
+const xEmbeds = new Map();
+async function prefetchXEmbeds(notes) {
+  const urls = new Set();
+  for (const note of notes) {
+    for (const line of (note.content || '').split('\n')) {
+      const u = xPostUrlFromLine(line);
+      if (u) urls.add(u);
+    }
+  }
+  for (const url of urls) {
+    try {
+      const res = await fetch(`https://publish.twitter.com/oembed?omit_script=true&dnt=true&url=${encodeURIComponent(url)}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.html) xEmbeds.set(url, data.html);
+      }
+    } catch { /* fall back to plain link */ }
+  }
+}
+
 function renderMarkdownToHTML(content, allNotes) {
   // コードブロックを一時退避
   const codeBlocks = [];
@@ -64,6 +95,15 @@ function renderMarkdownToHTML(content, allNotes) {
     inlineCodes.push(code);
     return `__INLINE_CODE_${index}__`;
   });
+
+  // YouTube / X の素URL行を埋め込みに
+  html = html.split('\n').map((line) => {
+    const yt = youtubeIdFromLine(line);
+    if (yt) return `<div class="yt-embed" style="position:relative;aspect-ratio:16/9;max-width:100%;margin:8px 0"><iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="YouTube" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px"></iframe></div>`;
+    const x = xPostUrlFromLine(line);
+    if (x && xEmbeds.has(x)) return xEmbeds.get(x);
+    return line;
+  }).join('\n');
 
   // 見出し
   html = html
@@ -549,7 +589,7 @@ function findRelatedNotes(note, allNotes) {
   return result;
 }
 
-function buildSite() {
+async function buildSite() {
   console.log('🏗️  Building static site...');
   
   if (!fs.existsSync('data/notes.json')) {
@@ -558,6 +598,7 @@ function buildSite() {
   }
   
   const notes = JSON.parse(fs.readFileSync('data/notes.json', 'utf-8'));
+  await prefetchXEmbeds(notes);
   
   if (notes.length === 0) {
     console.log('⚠️  No published notes found. Skipping build.');
@@ -1354,7 +1395,12 @@ function getMentionSnippet(content, target) {
 // サムネイル抽出（本文の最初の画像）
 function getThumbnail(content) {
   const match = content.match(/!\[.*?\]\((.*?)\)/);
-  return match ? match[1] : null;
+  if (match) return match[1];
+  for (const line of content.split('\n')) {
+    const yt = youtubeIdFromLine(line);
+    if (yt) return `https://img.youtube.com/vi/${yt}/mqdefault.jpg`;
+  }
+  return null;
 }
 
 const SITE_URL = 'https://morvra.github.io/rhizoroji/';
