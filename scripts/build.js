@@ -2099,7 +2099,7 @@ notes.forEach(note => {
       overflow: hidden;
       text-overflow: ellipsis;
       display: -webkit-box;
-      -webkit-line-clamp: 4;
+      -webkit-line-clamp: 5;
       -webkit-box-orient: vertical;
       text-decoration: none;
       word-break: break-word;
@@ -2112,7 +2112,7 @@ notes.forEach(note => {
     /* レスポンシブ（カードグリッド） */
     @media (max-width: 768px) {
       .cards-grid {
-        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-columns: 1fr 1fr;
         gap: 0.5rem;
       }
 
