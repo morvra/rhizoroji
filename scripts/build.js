@@ -658,7 +658,7 @@ async function buildSite() {
   
   // 共通のヘッダー・サイドバーHTML生成
 function generateCommonHTML(currentNoteId = null) {
-  const { folders: folderList, rootNotes } = buildFolderStructure(notes);
+  const { folders: folderList, rootNotes } = buildFolderStructure(notes.filter(n => !(n.folderName === 'Rhizoroji' && n.title === 'Top')));
   
   return {
     header: `
@@ -2141,7 +2141,7 @@ notes.forEach(note => {
           <a href="${note.id}.html" class="card ${thumbnail ? 'has-thumbnail' : 'no-thumbnail'}">
             <div class="card-body">
               <div class="card-title">${note.title}</div>
-              <div class="card-snippet">${snippet || '<em style="opacity: 0.5;">No content</em>'}</div>
+              ${thumbnail ? '' : `<div class="card-snippet">${snippet || '<em style="opacity: 0.5;">No content</em>'}</div>`}
               <div class="card-date">${new Date(note.metadata?.created || 0).toLocaleDateString('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '-')}</div>
             </div>
             ${thumbnail ? `
