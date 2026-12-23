@@ -2028,7 +2028,7 @@ notes.forEach(note => {
     /* カードグリッド */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
       gap: 1.5rem;
     }
     .card {
@@ -2039,7 +2039,7 @@ notes.forEach(note => {
       transition: border-color 0.2s;
       display: flex;
       flex-direction: column;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 1 / 1;
       text-decoration: none;
     }
     .card:hover {
@@ -2112,8 +2112,8 @@ notes.forEach(note => {
     /* レスポンシブ（カードグリッド） */
     @media (max-width: 768px) {
       .cards-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 0.75rem;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 0.5rem;
       }
 
     }
