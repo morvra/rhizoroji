@@ -1767,8 +1767,12 @@ notes.forEach(note => {
       position: absolute;
       left: 0.45rem;
       bottom: 0.4rem;
-      color: var(--text-tertiary);
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      border-radius: 999px;
+      padding: 2px;
       line-height: 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
     }
     @media (max-width: 768px) {
       .related-grid {
