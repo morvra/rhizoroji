@@ -1690,20 +1690,20 @@ notes.forEach(note => {
     }
     .related-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
       gap: 0.625rem;
       margin-bottom: 1.5rem;
     }
     .related-card {
       position: relative;
       display: flex;
-      height: 116px;
+      flex-direction: column;
+      aspect-ratio: 1 / 1;
       overflow: hidden;
-      gap: 0.5rem;
       background: var(--bg-secondary);
       border: 1px solid var(--border-primary);
       border-radius: 2px;
-      padding: 0.625rem 0.75rem;
+      padding: 0;
       transition: border-color 0.2s, background-color 0.2s;
       text-decoration: none;
     }
@@ -1731,36 +1731,32 @@ notes.forEach(note => {
       color: var(--text-secondary);
       line-height: 1.45;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 5;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
     .related-card-text {
       flex: 1;
       min-width: 0;
+      padding: 0.75rem;
+      overflow: hidden;
     }
     .related-card-text.has-direction {
       padding-bottom: 1rem;
     }
     .related-card-thumbnail {
-      position: absolute;
-      top: 0;
-      margin: 0;
-      right: 0;
-      width: 76px;
-      height: 100%;
+      margin: auto 0 0;
+      width: 100%;
+      height: 50%;
       object-fit: cover;
-      border-radius: 0 2px 2px 0;
-    }
-    .related-card.has-thumbnail .related-card-text {
-      padding-right: 84px;
+      flex-shrink: 0;
     }
     .related-card.has-thumbnail .related-card-snippet {
-      -webkit-line-clamp: 2;
+      display: none;
     }
     .related-card-title {
       display: -webkit-box;
-      -webkit-line-clamp: 1;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -1776,7 +1772,7 @@ notes.forEach(note => {
     }
     @media (max-width: 768px) {
       .related-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
       }
     }
     .hub-section {
