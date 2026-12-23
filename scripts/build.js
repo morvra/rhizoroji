@@ -2039,7 +2039,7 @@ notes.forEach(note => {
       transition: border-color 0.2s;
       display: flex;
       flex-direction: column;
-      min-height: 200px;
+      aspect-ratio: 4 / 5;
       text-decoration: none;
     }
     .card:hover {
@@ -2047,7 +2047,8 @@ notes.forEach(note => {
     }
     .card-thumbnail {
       width: 100%;
-      height: 80px;
+      height: 50%;
+      margin-top: auto;
       background: var(--bg-tertiary);
       flex-shrink: 0;
       overflow: hidden;
@@ -2106,9 +2107,7 @@ notes.forEach(note => {
     .card.has-thumbnail .card-snippet {
       -webkit-line-clamp: 2;
     }
-    .card.no-thumbnail {
-      min-height: 200px;
-    }
+
     
     /* レスポンシブ（カードグリッド） */
     @media (max-width: 768px) {
@@ -2116,9 +2115,7 @@ notes.forEach(note => {
         grid-template-columns: 1fr 1fr;
         gap: 0.75rem;
       }
-      .card, .card.no-thumbnail {
-        min-height: 176px;
-      }
+
     }
   </style>
 </head>
