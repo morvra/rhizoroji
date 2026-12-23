@@ -1747,7 +1747,7 @@ notes.forEach(note => {
     .related-card-thumbnail {
       margin: auto 0 0;
       width: 100%;
-      height: 50%;
+      aspect-ratio: 16 / 9;
       object-fit: cover;
       flex-shrink: 0;
     }
@@ -2047,7 +2047,7 @@ notes.forEach(note => {
     }
     .card-thumbnail {
       width: 100%;
-      height: 50%;
+      aspect-ratio: 16 / 9;
       margin-top: auto;
       background: var(--bg-tertiary);
       flex-shrink: 0;
