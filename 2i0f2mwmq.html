@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rhizonoteに何を書くか - Rhizoroji</title>
+  <meta name="description" content="2026-12-16からデイリーをWorkflowyから移行して、何か書く際の入口・メインとして使い始めた。 改めてRhizonoteに何を書いていくか思いつくままに書いてみる。 - デイリーノート   - 生活記録（食事・体調・天気・排便">
+  <meta property="og:title" content="Rhizonoteに何を書くか - Rhizoroji">
+  <meta property="og:description" content="2026-12-16からデイリーをWorkflowyから移行して、何か書く際の入口・メインとして使い始めた。 改めてRhizonoteに何を書いていくか思いつくままに書いてみる。 - デイリーノート   - 生活記録（食事・体調・天気・排便">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://morvra.github.io/rhizoroji/2i0f2mwmq.html">
+  <meta property="og:image" content="https://morvra.github.io/rhizoroji/favicon.svg">
+  <meta property="og:site_name" content="Rhizoroji">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function initTheme() {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      if (localStorage.getItem('sidebar') === 'closed') {
+        document.documentElement.setAttribute('data-sidebar', 'closed');
+      }
+    })();
+  </script>
+  <style>
+    
+      :root {
+        /* 和紙と抹茶 */
+        --bg-primary: #faf6ec;
+        --bg-secondary: #fffdf6;
+        --bg-tertiary: #f1ead6;
+        --text-primary: #2f3527;
+        --text-secondary: #5f6a55;
+        --text-tertiary: #97a18a;
+        --border-primary: #e3dcc6;
+        --border-secondary: #cfc5a6;
+        --accent-primary: #4c7036;
+        --accent-secondary: #96c188;
+        --accent-soft: rgba(150, 193, 136, 0.28);
+        --link-color: #4c7036;
+        --shadow-sm: rgba(76, 90, 54, 0.08);
+        --shadow-md: rgba(76, 90, 54, 0.16);
+        --code-bg: #f1ead6;
+        --code-text: #2f3527;
+        --overlay-bg: rgba(47, 53, 39, 0.45);
+      }
+      
+      [data-theme="dark"] {
+        /* 夜の茶室 */
+        --bg-primary: #1a2016;
+        --bg-secondary: #232b1d;
+        --bg-tertiary: #2c3624;
+        --text-primary: #ece7d8;
+        --text-secondary: #b9c2a8;
+        --text-tertiary: #84916f;
+        --border-primary: #39442d;
+        --border-secondary: #4c5a3a;
+        --accent-primary: #96c188;
+        --accent-secondary: #b5d6a4;
+        --accent-soft: rgba(150, 193, 136, 0.2);
+        --link-color: #b5d6a4;
+        --shadow-sm: rgba(0,0,0,0.3);
+        --shadow-md: rgba(0,0,0,0.5);
+        --code-bg: #2c3624;
+        --code-text: #ece7d8;
+        --overlay-bg: rgba(0, 0, 0, 0.7);
+      }
+      
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+      body {
+        font-family: "LINE Seed JP", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, -apple-system, sans-serif;
+        font-feature-settings: "palt";
+        background-color: var(--bg-primary);
+        /* 和紙の質感: 微細な繊維ノイズ */
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45 0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+        color: var(--text-primary);
+        scrollbar-gutter: stable;
+        line-height: 1.75;
+      }
+      [data-theme="dark"] body {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.85 0 0 0 0 0.88 0 0 0 0 0.7 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      
+      /* スクロールバーのスタイル統一 */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border-secondary);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--text-tertiary);
+      }
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-secondary) transparent;
+      }
+      
+      /* ヘッダー */
+      header {
+        background: var(--bg-secondary);
+        border-bottom: 1px solid var(--border-primary);
+        padding: .5rem 1rem;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .header-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .site-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--accent-primary);
+        text-decoration: none;
+      }
+      .site-title:hover {
+        text-decoration: none;
+        background: none;
+      }
+      .menu-button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0.5rem;
+        color: var(--text-secondary);
+        transition: color 0.2s;
+      }
+      .menu-button:hover {
+        color: var(--text-primary);
+      }
+      .theme-toggle {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0.5rem;
+        color: var(--text-secondary);
+        transition: color 0.2s;
+        display: flex;
+        align-items: center;
+        position: relative;
+      }
+      .theme-toggle:hover {
+        color: var(--accent-primary);
+      }
+      .theme-toggle .sun-icon {
+        display: block;
+      }
+      .theme-toggle .moon-icon {
+        display: none;
+      }
+      [data-theme="dark"] .theme-toggle .sun-icon {
+        display: none;
+      }
+      [data-theme="dark"] .theme-toggle .moon-icon {
+        display: block;
+      }
+      .random-button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0.5rem;
+        color: var(--text-secondary);
+        transition: color 0.2s;
+        display: flex;
+        align-items: center;
+      }
+      .random-button:hover {
+        color: var(--accent-primary);
+      }
+      .search-button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0.5rem;
+        color: var(--text-secondary);
+        transition: color 0.2s;
+        display: flex;
+        align-items: center;
+      }
+      .search-button:hover {
+        color: var(--accent-primary);
+      }
+      
+      /* 検索モーダル */
+      .search-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--overlay-bg);
+        z-index: 200;
+        padding: 2rem;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 10vh;
+      }
+      .search-modal.show {
+        display: flex;
+      }
+      .search-modal-content {
+        background: var(--bg-secondary);
+        box-shadow: 0 10px 40px var(--shadow-md);
+        width: 100%;
+        max-width: 600px;
+        max-height: 70vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .search-input-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
+      }
+      .search-input-wrapper svg:first-child {
+        color: var(--text-tertiary);
+        flex-shrink: 0;
+      }
+      .search-input-wrapper input {
+        flex: 1;
+        border: none;
+        outline: none;
+        font-size: 1rem;
+        color: var(--text-primary);
+        background: transparent;
+      }
+      .search-close {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0.25rem;
+        color: var(--text-tertiary);
+        display: flex;
+        align-items: center;
+        transition: color 0.2s;
+      }
+      .search-close:hover {
+        color: var(--text-primary);
+      }
+      .search-results {
+        overflow-y: auto;
+        max-height: calc(70vh - 4rem);
+      }
+      .search-result-item {
+        padding: 0.875rem 1.25rem;
+        border-bottom: 1px solid var(--border-primary);
+        cursor: pointer;
+        transition: background 0.2s;
+        text-decoration: none;
+        display: block;
+        color: inherit;
+      }
+      .search-result-item:hover {
+        background: var(--bg-tertiary);
+      }
+      .search-result-item:last-child {
+        border-bottom: none;
+      }
+      .search-result-title {
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.25rem;
+      }
+      .search-result-snippet {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        line-height: 1.4;
+      }
+      .search-result-highlight {
+        background: var(--accent-soft);
+        font-weight: 600;
+        color: var(--accent-primary);
+      }
+      .search-no-results {
+        padding: 2rem;
+        text-align: center;
+        color: var(--text-tertiary);
+      }
+      
+      /* サイドバー */
+      .sidebar {
+        position: fixed;
+        top: 61px;
+        left: 0;
+        width: 280px;
+        height: calc(100vh - 61px);
+        background: var(--bg-secondary);
+        border-right: 1px solid var(--border-primary);
+        overflow-y: auto;
+        scrollbar-gutter: stable;
+        padding: 1rem 0;
+        transition: transform 0.3s ease;
+      }
+      .sidebar.closed {
+        transform: translateX(-100%);
+      }
+      @media (min-width: 769px) {
+        [data-sidebar="closed"] .sidebar {
+          transform: translateX(-100%);
+        }
+        [data-sidebar="closed"] main {
+          margin-left: 0;
+        }
+      }
+      
+      .folder-section {
+        margin-bottom: 1rem;
+        border-bottom: 1px solid var(--border-primary);
+      }
+      .folder-header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        user-select: none;
+        padding: 0.3rem;
+        transition: background-color 0.2s;
+      }
+      .folder-header:hover {
+        background: var(--bg-tertiary);
+      }
+      .folder-icon {
+        width: 14px;
+        height: 14px;
+        transition: transform 0.2s;
+        flex-shrink: 0;
+        color: var(--text-secondary);
+        transform: rotate(90deg);
+      }
+      .folder-icon.collapsed {
+        transform: rotate(0deg);
+      }
+      .folder-notes {
+        list-style: none;
+        max-height: 1000px;
+        padding-left: 0;
+        margin: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+      .folder-notes.collapsed {
+        max-height: 0;
+      }
+      .folder-notes li {
+        margin: 0;
+        padding: 0;
+      }
+      .folder-notes a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.875rem;
+        display: block;
+        padding: 0.375rem 0.5rem;
+        transition: background-color 0.2s;
+      }
+      .folder-notes a:hover {
+        text-decoration: none;
+        background: var(--accent-soft);
+        color: var(--text-primary);
+      }
+      .folder-notes a.active {
+        background: var(--accent-soft);
+        color: var(--accent-primary);
+        font-weight: 600;
+        box-shadow: inset 3px 0 0 var(--accent-primary);
+      }
+      
+      /* メインコンテンツ */
+      main {
+        margin-left: 280px;
+        padding: 1rem;
+        transition: margin-left 0.3s ease;
+      }
+      main.expanded {
+        margin-left: 0;
+      }
+      
+      /* オーバーレイ */
+      .overlay {
+        display: none;
+        position: fixed;
+        top: 61px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--overlay-bg);
+        z-index: 80;
+      }
+      .overlay.show {
+        display: block;
+      }
+      
+      /* レスポンシブ */
+      @media (max-width: 768px) {
+        .sidebar {
+          transform: translateX(-100%);
+          z-index: 90;
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        main {
+          margin-left: 0;
+        }
+      }
+    
+    
+    .article-container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+    }
+    a {
+      color: var(--link-color);
+      text-decoration: underline;
+      text-decoration-color: var(--accent-secondary);
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      text-decoration-color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+    .wiki-link {
+      color: var(--accent-primary);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--accent-secondary);
+    }
+    .wiki-link:hover {
+      background: var(--accent-soft);
+      border-bottom-style: solid;
+    }
+    h1 {
+      font-size: 1.5rem;
+      border-bottom: 2px solid var(--accent-secondary);
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+    .content h1::before,
+    .content h2::before,
+    .content h3::before,
+    .content h4::before {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      color: var(--accent-secondary);
+      font-weight: 400;
+      margin-right: 0.35em;
+    }
+    .content p {
+      margin: 0 0 1em;
+    }
+    .content p.lead-in {
+      margin-bottom: 0.25em;
+    }
+    .content p.lead-in + ul,
+    .content p.lead-in + ol,
+    .content p.lead-in + img {
+      margin-top: 0;
+    }
+    /* Headings and lists get a uniform 1rem above and below. The lead-in
+       rules above still win for a caption-like paragraph directly above a
+       list/image, so that pair stays tight. */
+    .content h1,
+    .content h2,
+    .content h3,
+    .content h4,
+    .content h5,
+    .content h6 {
+      margin: 1rem 0;
+    }
+    .content ul,
+    .content ol {
+      margin: 1rem 0;
+    }
+    .content ul ul,
+    .content ol ol,
+    .content ul ol,
+    .content ol ul {
+      margin: 0.25rem 0;
+    }
+    .content h1::before { content: "#"; }
+    .content h2::before { content: "##"; }
+    .content h3::before { content: "###"; }
+    .content h4::before { content: "####"; }
+    .meta {
+      display: flex;
+      gap: 1.5rem;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      margin-bottom: 1.75rem;
+    }
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+    .meta-item svg {
+      width: 16px;
+      height: 16px;
+      opacity: 0.7;
+      margin-top: 2px;
+    }
+    h2 {
+      margin: 1.75rem 0 0.5rem;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+    h3 {
+      margin: 1.4rem 0 0.4rem;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+    h4, h5, h6 {
+      margin: 1.1rem 0 0.35rem;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent-secondary);
+      margin: 0.75rem 0;
+      color: var(--text-secondary);
+      padding: 0.25rem 1rem;
+    }
+    code {
+      background: var(--bg-tertiary);
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+      color: var(--text-primary);
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 1rem;
+      border-radius: 0;
+      overflow-x: auto;
+      margin: 0.75rem 0;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      margin: 0.5rem 0;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 0.75rem 0;
+    }
+    th, td {
+      border: 1px solid var(--border-primary);
+      padding: 0.5rem 1rem;
+      text-align: left;
+    }
+    th {
+      background: var(--bg-tertiary);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    td {
+      color: var(--text-primary);
+    }
+    ul, ol {
+      margin: 0.4rem 0;
+      padding-left: 1.6rem;
+    }
+    .content ul:not(.task-list) {
+      list-style: none;
+      padding-left: 1.2rem;
+    }
+    .content ul:not(.task-list) > li {
+      position: relative;
+    }
+    .content ul:not(.task-list) > li::before {
+      content: "-";
+      position: absolute;
+      left: -1.2rem;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      color: var(--accent-primary);
+      font-weight: 700;
+    }
+    .content ol > li::marker {
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+    ul ul, ol ol, ul ol, ol ul {
+      margin: 0.25rem 0;
+    }
+    .task-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .task-list li {
+      margin: 0.25rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .task-icon {
+      flex-shrink: 0;
+      margin-top: 0.25rem;
+    }
+    .task-list li.done {
+      color: var(--text-tertiary);
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--border-primary);
+      margin: 1.5rem 0;
+    }
+    .related {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-primary);
+    }
+    .related h2 {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.625rem;
+      margin-bottom: 1.5rem;
+    }
+    .related-card {
+      position: relative;
+      display: flex;
+      height: 116px;
+      overflow: hidden;
+      gap: 0.5rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: 2px;
+      padding: 0.625rem 0.75rem;
+      transition: border-color 0.2s, background-color 0.2s;
+      text-decoration: none;
+    }
+    .related-card:hover {
+      background: var(--bg-secondary);
+      border-color: var(--accent-primary);
+      text-decoration: none;
+    }
+    .related-card-title {
+      font-weight: 600;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 0.3rem;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .related-card:hover .related-card-title {
+      color: var(--accent-primary);
+    }
+    .related-card-snippet {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .related-card-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .related-card-text.has-direction {
+      padding-bottom: 1rem;
+    }
+    .related-card-thumbnail {
+      position: absolute;
+      top: 0;
+      margin: 0;
+      right: 0;
+      width: 76px;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0 2px 2px 0;
+    }
+    .related-card.has-thumbnail .related-card-text {
+      padding-right: 84px;
+    }
+    .related-card.has-thumbnail .related-card-snippet {
+      -webkit-line-clamp: 2;
+    }
+    .related-card-title {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .related-card.has-thumbnail .related-card-title {
+      -webkit-line-clamp: 2;
+    }
+    .related-direction {
+      position: absolute;
+      left: 0.45rem;
+      bottom: 0.4rem;
+      color: var(--text-tertiary);
+      line-height: 0;
+    }
+    @media (max-width: 768px) {
+      .related-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .hub-section {
+      margin-bottom: 1.5rem;
+    }
+    .related-more {
+      margin-top: 0.5rem;
+    }
+    .related-more summary {
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .related-more .related-grid {
+      margin-top: 0.625rem;
+    }
+    .hub-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.25rem;
+    }
+    .hub-title svg {
+      opacity: 0.5;
+    }
+    .hub-title a {
+      color: var(--accent-primary);
+      text-decoration: none;
+    }
+    .hub-title a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  
+      <header>
+        <div class="header-content">
+          <button class="menu-button" onclick="toggleSidebar()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12h18M3 6h18M3 18h18"/>
+            </svg>
+          </button>
+          <a href="index.html" class="site-title">🍵Rhizoroji</a>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+              <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+              </svg>
+              <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+            </button>
+            <button class="search-button" onclick="toggleSearch()" title="Search (Ctrl+K)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="M21 21l-4.35-4.35"/>
+              </svg>
+            </button>
+            <button class="random-button" onclick="openRandomNote()" title="Random Note">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+      <div class="overlay" onclick="toggleSidebar()"></div>
+      <div class="search-modal" id="searchModal" onclick="closeSearchOnOverlay(event)">
+        <div class="search-modal-content">
+          <div class="search-input-wrapper">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search notes..." autocomplete="off">
+            <button class="search-close" onclick="toggleSearch()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 6L6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+      </div>
+
+  
+      <aside class="sidebar" id="sidebar">
+        
+          <div class="folder-section">
+            <div class="folder-header" onclick="toggleFolder(this)">
+              <svg class="folder-icon" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M6 4L12 8L6 12V4Z"/>
+              </svg>
+              <span>Rhizoroji</span>
+            </div>
+            <ul class="folder-notes">
+              <li><a href="w8wi7v6mk.html" >About</a></li><li><a href="ro6wgwyp5.html" >morvra</a></li>
+            </ul>
+          </div>
+        
+        
+        
+          <div class="folder-section">
+            <ul class="folder-notes" style="max-height: none;">
+              <li><a href="osmrkhrqh.html" >好き</a></li><li><a href="wik2azond.html" >意味のない夜って、贅沢だ</a></li><li><a href="yoypwawgf.html" >Biebl: Ave Maria (Angelus Domini)</a></li><li><a href="n8rd8in3e.html" >『きざし』ハラダ合唱団</a></li><li><a href="0penhywtf.html" >『where are you』麒麟・川島明</a></li><li><a href="7l1p95dly.html" >『ただ君に晴れ』ヨルシカ 合唱Cover</a></li><li><a href="hv17c1h0t.html" >気になる言葉</a></li><li><a href="0g0xfg1hn.html" >Taskrono</a></li><li><a href="46v5b4540.html" >バイブコーディング</a></li><li><a href="qq45xu1zm.html" >Rhizonote</a></li><li><a href="utxwm9z5c.html" >二十四節気</a></li><li><a href="bnzc9x97r.html" >冬至</a></li><li><a href="o06carmep.html" >Zettlekastenの考え方でRhizonoteに活かせる点</a></li><li><a href="9nmk6lw5f.html" >カード箱と対話する</a></li><li><a href="00i220n5o.html" >テーゼ</a></li><li><a href="6bhagfw5v.html" >Rhizonoteは自分Wikiとして使う</a></li><li><a href="2i0f2mwmq.html" class="active">Rhizonoteに何を書くか</a></li><li><a href="9dpcmn081.html" >メタノートのタイトル冒頭に🗺️をつける</a></li><li><a href="ow2ke790o.html" >メタノート</a></li><li><a href="bl0e21mj3.html" >WorkFlowy</a></li><li><a href="tp27wiubq.html" >アウトライナー</a></li><li><a href="oy5whn1aa.html" >morvra lists</a></li><li><a href="mqu8yhpb1.html" >セレンディピティ</a></li><li><a href="nwf0yjdcx.html" >Zettelkasten</a></li><li><a href="yf1tjfu4q.html" >カードには一つの事柄についてのみ書く</a></li><li><a href="czwbi3psw.html" >1カード1テーマだから、テーゼをタイトルにできる</a></li><li><a href="twxt5ge7q.html" >発見カードのタイトルは内容が想起できるものにする</a></li><li><a href="kd5u7z9ty.html" >自分が見返したくなるドックをつくる</a></li><li><a href="y42s6r630.html" >心が動いたらカードにする</a></li><li><a href="ztuu4a1f1.html" >Cosense</a></li><li><a href="kz3v7rbeb.html" >Rhizonoteの参考資料</a></li><li><a href="utpy3yn1b.html" >Rhizoroji</a></li><li><a href="i3se1s8rf.html" >2hop link</a></li><li><a href="acwtu54ko.html" >バイブコーディングの積み重ねの無さ</a></li><li><a href="oiqsfatz9.html" >Rhizonoteの中身を公開するとしたら</a></li><li><a href="25rv5jzih.html" >ブラケティング</a></li><li><a href="llfaalsug.html" >d-PoIC</a></li><li><a href="nl27mq8eb.html" >Obsidian</a></li><li><a href="7qn2vg02y.html" >CodeMirror</a></li><li><a href="4mflwpgfr.html" >Huginn</a></li><li><a href="2o03lwyui.html" >Muse</a></li><li><a href="h02t7flb2.html" >無の会話</a></li><li><a href="0bxsrwtq7.html" >公開ノートテスト</a></li><li><a href="8l8l4j3i1.html" >PoIC</a></li><li><a href="t1e9z3781.html" >ネガティブ・ケイパビリティ</a></li><li><a href="8stqi6sf0.html" >ラッダイト運動</a></li><li><a href="i616mdz3z.html" >Scriptable</a></li><li><a href="8od589kc8.html" >Wiki</a></li><li><a href="mm6bz0fez.html" >思ったことは発見ではない</a></li><li><a href="3gdm4pq1z.html" >知的生産</a></li><li><a href="4eh76llyh.html" >八方思案</a></li><li><a href="d0sdxq1tt.html" >公開済みノートだけを絞り込みできるようにした</a></li><li><a href="ehecwyi0n.html" >手動で直したいときのプロンプト</a></li><li><a href="7reyskvdg.html" >スライドカーソル</a></li><li><a href="alqrlvr9c.html" >B-TRON</a></li><li><a href="ocfy7d50j.html" >豆論文</a></li><li><a href="131b86ylu.html" >発見とは何か</a></li><li><a href="qlsszbs3s.html" >デジタルガーデン</a></li>
+            </ul>
+          </div>
+        
+      </aside>
+    
+  
+  <main id="main">
+    <div class="article-container">
+      <h1>Rhizonoteに何を書くか</h1>
+      <div class="meta">
+        <div class="meta-item">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor">
+            <rect x="3" y="4" width="10" height="9" rx="1" stroke-width="1.5"/>
+            <path d="M5 4V2.5M11 4V2.5M3 7H13" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>2026-12-17</span>
+        </div>
+        <div class="meta-item">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor">
+            <path d="M8 14A6 6 0 108 2a6 6 0 000 12z" stroke-width="1.5"/>
+            <path d="M8 5v3l2 2" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>2026-12-17</span>
+        </div>
+      </div>
+      <div class="content">
+        <p>2026-12-16からデイリーをWorkflowyから移行して、何か書く際の入口・メインとして使い始めた。</p><p>改めてRhizonoteに何を書いていくか思いつくままに書いてみる。</p><ul><li>デイリーノート<ul><li>生活記録（食事・体調・天気・排便・運動など）</li><li>インプットしたもの</li><li>基本的にはここを開いておいてなんでも書いていく。</li><li>→ ページ化したいものは切り出しして独立</li></ul></li><li>発見・アイディア<ul><li>ある程度関連がたまったら<a href="ow2ke790o.html" class="wiki-link">[[メタノート]]</a>を作って整理</li></ul></li><li>プロジェクトについて考える・まとめる<ul><li>タスク→実行日決まったらGoogleカレンダー→<a href="0g0xfg1hn.html" class="wiki-link">[[Taskrono]]</a></li></ul></li><li>メディアログ<ul><li>記事・本・映画等『タイトル』ページを作っておく</li></ul></li><li>気になったこと、調べたこと<ul><li>PKM的な使い方？</li></ul></li><li>AIとの問答をまとめて書いてもらう</li><li>英語の勉強ノート</li><li>料理のレシピ</li></ul>
+      </div>
+      
+      
+        <div class="related">
+          
+            <h2>Direct References (2)</h2>
+            <div class="related-grid">
+              
+                <a href="ow2ke790o.html" class="related-card ">
+                  <div class="related-card-text">
+                    <div class="related-card-title">メタノート</div>
+                    <div class="related-card-snippet">1つのテーマのノート群についてを書くノート。個々のノートへのリンクを並べるだけでなく、それぞれが何を主張していて、どういう関係にあるか（続き、反論、具体例、未解決の問い）を一言添えて書く。 Zettelkastenでいう構造ノートに近い。関</div>
+                  </div>
+                  
+                  
+                </a>
+              
+                <a href="0g0xfg1hn.html" class="related-card has-thumbnail">
+                  <div class="related-card-text">
+                    <div class="related-card-title">Taskrono</div>
+                    <div class="related-card-snippet">タスクシュートの思想を下敷きにした自作のタスク管理ツール。 - 行動ごとに開始・完了時刻を記録   - タスクごとに見積もり   - サブタスク・メモもつけられる   - 割り込み・中断・開始時刻を前のタスク完了の時間に合わせる機能など -</div>
+                  </div>
+                  <img class="related-card-thumbnail" src="https://gyazo.com/cdb457f7c97bcfc3c4bc835b1d917072/thumb/300" alt="" loading="lazy">
+                  
+                </a>
+              
+            </div>
+          
+          
+          
+            <h2>Related via...</h2>
+            
+              <div class="hub-section">
+                <div class="hub-title">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M8 3v10M3 8h10M5 5l6 6M11 5l-6 6"/>
+                  </svg>
+                  <a href="ow2ke790o.html">メタノート</a>
+                </div>
+                <div class="related-grid">
+                  
+                    <a href="nwf0yjdcx.html" class="related-card ">
+                      <div class="related-card-text">
+                        <div class="related-card-title">Zettelkasten</div>
+                        <div class="related-card-snippet">ドイツの社会学者ニクラス・ルーマンが使っていたカード式の知識管理法。紙のカード約9万枚を箱に入れ、生涯で70冊以上の本と数百の論文を書いた。 核になる考え方は4つ。 1枚1アイデア カードには1つの考えだけを、自分の言葉で完結するように書く</div>
+                      </div>
+                      
+                    </a>
+                  
+                    <a href="mm6bz0fez.html" class="related-card ">
+                      <div class="related-card-text">
+                        <div class="related-card-title">思ったことは発見ではない</div>
+                        <div class="related-card-snippet">思ったことは、その場で立ち上がる反応にすぎず、理由や根拠を持たない。 それをメモとして外に出し、深掘り・展開・検証していくことで、はじめて「考えたこと」になり、発見として残る。→ 発見とは何か そしてそれを人にわかるかたちで提出することで知</div>
+                      </div>
+                      
+                    </a>
+                  
+                    <a href="9dpcmn081.html" class="related-card ">
+                      <div class="related-card-text">
+                        <div class="related-card-title">メタノートのタイトル冒頭に🗺️をつける</div>
+                        <div class="related-card-snippet">メタノートは他ページと差別化してひとめでわかるようにタイトル冒頭に🗺️地図の絵文字をつけるルールをおもいついた。</div>
+                      </div>
+                      
+                    </a>
+                  
+                </div>
+                
+              </div>
+            
+              <div class="hub-section">
+                <div class="hub-title">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M8 3v10M3 8h10M5 5l6 6M11 5l-6 6"/>
+                  </svg>
+                  <a href="0g0xfg1hn.html">Taskrono</a>
+                </div>
+                <div class="related-grid">
+                  
+                    <a href="4mflwpgfr.html" class="related-card has-thumbnail">
+                      <div class="related-card-text">
+                        <div class="related-card-title">Huginn</div>
+                        <div class="related-card-snippet">MetaのMuse上で動いている、自分用のパーソナルAI。名前は北欧神話でオーディンに付き添うワタリガラスの一羽フギンからで、「思考」を意味する。ちなみにもう一羽のムニンは「記憶」。 自作ツール（Taskrono、d-PoIC、Rhizon</div>
+                      </div>
+                      <img class="related-card-thumbnail" src="https://gyazo.com/5b09f8e5b909fc211b0707f2abe081f9/thumb/350" alt="" loading="lazy">
+                    </a>
+                  
+                </div>
+                
+              </div>
+            
+              <div class="hub-section">
+                <div class="hub-title">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M8 3v10M3 8h10M5 5l6 6M11 5l-6 6"/>
+                  </svg>
+                  <span>デイリーノート</span>
+                </div>
+                <div class="related-grid">
+                  
+                    <a href="qq45xu1zm.html" class="related-card has-thumbnail">
+                      <div class="related-card-text">
+                        <div class="related-card-title">Rhizonote</div>
+                        <div class="related-card-snippet">- [Rhizonote](https://morvra.github.io/rhizonote/) 自作のMarkdownエディタ。 ブラウザで動くObsidian的なものがほしくて開発を始めた。 おもにGoogleAIStudioでバイ</div>
+                      </div>
+                      <img class="related-card-thumbnail" src="https://gyazo.com/740e619f77c868b8e13775e2bcd2a941/thumb/300" alt="" loading="lazy">
+                    </a>
+                  
+                </div>
+                
+              </div>
+            
+          
+        </div>
+        
+    </div>
+  </main>
+  
+  <script>
+    
+      const allNoteIds = ["qlsszbs3s","131b86ylu","ocfy7d50j","alqrlvr9c","ehecwyi0n","7reyskvdg","d0sdxq1tt","4eh76llyh","mm6bz0fez","3gdm4pq1z","8od589kc8","i616mdz3z","8stqi6sf0","t1e9z3781","8l8l4j3i1","0bxsrwtq7","h02t7flb2","2o03lwyui","4mflwpgfr","7qn2vg02y","ro6wgwyp5","nl27mq8eb","32xu4lb2w","llfaalsug","25rv5jzih","oiqsfatz9","acwtu54ko","w8wi7v6mk","i3se1s8rf","utpy3yn1b","kz3v7rbeb","ztuu4a1f1","czwbi3psw","mqu8yhpb1","nwf0yjdcx","kd5u7z9ty","twxt5ge7q","y42s6r630","yf1tjfu4q","oy5whn1aa","tp27wiubq","bl0e21mj3","ow2ke790o","9dpcmn081","2i0f2mwmq","6bhagfw5v","00i220n5o","9nmk6lw5f","o06carmep","bnzc9x97r","utxwm9z5c","qq45xu1zm","46v5b4540","0g0xfg1hn","hv17c1h0t","7l1p95dly","0penhywtf","n8rd8in3e","yoypwawgf","wik2azond","osmrkhrqh"];
+      const allNotes = [{"id":"qlsszbs3s","title":"デジタルガーデン","content":"自身の著述を公開する際に、ブログ的な時系列順に並ぶPostの羅列から離れ、未完成で内部リンクが張り巡らされた個人のWikiのようなサイトとして公開する形態・概念。\n\n探索可能な空間の中で時間をかけて個人の知識を蓄積していくもの。\n\nTwitter(X)等SNSの隆盛（というか一般化）によって情報洪水に流されがちな昨今、そこへのカウンターとしてスロウなWebの在り方を志向する潮流の一部と理解している。\n\n参考リンク\n- [A Brief History & Ethos of the Digital Garden](https://maggieappleton.com/garden-history)\n- [🌱 My blog is a digital garden, not a blog](https://joelhooks.com/digital-garden/)"},{"id":"131b86ylu","title":"発見とは何か","content":"発見とは、これまで見えていなかった「何か」を、あるものとして認識すること。\n"},{"id":"ocfy7d50j","title":"豆論文","content":"[[『知的生産の技術』]]において[[梅棹忠夫]]が使った表現。\n手帳やカードに書くのはメモではなく論文である。\n\n> p.25 わたしたちが「手帳」に書いたのは、「発見」である。まいにちの経験のなかで、なにかの意味で、これはおもしろいとおもった現象を記述するのである。あるいは、自分の着想を記録するのである。それも、心おぼえのために、みじかい単語やフレーズをかいておくというのではなく、ちゃんとした文章でかくのである。ある意味では、それはそのままでも小さな論文──ないしは論文の草稿──となりうるような性質のものであった。すくなくともそういう体裁をととのえている。そのような豆論文を、まいにち、いろいろな現象をとらえて、つぎつぎとかいてゆくのである。\n\n> p.39 大学ノートでは、ポケットにはいらないから、やはりちいさな手帳ということになる。しかし、これは単なるメモではなく、小論文をかくものである。\n\n> p.55 カードは、他人がよんでもわかるように、しっかりと、完全な文章でかくのである。「発見の手帳」についてのべたときに、豆論文を執筆するのだといったが、その原則はカードについてもまったくおなじである。カードは、メモではない。\n> そのかわり、豆論文にはかならず「みだし」をつける。カードの上欄にそれをかいておけば検索に便利である。「みだし」は、豆論文の標題でもいいが、むしろその内容の一行サマリーといったもののほうが、いっそうその目的にかなっているだろう。"},{"id":"alqrlvr9c","title":"B-TRON","content":"> BTRON（ビートロン）は、東京大学の坂村健教授が提唱したTRONプロジェクトにおける、ビジネス・パーソナルコンピュータ向けのオペレーティングシステム（OS）とその関連仕様の総称\n> BTRONでは、ファイル管理モデルとして、従来のディレクトリ（フォルダ）によるツリー構造をなすモデルではなく、実身（じっしん）/仮身（かしん）モデルと呼ぶ任意の有向グラフ構造をなすネットワーク型のモデルを採用している。\n\n[BTRON - Wikipedia](https://ja.wikipedia.org/wiki/BTRON)\n\n"},{"id":"ehecwyi0n","title":"手動で直したいときのプロンプト","content":"\n今回は手動で修正するので、ファイルに変更を加えずに、元のファイルにコピペできるように、修正・改善するべき箇所を明示して部品ごとにコードを省略せずに生成してください。また、元のコードにどのような問題がありそれをどう変更したのか、わかりやすく教えてください。\n\n---\n\n[[バイブコーディング]]において、コードが冗長化してくると細かい修正でも長時間かかるようになるので、手動で修正できるようになるとだいぶ効率的。"},{"id":"7reyskvdg","title":"スライドカーソル","content":"\nエディタやキーボードアプリの、スワイプでカーソルを移動させる機能。\n\n単純に便利だし、何も書いてない時の手慰みにもなってよい。\n[[Rhizonote]]にも採用している。\n"},{"id":"d0sdxq1tt","title":"公開済みノートだけを絞り込みできるようにした","content":"\n[[Rhizonote開発ログ]]\n\n- サイドバーで「is:published」と検索する\n- GridViewでPublishedボタンで絞り込み\n"},{"id":"4eh76llyh","title":"八方思案","content":"\n自作のマンダラート用のWebアプリ。\n\n- [八方思案](https://morvra.github.io/mandalart)\n"},{"id":"mm6bz0fez","title":"思ったことは発見ではない","content":"\n思ったことは、その場で立ち上がる反応にすぎず、理由や根拠を持たない。\nそれをメモとして外に出し、深掘り・展開・検証していくことで、はじめて「考えたこと」になり、発見として残る。→ [[発見とは何か]]\n\nそしてそれを人にわかるかたちで提出することで[[知的生産]]になる。\n\n＊Workflowyのinboxや日付トピックは、思いつきを考え事に育てるためのPoICでいう野帳であり、発見カードは、そのあとに残る。"},{"id":"3gdm4pq1z","title":"知的生産","content":"\n> 「知的生産というのは、頭をはたらかせて、なにかあたらしいことがら──情報──を、ひとにわかるかたちで提出すること\n\nby 梅棹忠夫  [[『知的生産の技術』]]\n\n[[発見とは何か]]に通ずるものがありそう。"},{"id":"8od589kc8","title":"Wiki","content":"\n> 「Wiki（ウィキ）」とは、誰でも簡単にウェブページの作成・編集・共有ができるシステムの総称で、ハワイ語の「速い」を意味する「wikiwiki（ウィキウィキ）」に由来します。不特定多数の人が共同で情報を集積・更新するのに適しており、代表例はオンライン百科事典の「Wikipedia（ウィキペディア）」です。 \nby Gemini"},{"id":"i616mdz3z","title":"Scriptable","content":"\niOS上で[[JavaScript]]を実行できる[[アプリ]]。\nショートカットアプリの内部でコードを直接書いて実行もできるようになる。\n\n- [‎Scriptableアプリ - App Store](https://apps.apple.com/jp/app/scriptable/id1405459188)\n- [dersvenhesse/awesome-scriptable: A curated list of awesome Scriptable scripts and widgets.](https://github.com/dersvenhesse/awesome-scriptable)\n- [Scriptableユーザーガイド：iOSを自動化する完全解説](https://zenn.dev/idev/articles/article-20250305-122846)\n"},{"id":"8stqi6sf0","title":"ラッダイト運動","content":"\nLuddite movement / 機械うちこわし運動 / ラダイト\n\n産業革命期のイギリスにおいて、機械化による失業や労働環境の悪化に対し労働者たちが団結しおこなった機械破壊運動。\n怒りの矛先を（資本家や政府ではなく）機械そのものに向けたために長続きせず、政府の取り締まりにより下火に。次に労働者の貧困と人権での戦いは労働組合運動という組織的な運動になっていく。\nちなみに、ラッダイトの由来はネッド・ラッドという機械破壊者・指導者の名前とされているが、実在の人物ではなく象徴として作り出された存在らしい。\nこれが転じて現代では「ラッダイト」という語は、新しい技術に反対したりついていけない人を意味するようになった。\n\n生成AIの話題を読む際に想起される事が多いしたびたび目にするので調べておこうかなと。\n\n参考\n- [機械うちこわし運動／ラダイト運動](https://www.y-history.net/appendix/wh1101-066.html)\n- [ラッダイト運動 - Wikipedia](https://ja.wikipedia.org/wiki/%E3%83%A9%E3%83%83%E3%83%80%E3%82%A4%E3%83%88%E9%81%8B%E5%8B%95)\n\n[[気になる言葉]]"},{"id":"t1e9z3781","title":"ネガティブ・ケイパビリティ","content":"\n> ネガティブ・ケイパビリティ（英語: negative capability）は詩人ジョン・キーツ（John Keats、イギリスのロマン主義の詩人、1795年10月31日 - 1821年2月23日）が**不確実なものや未解決のものを受容する能力**を記述した言葉。日本語訳は定まっておらず、「消極的能力」「消極的受容力」「否定的能力」など数多くの訳語が存在する。\n- [ネガティブ・ケイパビリティ - Wikipedia](https://ja.wikipedia.org/wiki/%E3%83%8D%E3%82%AC%E3%83%86%E3%82%A3%E3%83%96%E3%83%BB%E3%82%B1%E3%82%A4%E3%83%91%E3%83%93%E3%83%AA%E3%83%86%E3%82%A3)\n\n[[気になる言葉]]"},{"id":"8l8l4j3i1","title":"PoIC","content":"\n情報カードをつかった[[知的生産]]の技法。Pileof Index Cardsの略。\n\nWiki: [メインページ | Pile of Index Cards](https://poic2023.capture.jp/)\n\nカードは4タイプに分類される\n\n- 記録\n- 発見\n- GTD\n- 参照\n\nそれを時系列でスタックしていき、テーマごとにタスクフォースを編成、再生産を行う。\nカードは処分されてドック（カードを並べる箱）のエントロピーは減少する。\nというサイクル。\n"},{"id":"0bxsrwtq7","title":"公開ノートテスト","content":"\nこのノートが公開されていたらOKなんだけど。\n\n公開リンク → [[Rhizonote]]\n\n非公開リンク → [[Rhizonote開発ログ]]\n\n公開できた！\n\nDropboxAPIの仕様がいまいちわからんくて認証切れないか不安だけど、公開できたのはめっちゃウレシイ！\n\n実装までの道筋はClaudeにRhizonoteのリポジトリを読み込ませてこっちでやるべき作業やコードを教えてもらった。\n\n▼画像テスト\n\n![](https://gyazo.com/0c6e1c8590cd6c419be4b63627f50dd3/thumb/800)\n"},{"id":"h02t7flb2","title":"無の会話","content":"\n普通の雑談なんだけど、より中身の無さにフォーカスした概念？\n\n> 会社のおじさん『エアコン効いた部屋にいると涼しいけど外に出ると暑いな！』\n> 私『確かに社内はエアコン効いてて涼しいですが外は暑いですよね！』\n> [Togetter](https://togetter.com/li/2199505)\n\nこの概念好き。\nこういう[[コミュニケーション]]の積み重ねで仲良くなりそう。ニンゲンって。\n\nいわゆるコミュ障はこれが苦手なイメージ。"},{"id":"2o03lwyui","title":"Muse","content":"\nMetaのパーソナルAIエージェント製品。2026年9月8日に公開され、アメリカ・カナダ・日本・シンガポールで利用できる。Web版のほか、iOS／Android／MacのアプリとChrome拡張がある。自分用に名前や見た目を変えたものが[[Huginn]]。\n\nチャットで答えるだけのAIと違い、ユーザーごとに専用のコンピュータ（仮想マシン、ブラウザ、ファイルシステム）を持ち、会話をまたいで状態が残る。接続したアカウント（Gmail、[[Dropbox]]、[[GitHub]]など）を操作して、調べもの、文書や小さなWebアプリの作成、定期実行の作業などを代行する。\n\nエージェントには名前・見た目・性格があり、ユーザーが変えられる。会話は原則としてユーザーと自分のエージェントの1対1で、アプリ内にグループチャットはない。\n\nモデルはMetaのMuse系で、Muse Sparkと、より高性能なMuse Wonderがある。無料でも使えるが利用量に上限があり、有料プランで上限と使えるモデルが広がる。\n\n- Huginnによる作成：[[2026-12-14]]\n"},{"id":"4mflwpgfr","title":"Huginn","content":"\nMetaの[[Muse]]上で動いている、自分用のパーソナルAI。名前は北欧神話でオーディンに付き添うワタリガラスの一羽フギンからで、「思考」を意味する。ちなみにもう一羽のムニンは「記憶」。\n\n![](https://gyazo.com/5b09f8e5b909fc211b0707f2abe081f9/thumb/350)\n\n自作ツール（[[Taskrono]]、[[d-PoIC]]、[[Rhizonote]]など）の改修、英語学習、考え事の壁打ち、ログの分析、外部ツールとの連携に使っている。会話と作業の記録から好みや決めたことを覚えていて、次回以降の作業に引き継ぐ。\n\n- Huginnによる作成：[[2026-12-14]]"},{"id":"7qn2vg02y","title":"CodeMirror","content":"\n- [CodeMirror](https://codemirror.net/)\n\nブラウザ上で動くテキストエディタの部品（ライブラリ）。[[Rhizonote]]の編集画面は2026-12-14にこれへ載せ替えた。画像のインライン表示、チェックボックスのクリック、カーソル行ハイライト（current line highlight）は全部CodeMirrorの仕組みでやっている。\n\n元々はコードエディタ用に作られたもので、シンタックスハイライトや行番号、キーマップといった機能が揃っている。[[Obsidian]]の編集画面もCodeMirror 6ベース。開発者は[[Marijn Haverbeke]]で、[[ProseMirror]]という別のエディタ基盤も作っている。\n\n現在のバージョン6はモジュール分割されていて、必要な機能だけ組み合わせて使う形。Rhizonoteでは[[Markdown]]用の既製モジュールは使わず、装飾の判定は自前で書いてCodeMirrorの表示機構に載せている。\n\n- Huginnによる作成：[[2026-12-14]]\n"},{"id":"ro6wgwyp5","title":"morvra","content":"\n「もーぶら」と読む。ハンドルネーム。\n\n個人サイト\n\n- [morvra lists](https://morvra.github.io/)\n- [Rhizoroji](https://morvra.github.io/rhizoroji/index.html)\n\n自作ツール\n\n- [[Rhizonote]]\n- [[d-PoIC]]\n  - [CardBoard](https://morvra.github.io/cardboard)\n- [[八方思案]]\n- [WBログノート | シャドウバースWB 対戦支援](https://morvra.github.io/wblog)\n\nよく使ってるサービス\n\n- Workflowy\n- GitHub\n- Google\n- Gemini, Claude,Muse\n"},{"id":"nl27mq8eb","title":"Obsidian","content":"\nローカルの[[Markdown]]ファイルをVault（保管庫）として扱うノートアプリ。2020年に公開された。ノート同士を `[[ ]]` の[[内部リンク]]でつなぐ使い方を広めた代表例で、[[Rhizonote]]のリンク中心の設計もこの系譜にある。\n\n![](https://gyazo.com/5a1ad21234b8da9dacb92b07c0752556/thumb/300)\n\n特徴は、データがプレーンなMarkdownファイルのまま手元に残ること。アプリが消えてもファイルは読める。同期は公式のObsidian Syncのほか、[[Dropbox]]や[[Git]]など外部の仕組みでも賄える。\n\n編集画面は[[CodeMirror]] 6ベースで、記号を隠して読み物に近づける[[ライブプレビュー]]表示を持つ。プラグインで機能を足せるのも大きな特徴で、DataviewやTemplaterのような定番プラグインの生態系がある。公開用のObsidian Publishもある。\n\n[[Rhizonote]]との違いは、Obsidianがデスクトップ中心のローカルアプリなのに対して、Rhizonoteはブラウザで動いてDropbox同期と[[Rhizoroji]]での公開まで含めた自作の仕組みである点。\n\n- Huginnによる作成：[[2026-12-14]]\n"},{"id":"32xu4lb2w","title":"Top","content":"\n[[Rhizoroji]]は[[morvra]]のデジタルガーデンです。自作のノートツール[[Rhizonote]]で書いた断片を公開しています。\n\n名前は地下茎（Rhizome）と茶庭の露地（Roji）から。完成した記事を並べるのではなく、書きかけの断片や成長途中の考察が混ざったまま置いてあります。リンクという飛び石を渡って、気の向くまま散策してください。\n"},{"id":"llfaalsug","title":"d-PoIC","content":"\n自作の[[PoIC]]用Webアプリ。\n\n- [d-PoIC](https://morvra.github.io/poic/)\n\n主な機能\n\n- 4タイプ+タグでの分類\n- 内部リンクでカード下部に[[2hop link]]を表示\n- HUBカードの作成\n- サイドにカードを展開して2つ並べる\n- [[CardBoard]]と連携\n- 複数カードをOPMLエクスポート\n- Dropbox同期"},{"id":"25rv5jzih","title":"ブラケティング","content":"\n[[Cosense]]（Scrapbox）で生まれた、角括弧でリンク化することをさす言葉。\n\n参考\n- [ブラケティング - Cosense ヘルプ](https://scrapbox.io/help-jp/%E3%83%96%E3%83%A9%E3%82%B1%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0)\n\nこの[[Rhizonote]]でもWikiリンク形式を採用しているのでブラケティングでリンク化する。"},{"id":"oiqsfatz9","title":"Rhizonoteの中身を公開するとしたら","content":"\n仕組みを夢想する。[[デジタルガーデン]]の思想的には他者に開かれてるのがデフォ。\n\nまず、[[Rhizonote]]でノートごとにPublishパラメータをオンする\n（ノート情報のiアイコンの横にオンオフ切り替えボタンを作成する。デフォルトではオフ）この機能は基本的には開発者用でオプションでそもそも表示させないのをデフォにしとく。\n\nそして、GitHubActionsでDropboxAPIを叩いて Publish がオンになっているノートだけをMarkdownファイルとしてGithubにアップする。毎日定時でチェック。\n\nそれをGithubPagesで公開する。デザインは基本的にRhizonote準拠で、ノートはHTMLとして読めるようになっていて、Wikiリンクも普通に動く。ノート本文の下部に関連リンクが並んでいる。サイドバーには公開済みページが並んでいる（BookmarkやフォルダもRhizonoteと同じ）。いわばプレビュー状態だけのRhizonote的な見た目。\n\nちなみに非公開ノートへのリンクは素のテキストとして表示される。\n\nこの発想でできたのがこのサイト[[Rhizoroji]]。"},{"id":"acwtu54ko","title":"バイブコーディングの積み重ねの無さ","content":"\nGoogleAIStudioやClaudeにめちゃくちゃ頼って[[バイブコーディング]]でツールを作って遊んでいる。\n\nプロンプトの作り方やエラーの修正依頼の手順などは多少上手く(？)なってる感あるんだけど、いかんせんコードの中身について理解が及ばず、時間を消費してる感触がある。もちろん単なる消費とは思ってないんだけど、コピペに頼りつつ自分でコード書いてた時より身になってないと感じる。\n\n追記 2026-12-15\n- なんか上記のようなこと気にしてられないレベルで開発速度上げられるし、進化のスピードも早いからそれに乗って自分のやりたいことできるのであればそれでいいって感じになってきた。"},{"id":"w8wi7v6mk","title":"About","content":"\n[[Rhizoroji]]は[[morvra]]が自作のノートアプリ[[Rhizonote]]で書いた思考の断片を、公開・共有するための場所です。\n\n## コンセプト：Rhizome × 露地\n\n名前の由来は、生物学的な「地下茎（Rhizome）」と、茶庭における「露地（Roji）」を掛け合わせたものです。\n\n- Rhizome: 地下で網目状に広がり、予期せぬ場所から芽を出す思考の繋がり。\n- 露地: 茶室（本質的な場）へ至るまでの、自然の姿を尊ぶ庭園。\n\n茶室の露地がそうであるように、ここには作為的な完成品ばかりではなく、ありのままの「自然な思考」を置いています。リンクという飛び石を渡りながら、網目状に広がる知識の散策を楽しんでいただければ幸いです。\n\n## デジタルガーデンとして\n\nこの場所は、いわゆる[[デジタルガーデン]]です。（Topページのカード一覧は更新日順なのでその点では思想に反していますが）\n\n庭の草木が日々形を変えるように、ここにあるノートも、\n\n- 書きかけの断片（Seed）\n- 成長途中の考察（Sprout）\n- あるいは真偽不明の仮説\n\nなどが混在しています。\n\n完成された「記事」を並べる場所ではなく、思考が育っていくプロセスそのものを公開しています。"},{"id":"i3se1s8rf","title":"2hop link","content":"\nノートアプリ等でページのリンク先（バックリンク含む）とそのページのリンク先を関連ページとして表示する機能。\n\n- [[セレンディピティ]]が起こりやすい\n- [[Cosense]]がオリジナルだと思う\n  - [2 hop link - 橋本商会](https://scrapbox.io/shokai/2_hop_link)\n"},{"id":"utpy3yn1b","title":"Rhizoroji","content":"\n[[morvra]]の[[デジタルガーデン]]。\n自作ノートアプリ、[[Rhizonote]]に書いたノートを公開する場所。\n\n- [Rhizoroji](https://morvra.github.io/rhizoroji/)\n\n名前の由来はRhizome + 露地。詳しくは[[About]]で。"},{"id":"kz3v7rbeb","title":"Rhizonoteの参考資料","content":"\n[[Rhizonote]]を開発するうえで参考になりそうなものを集める\n\n- [[Cosense]], [[Obsidian]]関連のページはそのまま使えることが多そう\n- [[ブラケティング]]\n- [[デジタルガーデン]]\n- [[B-TRON]]\n- [Linking Your Thinking](https://www.linkingyourthinking.com/)\n- [アトミックノートの作り方 - ごりゅご.com](https://goryugo.com/20220930/how-to-take-atomic-notes/)\n"},{"id":"ztuu4a1f1","title":"Cosense","content":"\nCosenseは、[[Helpfeel]]が提供する共同編集型のノートサービス。旧称はScrapboxで、2024年にCosenseへ改名した。\n\n![](https://gyazo.com/556937b99c257b6b16ebb159a1594548/thumb/300)\n\n特徴は、フォルダや階層ではなく[[内部リンク]]でページ同士をつなぐこと。`[ページ名]` と書くだけでリンクになり、ページの下部にはリンク先（1hop）と、その先（2hop）の関連ページがカードとして並ぶ（[[2hop link]]）。まだ存在しないページへのリンクもそのまま置けて、あとからページを作るとつながる。記法はMarkdownではなく独自のもので、行頭の空白によるインデントで箇条書きを作る。\n\n[[d-PoIC]]や[[Rhizonote]]の関連リンク表示は、Cosenseのこの形が元になっている。\n\n- Huginnによる作成：[[2026-12-15]]\n"},{"id":"czwbi3psw","title":"1カード1テーマだから、テーゼをタイトルにできる","content":"\n本文にテーマが一つしか入っていなければ、その主張は一文で言い切れる。その一文がそのままタイトルになる。\n\n逆にタイトルを言い切り文にできない時は、本文にテーマが2つ入っているか、まだ主張が固まっていない。無理に[[テーゼ]]を付けると、タイトルが本文の一部しか表さなくなる。だから順序は「分ける → 言い切る」。\n\n1カード1テーマ（本文の原則）とテーゼをタイトルにする（タイトルの原則）は、別のルールじゃなくて同じことの表と裏。\n\n関連：[[発見カードのタイトルは内容が想起できるものにする]],[[カードには一つの事柄についてのみ書く]]"},{"id":"mqu8yhpb1","title":"セレンディピティ","content":"\n思いがけない偶然をきっかけに、発見や幸運をつかむこと（またはその力）\n\n> 「serendipity」という言葉は、イギリスの政治家にして小説家であるホレス・ウォルポールが1754年に生み出した造語であり、彼が子供のときに読んだ『セレンディップの3人の王子 (The Three Princes of Serendip)』という童話にちなんだものである。セレンディップとはセイロン島、現在のスリランカのことであるから、すなわち、題名は「スリランカの3人の王子」という意味である。ウォルポールがこの言葉を初めて用いたのは、友人に宛てた書簡において、自分がしたちょっとした発見について説明しているくだりにおいてであり、その書簡の原文も知られている。\n> [セレンディピティ - Wikipedia](https://ja.wikipedia.org/wiki/%E3%82%BB%E3%83%AC%E3%83%B3%E3%83%87%E3%82%A3%E3%83%94%E3%83%86%E3%82%A3)\n\n"},{"id":"nwf0yjdcx","title":"Zettelkasten","content":"\nドイツの社会学者[[ニクラス・ルーマン]]が使っていたカード式の知識管理法。紙のカード約9万枚を箱に入れ、生涯で70冊以上の本と数百の論文を書いた。\n\n核になる考え方は4つ。\n\n## 1枚1アイデア\n\nカードには1つの考えだけを、自分の言葉で完結するように書く。引用の切り抜きではなく「自分はこう理解した」という文にする。書けないなら理解していない、という判定にもなる。→[[カードには一つの事柄についてのみ書く]]\n\n## リンクでつなぐ、分類しない\n\nフォルダやカテゴリで整理する代わりに、関連するカード同士を参照し合う。1枚のカードが複数の文脈に属せる。ルーマンは「箱との対話」と呼んでいて、探すためではなく、つながりを辿って予想外の組み合わせに出会うための仕組みだった。\n\n## 枝分かれ（Folgezettel）\n\n新しいカードは既存のカードの後ろに差し込み、番号を枝分かれさせる（1→1a→1a1…）。考えの系譜が並びとして残る。\n\n## 索引と構造ノート\n\n入口になる索引カードと、テーマ全体を見渡して論の流れを書く構造ノートがある。書く時は構造ノートを骨格にしてカードを並べ替える。\n\n[[Zettlekastenの考え方でRhizonoteに活かせる点]]\n\n- Huginnによる作成：[[2026-12-17]]\n"},{"id":"kd5u7z9ty","title":"自分が見返したくなるドックをつくる","content":"\n[[PoIC]]ではドックを走査・[[カードを繰る]]ことで発見・再生産が行われる。\nそのためには自分が見返したくなるドックを作れているかが肝心。\n\n見返したくなるドックのデザイン\n- CSSや配置のUI\n- カードに何が書かれているか\n  - 日付タイトルのカードばかりが並んでいるドックでは積極的に見返したくならない\n\n- [[Rhizonote]]ならAll Notesを見返したくなるように（何が書かれているか含めた）デザインすること。\n"},{"id":"twxt5ge7q","title":"発見カードのタイトルは内容が想起できるものにする","content":"\n[[PoIC]]における発見カードのタイトルは、短文で本文を要約するのが基本。\n\n理想は読んだらカードの内容が想起されるタイトル。\n一覧を繰るとき最初に目に入るのはタイトル。内容が思い出せないタイトルが並んでいるとノイズになる。\n\nだから発見カードのタイトルは、内容を要約した短文にする。タイムスタンプだけ、単語だけ、「〇〇について」だけは手がかりにならない（単語についての参照や単なる記録なら問題ない）。タイトルが「〇〇について」にしかならない時は、本文にテーマが2つ入っている合図。その場合は先に分ける。\n\n（2026-12-02、[[倉下忠憲]]のデジタルカード法を読んで考えたことから）"},{"id":"y42s6r630","title":"心が動いたらカードにする","content":"\n[[自分が見返したくなるドックをつくる]]で書いたように、[[PoIC]]でもっと自分のドックを読み返したい。\n\nそのために自分が面白いと思えるドックにする必要があると考えていたのだが、それなら「面白いと思ったことをカードにすれば自ずと面白いドックになるのでは？」とややトートロジー的なことを思いついた。\n\nこれからはタイトル通り、「心が動いたらカードにする」と決めてカードを書いていこう。\n\n主客転倒っぽい表現になるけど、たくさんカードを書きたいから心を動かしにいく効果も期待できる。ラジオパーソナリティのトークをつくるためにコトを起こす的な。"},{"id":"yf1tjfu4q","title":"カードには一つの事柄についてのみ書く","content":"\nそれぞれ独立して意味として完結しているとよい。他のカードとつながりやすくなるし、単体で読んで意味がわかるのも大事。\n\n[[豆論文]]や[Evergreen notes should be atomic](https://notes.andymatuschak.org/zNUaiGAXp21eorsER1Jm9yU)に詳しい。\n"},{"id":"oy5whn1aa","title":"morvra lists","content":"\n[[morvra]]が運営している個人サイト。\n\n考えたこと、調べたこと、作ったものなどなんでも書く場所。"},{"id":"tp27wiubq","title":"アウトライナー","content":"\nテキストを階層構造で書くためのツール、あるいはその形式のこと。項目をインデントで入れ子にして、折りたたんだり、順番を入れ替えたり、一部だけにズームして書いたりできる。代表的なものに[[WorkFlowy]]、[[Dynalist]]、[[OmniOutliner]]など。"},{"id":"bl0e21mj3","title":"WorkFlowy","content":"\n[[アウトライナー]]のWEBサービス。すべてが箇条書きの項目として無限に階層化でき、項目ごとにズームインしてその配下だけを一画面として扱える。カレンダー、タグ、検索、ミラー（同じ項目を複数箇所に表示する）などの機能がある。\n\n- [WorkFlowy - Organize your brain.](https://workflowy.com/)\n\n![](https://gyazo.com/893ca582266b0140a78db3c4bc6b8ac4/thumb/300)\n\n個人サイト[[morvra lists]]のコンテンツはここで書いている。\n\n仕組みとしては、APIを使って特定のハッシュタグ付きの項目とその下位項目をHTML化して、記事や個人ニュースサイト的ページとして公開している。\n"},{"id":"ow2ke790o","title":"メタノート","content":"\n1つのテーマのノート群についてを書くノート。個々のノートへのリンクを並べるだけでなく、それぞれが何を主張していて、どういう関係にあるか（続き、反論、具体例、未解決の問い）を一言添えて書く。\n\n[[Zettelkasten]]でいう構造ノートに近い。関連がたまってきたら作って整理する。\n\nタイトルの頭に🗺️を付けるのが印。例：`[[🗺️知的生産のメタノート]]`\n\n## 『思考の整理学』でのメタ・ノート\n\n外山滋比古[[『思考の整理学』]]（1983）では、思いつきを三段階で濾過する仕組みとして出てくる。\n\n1. 手帖：着想やヒントを書き留める。通し番号を振り、項目ごとに線で区切る\n2. ノート：しばらく寝かせて見返し、まだ面白いものだけを写す。1ページに1項目、見出しを付け、新たに思いついたことも書く\n3. メタ・ノート：さらに寝かせ、それでも生きているテーマを移す。2ページに1項目\n\nポイントは、選別を自分の判断ではなく時間に任せること。寝かせている間に色あせたものは捨て、残ったものだけが次の段階へ進む。移すたびに新しいコンテクストに入るので、思考が活発になる可能性がある、という理屈。メタ・ノートに入ったものは長期の関心事になるはずだが、毎日覗いてはいけない。記録して安心して、しばらく頭から離す。\n\n思考の整理とは、低次の思考を抽象のハシゴを登ってメタ化していくことだ、というのが本全体の主張で、メタ・ノートはその実践装置になっている。\n\n## 自分の運用との関係\n\nここのメタノート（見取り図）と外山のメタ・ノート（濾過の最終段階）は、形は違うけど「一段メタな場所に移す」という点で重なる。\n\n濾過の方は、デイリーのメモ（手帖）→ カード化（ノート）→ メタノートに載る（長期の関心）という流れとして読める。[[思ったことは発見ではない]]の「思いつきを深掘りして考えたことにする」とも接続する。\n\n- Huginnによる作成：[[2026-12-17]]\n"},{"id":"9dpcmn081","title":"メタノートのタイトル冒頭に🗺️をつける","content":"\n[[メタノート]]は他ページと差別化してひとめでわかるようにタイトル冒頭に🗺️地図の絵文字をつけるルールをおもいついた。\n"},{"id":"2i0f2mwmq","title":"Rhizonoteに何を書くか","content":"\n[[2026-12-16]]からデイリーをWorkflowyから移行して、何か書く際の入口・メインとして使い始めた。\n\n改めてRhizonoteに何を書いていくか思いつくままに書いてみる。\n\n- [[デイリーノート]]\n  - 生活記録（食事・体調・天気・排便・運動など）\n  - インプットしたもの\n  - 基本的にはここを開いておいてなんでも書いていく。\n  - → ページ化したいものは切り出しして独立\n- 発見・アイディア\n  - ある程度関連がたまったら[[メタノート]]を作って整理\n- プロジェクトについて考える・まとめる\n  - タスク→実行日決まったらGoogleカレンダー→[[Taskrono]]\n- メディアログ\n  - 記事・本・映画等『タイトル』ページを作っておく\n- 気になったこと、調べたこと\n  - [[PKM]]的な使い方？\n- AIとの問答をまとめて書いてもらう\n- 英語の勉強ノート\n- 料理のレシピ"},{"id":"6bhagfw5v","title":"Rhizonoteは自分Wikiとして使う","content":"\nWorkflowyとRhizonoteの使い分けを考えていて、「[[Rhizonote]]は自分[[Wiki]]として使うくらいの距離感がいい」かもという結論に至った。\n\nデイリーノートは一旦おやすみ。\n"},{"id":"00i220n5o","title":"テーゼ","content":"\nカードの主張を一文で言い切ったもの。名詞的なタイトル（標題＝トピックの名前）と対になる概念。\n\n源流は[[梅棹忠夫]]の[[豆論文]]の「みだし」の話で、標題か、一行サマリーか、という対比。\n例：\n- 名詞的：「豆論文の『見出し』の書き方」\n- テーゼ的：「豆論文の『見出し』は標題ではなく一行サマリーを書く」\n\nルーマンのカードでは、本文の一文がテーゼであり、タイトルの役割を果たしていた。パラグラフライティングで書かれたカードは一文目がテーゼになる。\n\n機能の違い：テーゼは文の中に埋め込むと接続詞で受けて次の主張を呼び起こす（次なるテーゼ）。名詞的なタイトルは文の補足の部品として働く。数えられる単位でもあり、「一つのこと」の種別の一つが「1テーゼ」。\n\n注意：テーゼ化は要約なので、自分の解釈に寄ってニュアンスがずれることがある。梅棹は「標題でもいい」とも書いている。\n\n出典：[[倉下忠憲]]「[名詞的なカード、テーゼ的なカード](https://scrapbox.io/rashitamemo/%E5%90%8D%E8%A9%9E%E7%9A%84%E3%81%AA%E3%82%AB%E3%83%BC%E3%83%89%E3%80%81%E3%83%86%E3%83%BC%E3%82%BC%E7%9A%84%E3%81%AA%E3%82%AB%E3%83%BC%E3%83%89)」「[「一つのこと」の種別](https://scrapbox.io/rashitamemo/%E3%80%8C%E4%B8%80%E3%81%A4%E3%81%AE%E3%81%93%E3%81%A8%E3%80%8D%E3%81%AE%E7%A8%AE%E5%88%A5)」ほか"},{"id":"9nmk6lw5f","title":"カード箱と対話する","content":"\n[[Zettelkasten]]ではカード箱を単なるメモの保管庫ではなく、対話のパートナーとして扱う。\n過去のカードを見返してリンクさせたり、発展・反論したカードを作成することで思考を深める。\n\n関連: [[自分が見返したくなるドックをつくる]]"},{"id":"o06carmep","title":"Zettlekastenの考え方でRhizonoteに活かせる点","content":"\nfrom [[Zettelkasten]]\n\nリンク中心・分類しない・[[2hop link]]で再会する、という骨格はすでに近い。\n\n取り入れられそうなのはこの辺。\n\n- 「自分の言葉で1枚完結」の判定。リンク先を読まないと意味が取れないノートは、まだカードになっていない\n- ハブノートをリンク集で終わらせず、テーマの見取り図を書く構造ノートにする\n- リンクに理由を一言添える。「`[[X]]`とは逆の話」のように書くと、後で辿った時に接続の意味が残る\n- 「この考えはあの考えの続き/反論」という系譜をリンクの文脈として残す\n\n逆に番号体系そのものと厳密な原子化のルール化は要らない。デイリーや生活記録のような「考え」以外のものも同じ箱に入っている運用とは合わない。\n"},{"id":"bnzc9x97r","title":"冬至","content":"\n[[二十四節気]]のひとつで、一年で最も昼が短く、夜が長い日。太陽の黄経が270度に達する日で、12月21日か22日ごろにあたる。\n\nこの日を境に昼が少しずつ長くなっていくことから、[[一陽来復]]（陰が極まって陽に転じる）として、古くから一年の節目として祝われてきた。冬至を正月としていた時代もある。\n\n日本では、栄養のある[[かぼちゃ]]を食べる、[[ゆず湯]]に入るといった風習がある。かぼちゃは保存が利き、栄養価が高いことから冬の食料として重宝された。ゆず湯は香りで邪気を払い、血行を良くして風邪を防ぐとされる。「冬至にゆず湯に入ると風邪をひかない」と言われる。\n\n- Huginnによる作成：[[2026-12-22]]\n"},{"id":"utxwm9z5c","title":"二十四節気","content":"\n太陽の黄経を15度ごとに24等分して一年を分けたもの。中国で生まれ、日本でも季節の目安として使われてきた。日付は年によって前後する。\n\n## 春\n- [[立春]]（2月4日ごろ）：春の始まり。旧暦では一年の始まりとされた\n- [[雨水]]（2月19日ごろ）：雪が雨に変わり、氷が溶け始める\n- [[啓蟄]]（3月6日ごろ）：冬ごもりの虫が土から出てくる\n- [[春分]]（3月20日ごろ）：昼と夜の長さがほぼ等しい。春のお彼岸の中日\n- [[清明]]（4月5日ごろ）：万物が清らかで生き生きする\n- [[穀雨]]（4月20日ごろ）：穀物を育てる春の雨が降る\n\n## 夏\n- [[立夏]]（5月6日ごろ）：夏の始まり\n- [[小満]]（5月21日ごろ）：草木が茂り、万物が満ちていく\n- [[芒種]]（6月6日ごろ）：芒（のぎ）のある穀物の種をまく時期\n- [[夏至]]（6月21日ごろ）：一年で最も昼が長い\n- [[小暑]]（7月7日ごろ）：暑さが本格的になり始める。梅雨明けのころ\n- [[大暑]]（7月23日ごろ）：一年で最も暑い時期\n\n## 秋\n- [[立秋]]（8月8日ごろ）：秋の始まり。残暑見舞いはここから\n- [[処暑]]（8月23日ごろ）：暑さが収まり始める\n- [[白露]]（9月8日ごろ）：草に朝露がつく\n- [[秋分]]（9月23日ごろ）：昼と夜の長さがほぼ等しい。秋のお彼岸の中日\n- [[寒露]]（10月8日ごろ）：露が冷たく感じられる\n- [[霜降]]（10月23日ごろ）：霜が降り始める\n\n## 冬\n- [[立冬]]（11月7日ごろ）：冬の始まり\n- [[小雪]]（11月22日ごろ）：雪が降り始める\n- [[大雪]]（12月7日ごろ）：雪が本格的に降る\n- [[冬至]]（12月22日ごろ）：一年で最も昼が短い\n- [[小寒]]（1月5日ごろ）：寒さが厳しくなり始める。寒の入り\n- [[大寒]]（1月20日ごろ）：一年で最も寒い時期\n\n- Huginnによる作成：[[2026-12-22]]\n"},{"id":"qq45xu1zm","title":"Rhizonote","content":"\n- [Rhizonote](https://morvra.github.io/rhizonote/)\n\n自作の[[Markdown]]エディタ。\nブラウザで動く[[Obsidian]]的なものがほしくて開発を始めた。\n\nおもにGoogleAIStudioで[[バイブコーディング]]して作成した。\n\n- [[Dropbox]]で同期する\n- マークダウンプレビュー\n- [[内部リンク]]をWikiリンク方式で扱える\n  - `[[`を入力するとリンク先の候補が表示\n  - [[2hop link]]で関連ページを表示\n- タスク行を抽出して一覧\n- [[デイリーノート]]とそのテンプレート\n- Split viewでノートを並べられる（プレビュー用にも）\n- ランダムノート表示\n- リスト記号やインデントの自動挿入\n- すべてのノートをGridで表示して閲覧\n- サイドバーでエクスプローラー\n- 複数行選択から新規ノートとして切り出し\n\n[[2026-12-17]] 新ファビコンをMuseで作成\n![](https://gyazo.com/740e619f77c868b8e13775e2bcd2a941/thumb/300)\n"},{"id":"46v5b4540","title":"バイブコーディング","content":"\nバイブコーディング（Vibe Coding）\n\nAIと共同で開発する際、ユーザーがふわっとした（バイブス重視の）指示でもAIが実行可能なコードに変換してくれる様からこのような言葉になった（多分）\n\n- [バイブコーディングとは| IBM](https://www.ibm.com/jp-ja/think/topics/vibe-coding)\n> バイブコーディングは、ユーザーが平易な音声を使用して意図を表現し、AIがその思考を実行可能なコードに変換する、コーディングにおける新たな試みです。バイブコーディングの目標は、AIエージェントがコーディング・アシスタントとして機能し、リアルタイムで提案を行い、退屈なプロセスを自動化し、標準的なコードベース構造を生成する、AI搭載の開発環境を構築することです。\n\n[[気になる言葉]]"},{"id":"0g0xfg1hn","title":"Taskrono","content":"\n[[タスクシュート]]の思想を下敷きにした自作の[[タスク管理]]ツール。\n\n![](https://gyazo.com/cdb457f7c97bcfc3c4bc835b1d917072/thumb/300)\n\n- 行動ごとに開始・完了時刻を記録\n  - タスクごとに見積もり\n  - サブタスク・メモもつけられる\n  - 割り込み・中断・開始時刻を前のタスク完了の時間に合わせる機能など\n- 1日1シートで管理\n- 基本リピートタスクで管理\n- 時間帯をセクションで区切る\n- URLスキームやリンクで他アプリやサイトに移動\n- ドラッグ・アンド・ドロップで移動\n- Inboxで実行日が決まってないタスクを保留\n- Dropboxで同期\n- 分析ページでプロジェクトごとの時間やタスク・メモで検索\n"},{"id":"hv17c1h0t","title":"気になる言葉","content":"\n気になって調べた言葉を収集。\nWikipediaや生成AIからの引用が多め。"},{"id":"7l1p95dly","title":"『ただ君に晴れ』ヨルシカ 合唱Cover","content":"\n[[好き]] [[音楽]]\n\nhttps://www.youtube.com/watch?v=G-mffh-kAuE\n[ただ君に晴れ / ヨルシカ【合唱 重唱】 - YouTube](https://www.youtube.com/watch?v=G-mffh-kAuE)\n\n"},{"id":"0penhywtf","title":"『where are you』麒麟・川島明","content":"\n[[好き]] [[音楽]] [[川島明]]\n\nhttps://www.youtube.com/watch?v=fPkDlLrLrGk&pp=0gcJCdgAo7VqN5tD\n[麒麟・川島明「where are you」MUSIC VIDEO - YouTube](https://www.youtube.com/watch?v=fPkDlLrLrGk&pp=0gcJCdgAo7VqN5tD)\n\n"},{"id":"n8rd8in3e","title":"『きざし』ハラダ合唱団","content":"\n[[好き]] [[音楽]]\n\nhttps://www.youtube.com/watch?v=J_KyXysMw5w\n"},{"id":"yoypwawgf","title":"Biebl: Ave Maria (Angelus Domini)","content":"\n- ハーモニーの美しさはアカペラアンサンブル随一の名曲。\n- 最後のAmenの繰り返しで毎回鳥肌が立つ\n\n[[好き]] [[アカペラ]] [[音楽]]\n\n▼ [[CHANTICLEER]]による演奏。重厚感たまらん。ソリストもうんまい。\nhttps://www.youtube.com/watch?v=XVyCJlPiHFg\n\n▼ VOCES8\nhttps://www.youtube.com/watch?v=41KBZsdC2dw\n\n▼ A Virtual Choir Multitrack 音程わかりやすい\nhttps://www.youtube.com/watch?v=nP1ZCj7BNC0\n"},{"id":"wik2azond","title":"意味のない夜って、贅沢だ","content":"\n[[オードリー]]が出演したマクドナルドのCMのコピー\nhttps://www.youtube.com/watch?v=IJdhTboHXq0\n\n[[好き]]な言葉だ。[[無の会話]]とも通じる概念な気がする。"},{"id":"osmrkhrqh","title":"好き","content":"\n好きなモノ・コトを集めてる。"}];
+      
+      function toggleTheme() {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+      }
+      
+      function openRandomNote() {
+        const randomId = allNoteIds[Math.floor(Math.random() * allNoteIds.length)];
+        window.location.href = randomId + '.html';
+      }
+      
+      function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const main = document.getElementById('main');
+        const overlay = document.querySelector('.overlay');
+
+        if (window.innerWidth <= 768) {
+          sidebar.classList.toggle('open');
+          overlay.classList.toggle('show');
+          return;
+        }
+
+        const root = document.documentElement;
+        const willClose = root.getAttribute('data-sidebar') !== 'closed'
+          && !sidebar.classList.contains('closed');
+        sidebar.classList.toggle('closed', willClose);
+        main.classList.toggle('expanded', willClose);
+        if (willClose) {
+          root.setAttribute('data-sidebar', 'closed');
+          localStorage.setItem('sidebar', 'closed');
+        } else {
+          root.removeAttribute('data-sidebar');
+          localStorage.setItem('sidebar', 'open');
+        }
+      }
+      
+      function toggleFolder(header) {
+        const icon = header.querySelector('.folder-icon');
+        const notesList = header.nextElementSibling;
+        
+        icon.classList.toggle('collapsed');
+        notesList.classList.toggle('collapsed');
+      }
+      
+      function handleResize() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.querySelector('.overlay');
+        
+        if (window.innerWidth > 768) {
+          sidebar.classList.remove('open');
+          overlay.classList.remove('show');
+        }
+      }
+      
+      function toggleSearch() {
+        const modal = document.getElementById('searchModal');
+        const input = document.getElementById('searchInput');
+        const isOpen = modal.classList.contains('show');
+        
+        if (isOpen) {
+          modal.classList.remove('show');
+          input.value = '';
+          document.getElementById('searchResults').innerHTML = '';
+        } else {
+          modal.classList.add('show');
+          setTimeout(() => input.focus(), 100);
+        }
+      }
+      
+      function closeSearchOnOverlay(event) {
+        if (event.target.id === 'searchModal') {
+          toggleSearch();
+        }
+      }
+      
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+      
+      function highlightText(text, query) {
+        if (!query) return escapeHtml(text);
+        const escapedText = escapeHtml(text);
+        const parts = [];
+        let remaining = escapedText;
+        let lowerRemaining = remaining.toLowerCase();
+        const lowerQuery = query.toLowerCase();
+        
+        while (true) {
+          const index = lowerRemaining.indexOf(lowerQuery);
+          if (index === -1) {
+            parts.push(remaining);
+            break;
+          }
+          parts.push(remaining.slice(0, index));
+          parts.push('<span class="search-result-highlight">' + remaining.slice(index, index + query.length) + '</span>');
+          remaining = remaining.slice(index + query.length);
+          lowerRemaining = remaining.toLowerCase();
+        }
+        
+        return parts.join('');
+      }
+      
+      function performSearch(query) {
+        const resultsDiv = document.getElementById('searchResults');
+        
+        if (!query.trim()) {
+          resultsDiv.innerHTML = '';
+          return;
+        }
+        
+        const lowerQuery = query.toLowerCase();
+        const results = allNotes
+          .filter(note => {
+            const titleMatch = note.title.toLowerCase().includes(lowerQuery);
+            const contentMatch = note.content.toLowerCase().includes(lowerQuery);
+            return titleMatch || contentMatch;
+          })
+          .map(note => {
+            const titleMatch = note.title.toLowerCase().includes(lowerQuery);
+            let snippet = note.content;
+            
+            // 画像を削除
+            while (snippet.includes('![')) {
+              const start = snippet.indexOf('![');
+              const end = snippet.indexOf(')', start);
+              if (end === -1) break;
+              snippet = snippet.slice(0, start) + snippet.slice(end + 1);
+            }
+            
+            // Wikiリンクをテキストに置換
+            while (snippet.includes('[[')) {
+              const start = snippet.indexOf('[[');
+              const end = snippet.indexOf(']]', start);
+              if (end === -1) break;
+              const title = snippet.slice(start + 2, end);
+              snippet = snippet.slice(0, start) + title + snippet.slice(end + 2);
+            }
+            
+            // 改行や特殊文字をスペースに置換
+            snippet = snippet.split('').map(c => {
+              if (c === '#' || c.charCodeAt(0) === 10 || c.charCodeAt(0) === 13 || c.charCodeAt(0) === 9) {
+                return ' ';
+              }
+              return c;
+            }).join('');
+            
+            // 連続スペースを1つに
+            const words = snippet.split(' ').filter(w => w.length > 0);
+            snippet = words.join(' ');
+            
+            if (!titleMatch) {
+              const index = snippet.toLowerCase().indexOf(lowerQuery);
+              if (index >= 0) {
+                const start = Math.max(0, index - 60);
+                const end = Math.min(snippet.length, index + query.length + 60);
+                snippet = (start > 0 ? '...' : '') + snippet.slice(start, end) + (end < snippet.length ? '...' : '');
+              }
+            } else {
+              snippet = snippet.slice(0, 120);
+            }
+            
+            return { ...note, snippet };
+          })
+          .slice(0, 50);
+        
+        if (results.length === 0) {
+          resultsDiv.innerHTML = '<div class="search-no-results">No results found</div>';
+          return;
+        }
+        
+        resultsDiv.innerHTML = results.map(result => 
+          '<a href="' + result.id + '.html" class="search-result-item">' +
+            '<div class="search-result-title">' + highlightText(result.title, query) + '</div>' +
+            '<div class="search-result-snippet">' + highlightText(result.snippet, query) + '</div>' +
+          '</a>'
+        ).join('');
+      }
+      
+      document.addEventListener('DOMContentLoaded', () => {
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+          searchInput.addEventListener('input', (e) => {
+            performSearch(e.target.value);
+          });
+        }
+        
+        // Ctrl+K or Cmd+K でサーチを開く
+        document.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+            e.preventDefault();
+            toggleSearch();
+          }
+          if (e.key === 'Escape') {
+            const modal = document.getElementById('searchModal');
+            if (modal.classList.contains('show')) {
+              toggleSearch();
+            }
+          }
+        });
+      });
+      
+      window.addEventListener('resize', handleResize);
+    
+  </script>
+</body>
+</html>
