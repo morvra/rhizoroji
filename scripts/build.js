@@ -1738,7 +1738,7 @@ notes.forEach(note => {
     .related-card-text {
       flex: 1;
       min-width: 0;
-      padding: 0.75rem;
+      padding: 4px 8px 12px;
       overflow: hidden;
     }
     .related-card-text.has-direction {
@@ -2065,7 +2065,7 @@ notes.forEach(note => {
       opacity: 1;
     }
     .card-body {
-      padding: 0.875rem;
+      padding: 4px 8px 12px;
       display: flex;
       flex-direction: column;
       flex: 1;
