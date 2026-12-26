@@ -1948,9 +1948,10 @@ notes.forEach(note => {
       <guid isPermaLink="true">${SITE_URL}${n.id}.html</guid>
       <pubDate>${new Date(n.metadata?.created || 0).toUTCString()}</pubDate>
       <description>${escapeHtml(getSnippet(n.content))}</description>
+      <content:encoded><![CDATA[${renderMarkdownToHTML(n.content, notes).replaceAll(']]>', ']]]]><![CDATA[>')}]]></content:encoded>
     </item>`).join('\n');
   fs.writeFileSync('public/rss.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Rhizoroji</title>
     <link>${SITE_URL}</link>
