@@ -1416,6 +1416,7 @@ function metaTags({ title, description, url, image, type }) {
   <meta property="og:type" content="${type}">
   <meta property="og:url" content="${escapeHtml(url)}">
   <meta property="og:image" content="${escapeHtml(img)}">
+  <link rel="alternate" type="application/rss+xml" title="Rhizoroji" href="${SITE_URL}rss.xml">
   <meta property="og:site_name" content="Rhizoroji">
   <meta name="twitter:card" content="summary">`;
 }
@@ -1939,6 +1940,26 @@ notes.forEach(note => {
   const sortedNotes = notes
     .filter(n => !topNote || n.id !== topNote.id)
     .sort((a, b) => (b.metadata?.created || 0) - (a.metadata?.created || 0));
+
+  // RSS: newest notes first, snippet as description.
+  const rssItems = sortedNotes.slice(0, 50).map(n => `    <item>
+      <title>${escapeHtml(n.title)}</title>
+      <link>${SITE_URL}${n.id}.html</link>
+      <guid isPermaLink="true">${SITE_URL}${n.id}.html</guid>
+      <pubDate>${new Date(n.metadata?.created || 0).toUTCString()}</pubDate>
+      <description>${escapeHtml(getSnippet(n.content))}</description>
+    </item>`).join('\n');
+  fs.writeFileSync('public/rss.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Rhizoroji</title>
+    <link>${SITE_URL}</link>
+    <description>${escapeHtml(topNote ? getSnippet(topNote.content) : 'Rhizoroji')}</description>
+    <language>ja</language>
+${rssItems}
+  </channel>
+</rss>
+`);
 
   const { folders: folderList, rootNotes } = buildFolderStructure(notes);
 
