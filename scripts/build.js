@@ -1739,7 +1739,7 @@ notes.forEach(note => {
     .related-card-text {
       flex: 1;
       min-width: 0;
-      padding: 4px 8px 12px;
+      padding: 8px 8px 12px;
       overflow: hidden;
     }
     .related-card-text.has-direction {
@@ -2087,7 +2087,7 @@ ${rssItems}
       opacity: 1;
     }
     .card-body {
-      padding: 4px 8px 12px;
+      padding: 8px 8px 12px;
       display: flex;
       flex-direction: column;
       flex: 1;
