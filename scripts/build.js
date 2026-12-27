@@ -670,23 +670,7 @@ function generateCommonHTML(currentNoteId = null) {
             </svg>
           </button>
           <a href="index.html" class="site-title">🍵Rhizoroji</a>
-          <div style="display: flex; gap: 0.5rem;">
-            <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
-              <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="5"/>
-                <line x1="12" y1="1" x2="12" y2="3"/>
-                <line x1="12" y1="21" x2="12" y2="23"/>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                <line x1="1" y1="12" x2="3" y2="12"/>
-                <line x1="21" y1="12" x2="23" y2="12"/>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-              </svg>
-              <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-              </svg>
-            </button>
+          <div class="header-actions">
             <button class="search-button" onclick="toggleSearch()" title="Search (Ctrl+K)">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="11" cy="11" r="8"/>
@@ -722,6 +706,11 @@ function generateCommonHTML(currentNoteId = null) {
 `,
     sidebar: `
       <aside class="sidebar" id="sidebar">
+        <button class="sidebar-theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>テーマ切替</span>
+        </button>
         ${folderList.map(folder => `
           <div class="folder-section">
             <div class="folder-header" onclick="toggleFolder(this)">
@@ -840,10 +829,35 @@ function generateCommonHTML(currentNoteId = null) {
       .header-content {
         max-width: 1400px;
         margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+      }
+      .header-content .menu-button { justify-self: start; }
+      .header-actions {
+        display: flex;
+        gap: 0.5rem;
+        justify-self: end;
+      }
+      .sidebar-theme-toggle {
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        gap: 0.5rem;
+        width: calc(100% - 1rem);
+        margin: 0 0.5rem 1rem;
+        padding: 0.5rem;
+        background: none;
+        border: 1px solid var(--border-primary);
+        border-radius: 2px;
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        cursor: pointer;
       }
+      .sidebar-theme-toggle:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+      .sidebar-theme-toggle .sun-icon { display: none; }
+      .sidebar-theme-toggle .moon-icon { display: block; }
+      [data-theme="dark"] .sidebar-theme-toggle .sun-icon { display: block; }
+      [data-theme="dark"] .sidebar-theme-toggle .moon-icon { display: none; }
       .site-title {
         font-size: 1.5rem;
         font-weight: 700;
@@ -2034,11 +2048,17 @@ ${rssItems}
     }
     .top-content img { max-width: 100%; }
     .card-date {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      z-index: 2;
       font-size: 0.75rem;
       color: var(--text-tertiary);
-      margin-top: auto;
-      padding-top: 0.5rem;
+      background: var(--bg-secondary);
+      padding: 2px 6px;
+      border-radius: 2px;
     }
+    .card.no-thumbnail .card-body { padding-bottom: 32px; }
     /* ページタイトル */
     .page-header {
       margin-bottom: 2rem;
@@ -2063,6 +2083,7 @@ ${rssItems}
       flex-direction: column;
       aspect-ratio: 1 / 1;
       text-decoration: none;
+      position: relative;
     }
     .card:hover {
       border-color: var(--accent-primary);
@@ -2093,7 +2114,6 @@ ${rssItems}
       flex: 1;
       min-height: 0;
       overflow: hidden;
-      position: relative;
     }
     .card-title {
       font-size: 0.9375rem;
