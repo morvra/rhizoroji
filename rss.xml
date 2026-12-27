@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Rhizoroji</title>
+    <link>https://morvra.github.io/rhizoroji/</link>
+    <description>Rhizorojiはmorvraのデジタルガーデンです。自作のノートツールRhizonoteで書いた断片を公開しています。feed → https://morvra.github.io/rhizoroji/rss.xml 名前は地下茎（Rh</description>
+    <language>ja</language>
+    <item>
+      <title>可塑性</title>
+      <link>https://morvra.github.io/rhizoroji/230j9u86t.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/230j9u86t.html</guid>
+      <pubDate>Sat, 26 Dec 2026 13:04:41 GMT</pubDate>
+      <description>可塑性（かそせい） &gt; 変形しやすい性質。外力を取り去っても歪みが残り、変形する性質。 &gt; 広辞苑 第5版 読みを忘れがちなのでメモ。 少年法の根拠や、脳についての話ででてきがち。 - [北パブコラム（第25回）：少年事件と「可塑性」（弁護</description>
+      <content:encoded><![CDATA[<p>可塑性（かそせい）</p><blockquote>変形しやすい性質。外力を取り去っても歪みが残り、変形する性質。<br />広辞苑 第5版</blockquote><p>読みを忘れがちなのでメモ。<br />少年法の根拠や、脳についての話ででてきがち。</p><ul><li><a href="https://kp-law.jp/006/204/" target="_blank" rel="noopener">北パブコラム（第25回）：少年事件と「可塑性」（弁護士 岡田常志） - 北千住パブリック法律事務所</a></li></ul><blockquote>少年事件の手続は、成人の刑事事件の手続とは多くの点で違いがありますが、その理由の１つに、『少年には「可塑性（かそせい）」がある』という根本的な考えがあります。</blockquote><ul><li><a href="https://kotobank.jp/word/%E5%8F%AF%E5%A1%91%E6%80%A7-44854" target="_blank" rel="noopener">可塑性(カソセイ)とは？ 意味や使い方 - コトバンク</a></li></ul><blockquote>脳を構成する神経とそのネットワークは固定したものではなく，脳には自分とその周辺の状況に応じて変化する能力があること。脳の可塑性は個体の成長，学習・記憶，神経の再生など多くの現象にかかわることが知られている。たとえば，脳の神経が損傷を受けた場合でも，栄養補給，形態修復などでその機能が回復することがある。また，生後早い時期の神経細胞同士の結合は可塑的であり，その前後でネットワークが大きく変化することがわかっている。たとえば，ネコに縦じまだけを見せ横じまがない世界で飼育すると，横じまが見えないネコに成長することが知られている。これは神経系が自己組織的に構造を変化させる柔軟さに起因していると考えられている。また，神経細胞同士の接合点であるシナプスにあるパターンの電気インパルス (短時間の高頻度刺激) を与えると，シナプス伝導効率が変化し，さらに，このシナプスの伝導効率がしばらくの間保持される現象が起こる。これはシナプスの可塑性を表すが，代表的な例は，海馬 (脳の記憶固定に関係する部位) のニューロンにおけるシナプス長期増強現象である。この現象はかなり長い間持続するため，記憶を司る神経現象ではないかと注目されている。</blockquote><p><a href="hv17c1h0t.html" class="wiki-link">[[気になる言葉]]</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>週刊Rhizoroji</title>
+      <link>https://morvra.github.io/rhizoroji/i3225aiqs.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/i3225aiqs.html</guid>
+      <pubDate>Sat, 26 Dec 2026 11:56:32 GMT</pubDate>
+      <description>その週に気になった記事やコンテンツをまとめて投稿するフォーマット。 2026-12-26 - デイリーノートのメモのリンク末尾に📰をつけておくと、Museが毎週土曜の20時にテンプレートに沿ってまとめてくれるので、それを下敷きに公開する仕</description>
+      <content:encoded><![CDATA[<p>その週に気になった記事やコンテンツをまとめて投稿するフォーマット。</p><p class="lead-in">2026-12-26</p><ul><li>デイリーノートのメモのリンク末尾に📰をつけておくと、Museが毎週土曜の20時にテンプレートに沿ってまとめてくれるので、それを下敷きに公開する仕組みを作った。2027年から開始予定。</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Cosense式箇条書き入力の仕様</title>
+      <link>https://morvra.github.io/rhizoroji/yhyyko207.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/yhyyko207.html</guid>
+      <pubDate>Fri, 25 Dec 2026 11:39:30 GMT</pubDate>
+      <description>Cosense式の箇条書き入力はリスト化や階層の移動が圧倒的に楽になるので神。とくにスマホで編集する時はこれ無いツールでリスト作るのだるすぎる。 Rhizonoteではv3.14.13で実装。 仕様 Spaceキー - 行頭でSpace →</description>
+      <content:encoded><![CDATA[<p><a href="ztuu4a1f1.html" class="wiki-link">[[Cosense]]</a>式の箇条書き入力はリスト化や階層の移動が圧倒的に楽になるので神。とくにスマホで編集する時はこれ無いツールでリスト作るのだるすぎる。</p><p><a href="qq45xu1zm.html" class="wiki-link">[[Rhizonote]]</a>ではv3.14.13で実装。</p><h2>仕様</h2><h3>Spaceキー</h3><ul><li>行頭でSpace → - が入り、カーソルはその後ろへ</li><li>リスト行・タスク行・番号付きリスト行の本文先頭でSpace → 1段インデント（行頭に半角スペース2つ追加）<ul><li>Tabキーと同じ挙動</li></ul></li><li>それ以外の場所では通常のスペース入力</li><li>IME変換中のSpaceは横取りしない</li></ul><h3>Backspaceキー</h3><ul><li>最も浅い段でBackspace → マーカー（- ）自体を削除して通常行に戻る</li><li>リスト行の本文先頭でBackspace → 1段アウトデント<ul><li>Shift+Tabと同じ挙動</li></ul></li></ul><h3>形式</h3><p>入力はCosense式だけど、RhizonoteではMarkdown記法（インデント＝半角スペース2つ＋- ）でやってる。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>リンク集</title>
+      <link>https://morvra.github.io/rhizoroji/iadi20qy9.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/iadi20qy9.html</guid>
+      <pubDate>Wed, 23 Dec 2026 17:09:26 GMT</pubDate>
+      <description></description>
+      <content:encoded><![CDATA[]]></content:encoded>
+    </item>
+    <item>
+      <title>好き</title>
+      <link>https://morvra.github.io/rhizoroji/osmrkhrqh.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/osmrkhrqh.html</guid>
+      <pubDate>Wed, 23 Dec 2026 15:21:29 GMT</pubDate>
+      <description>好きなモノ・コトを集めてる。</description>
+      <content:encoded><![CDATA[<p>好きなモノ・コトを集めてる。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>意味のない夜って、贅沢だ</title>
+      <link>https://morvra.github.io/rhizoroji/wik2azond.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/wik2azond.html</guid>
+      <pubDate>Wed, 23 Dec 2026 15:17:15 GMT</pubDate>
+      <description>オードリーが出演したマクドナルドのCMのコピー。好きぇ。 https://www.youtube.com/watch?v=IJdhTboHXq0 良いコピーだよな。無の会話とも通じる概念な気がする。</description>
+      <content:encoded><![CDATA[<p>オードリーが出演したマクドナルドのCMのコピー。<a href="osmrkhrqh.html" class="wiki-link">[[好き]]</a>ぇ。</p><div class="yt-embed" style="position:relative;aspect-ratio:16/9;max-width:100%;margin:8px 0"><iframe src="https://www.youtube-nocookie.com/embed/IJdhTboHXq0" title="YouTube" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px"></iframe></div><p>良いコピーだよな。<a href="h02t7flb2.html" class="wiki-link">[[無の会話]]</a>とも通じる概念な気がする。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Biebl: Ave Maria (Angelus Domini)</title>
+      <link>https://morvra.github.io/rhizoroji/yoypwawgf.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/yoypwawgf.html</guid>
+      <pubDate>Wed, 23 Dec 2026 15:15:51 GMT</pubDate>
+      <description>- ハーモニーの美しさはアカペラアンサンブル随一の名曲。 - 最後のAmenの繰り返しで毎回鳥肌が立つ 好き アカペラ 音楽 ▼ CHANTICLEERによる演奏。重厚感たまらん。ソリストもうんまい。 https://www.youtube</description>
+      <content:encoded><![CDATA[<ul><li>ハーモニーの美しさはアカペラアンサンブル随一の名曲。</li><li>最後のAmenの繰り返しで毎回鳥肌が立つ</li></ul><p><a href="osmrkhrqh.html" class="wiki-link">[[好き]]</a> アカペラ 音楽</p><p>▼ CHANTICLEERによる演奏。重厚感たまらん。ソリストもうんまい。</p><div class="yt-embed" style="position:relative;aspect-ratio:16/9;max-width:100%;margin:8px 0"><iframe src="https://www.youtube-nocookie.com/embed/XVyCJlPiHFg" title="YouTube" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px"></iframe></div><p>▼ VOCES8</p><div class="yt-embed" style="position:relative;aspect-ratio:16/9;max-width:100%;margin:8px 0"><iframe src="https://www.youtube-nocookie.com/embed/41KBZsdC2dw" title="YouTube" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px"></iframe></div><p>▼ A Virtual Choir Multitrack 音程わかりやすい</p><div class="yt-embed" style="position:relative;aspect-ratio:16/9;max-width:100%;margin:8px 0"><iframe src="https://www.youtube-nocookie.com/embed/nP1ZCj7BNC0" title="YouTube" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px"></iframe></div>]]></content:encoded>
+    </item>
+    <item>
+      <title>『ただ君に晴れ』ヨルシカ 合唱Cover</title>
+      <link>https://morvra.github.io/rhizoroji/7l1p95dly.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/7l1p95dly.html</guid>
+      <pubDate>Wed, 23 Dec 2026 15:13:55 GMT</pubDate>
+      <description>好き 音楽 https://www.youtube.com/watch?v=G-mffh-kAuE [ただ君に晴れ / ヨルシカ【合唱 重唱】 - YouTube](https://www.youtube.com/watch?v=G-mff</description>
+      <content:encoded><![CDATA[<p><a href="osmrkhrqh.html" class="wiki-link">[[好き]]</a> 音楽</p><div class="yt-embed" style="position:relative;aspect-ratio:16/9;max-width:100%;margin:8px 0"><iframe src="https://www.youtube-nocookie.com/embed/G-mffh-kAuE" title="YouTube" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px"></iframe></div><p><a href="https://www.youtube.com/watch?v=G-mffh-kAuE" target="_blank" rel="noopener">ただ君に晴れ / ヨルシカ【合唱 重唱】 - YouTube</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>『where are you』麒麟・川島明</title>
+      <link>https://morvra.github.io/rhizoroji/0penhywtf.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/0penhywtf.html</guid>
+      <pubDate>Wed, 23 Dec 2026 15:10:30 GMT</pubDate>
+      <description>好き 音楽 川島明 https://www.youtube.com/watch?v=fPkDlLrLrGk&amp;pp=0gcJCdgAo7VqN5tD [麒麟・川島明「where are you」MUSIC VIDEO - YouTube](h</description>
+      <content:encoded><![CDATA[<p><a href="osmrkhrqh.html" class="wiki-link">[[好き]]</a> 音楽 川島明</p><div class="yt-embed" style="position:relative;aspect-ratio:16/9;max-width:100%;margin:8px 0"><iframe src="https://www.youtube-nocookie.com/embed/fPkDlLrLrGk" title="YouTube" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px"></iframe></div><p><a href="https://www.youtube.com/watch?v=fPkDlLrLrGk&amp;pp=0gcJCdgAo7VqN5tD" target="_blank" rel="noopener">麒麟・川島明「where are you」MUSIC VIDEO - YouTube</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>『きざし』ハラダ合唱団</title>
+      <link>https://morvra.github.io/rhizoroji/n8rd8in3e.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/n8rd8in3e.html</guid>
+      <pubDate>Wed, 23 Dec 2026 14:56:32 GMT</pubDate>
+      <description>好き 音楽 https://www.youtube.com/watch?v=J_KyXysMw5w</description>
+      <content:encoded><![CDATA[<p><a href="osmrkhrqh.html" class="wiki-link">[[好き]]</a> 音楽</p><div class="yt-embed" style="position:relative;aspect-ratio:16/9;max-width:100%;margin:8px 0"><iframe src="https://www.youtube-nocookie.com/embed/J_KyXysMw5w" title="YouTube" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px"></iframe></div>]]></content:encoded>
+    </item>
+    <item>
+      <title>自作CMS＆デジタルガーデンリンク</title>
+      <link>https://morvra.github.io/rhizoroji/hxfwddah4.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/hxfwddah4.html</guid>
+      <pubDate>Wed, 23 Dec 2026 14:22:13 GMT</pubDate>
+      <description>RhizonoteおよびRhizorojiに活かしたいサイトのリンク集。 デジタルガーデンやCosenseの思想に影響を受けてるサイト多め。 - [garden.ooo ⌇ Baku Hashimoto](https://baku89.co</description>
+      <content:encoded><![CDATA[<p><a href="qq45xu1zm.html" class="wiki-link">[[Rhizonote]]</a>および<a href="utpy3yn1b.html" class="wiki-link">[[Rhizoroji]]</a>に活かしたいサイトの<a href="iadi20qy9.html" class="wiki-link">[[リンク集]]</a>。<br /><a href="qlsszbs3s.html" class="wiki-link">[[デジタルガーデン]]</a>や<a href="ztuu4a1f1.html" class="wiki-link">[[Cosense]]</a>の思想に影響を受けてるサイト多め。</p><ul><li><a href="https://baku89.com/ja/garden" target="_blank" rel="noopener">garden.ooo ⌇ Baku Hashimoto</a><ul><li><a href="https://baku89.com/%E8%87%AA%E4%BD%9CCMS%E4%BB%B2%E9%96%93" target="_blank" rel="noopener">自作CMS仲間 ⌇ Baku Hashimoto</a></li></ul></li><li><a href="https://scrapbox.io/ambien/loam%E3%81%A8%E3%81%84%E3%81%86%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E3%82%A8%E3%83%87%E3%82%A3%E3%82%BF%E3%82%92%E3%81%A4%E3%81%8F%E3%82%8A%E3%81%9F%E3%81%84%EF%BC%88%E4%BB%AE%E7%A7%B0%EF%BC%89" target="_blank" rel="noopener">loamというテキストエディタをつくりたい（仮称） - ambien</a></li><li><a href="https://strata.orito-itsuki.graphics/series/about-hyperstrata/" target="_blank" rel="noopener">シリーズ: Hyperstrata 構想など - 春告げ抹茶ホイップ</a></li><li><a href="https://hanatane.net/" target="_blank" rel="noopener">はなしのタネ</a></li><li><a href="https://aratanagara.com/intertex/" target="_blank" rel="noopener">Intertex - aratanagara™</a></li><li><a href="https://itoito.me/public/ab27adab-1d6e-4fcb-a7c1-5c87098784c5" target="_blank" rel="noopener">itoito.meとは？</a></li><li><a href="https://tksground.pages.dev/?s=%7E%2C%2Fnotes%2Fmw-pmwj2tu9kjmz%2F" target="_blank" rel="noopener">tks ground</a></li><li><a href="https://www.ksugiyama.com/" target="_blank" rel="noopener">ホーム | K. Sugiyama's Digital Garden</a></li><li><a href="https://weblog.yamanoku.net/e/b5e31dfe-1bc2-4d1d-90d7-4b6599f4b573" target="_blank" rel="noopener">weblog.yamanoku.netを作っている - weblog.yamanoku.net</a></li><li><a href="https://infixer.link/infixer.link%E3%82%92%E6%94%AF%E3%81%88%E3%82%8B%E6%8A%80%E8%A1%93" target="_blank" rel="noopener">infixer.linkを支える技術 - infixer.link</a><ul><li><a href="https://infixer.net/blog/2026/tech-stack-2026/" target="_blank" rel="noopener">このブログを支える技術 2026</a></li></ul></li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>二十四節気</title>
+      <link>https://morvra.github.io/rhizoroji/utxwm9z5c.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/utxwm9z5c.html</guid>
+      <pubDate>Tue, 22 Dec 2026 04:44:25 GMT</pubDate>
+      <description>太陽の黄経を15度ごとに24等分して一年を分けたもの。中国で生まれ、日本でも季節の目安として使われてきた。日付は年によって前後する。 春 - 立春（2月4日ごろ）：春の始まり。旧暦では一年の始まりとされた - 雨水（2月19日ごろ）：雪が雨</description>
+      <content:encoded><![CDATA[<p>太陽の黄経を15度ごとに24等分して一年を分けたもの。中国で生まれ、日本でも季節の目安として使われてきた。日付は年によって前後する。</p><h2>春</h2><p class="lead-in"></p><ul><li>立春（2月4日ごろ）：春の始まり。旧暦では一年の始まりとされた</li><li>雨水（2月19日ごろ）：雪が雨に変わり、氷が溶け始める</li><li>啓蟄（3月6日ごろ）：冬ごもりの虫が土から出てくる</li><li>春分（3月20日ごろ）：昼と夜の長さがほぼ等しい。春のお彼岸の中日</li><li>清明（4月5日ごろ）：万物が清らかで生き生きする</li><li>穀雨（4月20日ごろ）：穀物を育てる春の雨が降る</li></ul><h2>夏</h2><p class="lead-in"></p><ul><li>立夏（5月6日ごろ）：夏の始まり</li><li>小満（5月21日ごろ）：草木が茂り、万物が満ちていく</li><li>芒種（6月6日ごろ）：芒（のぎ）のある穀物の種をまく時期</li><li>夏至（6月21日ごろ）：一年で最も昼が長い</li><li>小暑（7月7日ごろ）：暑さが本格的になり始める。梅雨明けのころ</li><li>大暑（7月23日ごろ）：一年で最も暑い時期</li></ul><h2>秋</h2><p class="lead-in"></p><ul><li>立秋（8月8日ごろ）：秋の始まり。残暑見舞いはここから</li><li>処暑（8月23日ごろ）：暑さが収まり始める</li><li>白露（9月8日ごろ）：草に朝露がつく</li><li>秋分（9月23日ごろ）：昼と夜の長さがほぼ等しい。秋のお彼岸の中日</li><li>寒露（10月8日ごろ）：露が冷たく感じられる</li><li>霜降（10月23日ごろ）：霜が降り始める</li></ul><h2>冬</h2><p class="lead-in"></p><ul><li>立冬（11月7日ごろ）：冬の始まり</li><li>小雪（11月22日ごろ）：雪が降り始める</li><li>大雪（12月7日ごろ）：雪が本格的に降る</li><li><a href="bnzc9x97r.html" class="wiki-link">[[冬至]]</a>（12月22日ごろ）：一年で最も昼が短い</li><li>小寒（1月5日ごろ）：寒さが厳しくなり始める。寒の入り</li><li>大寒（1月20日ごろ）：一年で最も寒い時期</li></ul><ul><li>Huginnによる作成：2026-12-22</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>冬至</title>
+      <link>https://morvra.github.io/rhizoroji/bnzc9x97r.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/bnzc9x97r.html</guid>
+      <pubDate>Tue, 22 Dec 2026 04:38:35 GMT</pubDate>
+      <description>二十四節気のひとつで、一年で最も昼が短く、夜が長い日。太陽の黄経が270度に達する日で、12月21日か22日ごろにあたる。 この日を境に昼が少しずつ長くなっていくことから、一陽来復（陰が極まって陽に転じる）として、古くから一年の節目として祝</description>
+      <content:encoded><![CDATA[<p><a href="utxwm9z5c.html" class="wiki-link">[[二十四節気]]</a>のひとつで、一年で最も昼が短く、夜が長い日。太陽の黄経が270度に達する日で、12月21日か22日ごろにあたる。</p><p>この日を境に昼が少しずつ長くなっていくことから、一陽来復（陰が極まって陽に転じる）として、古くから一年の節目として祝われてきた。冬至を正月としていた時代もある。</p><p>日本では、栄養のあるかぼちゃを食べる、ゆず湯に入るといった風習がある。かぼちゃは保存が利き、栄養価が高いことから冬の食料として重宝された。ゆず湯は香りで邪気を払い、血行を良くして風邪を防ぐとされる。「冬至にゆず湯に入ると風邪をひかない」と言われる。</p><ul><li>Huginnによる作成：2026-12-22</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>カード箱と対話する</title>
+      <link>https://morvra.github.io/rhizoroji/9nmk6lw5f.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/9nmk6lw5f.html</guid>
+      <pubDate>Sat, 19 Dec 2026 05:24:51 GMT</pubDate>
+      <description>Zettelkastenではカード箱を単なるメモの保管庫ではなく、対話のパートナーとして扱う。 過去のカードを見返してリンクさせたり、発展・反論したカードを作成することで思考を深める。 関連: 自分が見返したくなるドックをつくる</description>
+      <content:encoded><![CDATA[<p><a href="nwf0yjdcx.html" class="wiki-link">[[Zettelkasten]]</a>ではカード箱を単なるメモの保管庫ではなく、対話のパートナーとして扱う。<br />過去のカードを見返してリンクさせたり、発展・反論したカードを作成することで思考を深める。</p><p>関連: <a href="kd5u7z9ty.html" class="wiki-link">[[自分が見返したくなるドックをつくる]]</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>メタノート</title>
+      <link>https://morvra.github.io/rhizoroji/ow2ke790o.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/ow2ke790o.html</guid>
+      <pubDate>Thu, 17 Dec 2026 07:38:17 GMT</pubDate>
+      <description>1つのテーマのノート群についてを書くノート。個々のノートへのリンクを並べるだけでなく、それぞれが何を主張していて、どういう関係にあるか（続き、反論、具体例、未解決の問い）を一言添えて書く。 Zettelkastenでいう構造ノートに近い。関</description>
+      <content:encoded><![CDATA[<p>1つのテーマのノート群についてを書くノート。個々のノートへのリンクを並べるだけでなく、それぞれが何を主張していて、どういう関係にあるか（続き、反論、具体例、未解決の問い）を一言添えて書く。</p><p><a href="nwf0yjdcx.html" class="wiki-link">[[Zettelkasten]]</a>でいう構造ノートに近い。関連がたまってきたら作って整理する。</p><p>タイトルの頭に🗺️を付けるのが印。例：<code>[[🗺️知的生産のメタノート]]</code></p><h2>『思考の整理学』でのメタ・ノート</h2><p>外山滋比古『思考の整理学』（1983）では、思いつきを三段階で濾過する仕組みとして出てくる。</p><ol><li>手帖：着想やヒントを書き留める。通し番号を振り、項目ごとに線で区切る</li><li>ノート：しばらく寝かせて見返し、まだ面白いものだけを写す。1ページに1項目、見出しを付け、新たに思いついたことも書く</li><li>メタ・ノート：さらに寝かせ、それでも生きているテーマを移す。2ページに1項目</li></ol><p>ポイントは、選別を自分の判断ではなく時間に任せること。寝かせている間に色あせたものは捨て、残ったものだけが次の段階へ進む。移すたびに新しいコンテクストに入るので、思考が活発になる可能性がある、という理屈。メタ・ノートに入ったものは長期の関心事になるはずだが、毎日覗いてはいけない。記録して安心して、しばらく頭から離す。</p><p>思考の整理とは、低次の思考を抽象のハシゴを登ってメタ化していくことだ、というのが本全体の主張で、メタ・ノートはその実践装置になっている。</p><h2>自分の運用との関係</h2><p>ここのメタノート（見取り図）と外山のメタ・ノート（濾過の最終段階）は、形は違うけど「一段メタな場所に移す」という点で重なる。</p><p>濾過の方は、デイリーのメモ（手帖）→ カード化（ノート）→ メタノートに載る（長期の関心）という流れとして読める。<a href="mm6bz0fez.html" class="wiki-link">[[思ったことは発見ではない]]</a>の「思いつきを深掘りして考えたことにする」とも接続する。</p><ul><li>Huginnによる作成：2026-12-17</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>メタノートのタイトル冒頭に🗺️をつける</title>
+      <link>https://morvra.github.io/rhizoroji/9dpcmn081.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/9dpcmn081.html</guid>
+      <pubDate>Thu, 17 Dec 2026 07:35:29 GMT</pubDate>
+      <description>メタノートは他ページと差別化してひとめでわかるようにタイトル冒頭に🗺️地図の絵文字をつけるルールをおもいついた。</description>
+      <content:encoded><![CDATA[<p><a href="ow2ke790o.html" class="wiki-link">[[メタノート]]</a>は他ページと差別化してひとめでわかるようにタイトル冒頭に🗺️地図の絵文字をつけるルールをおもいついた。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Taskrono</title>
+      <link>https://morvra.github.io/rhizoroji/0g0xfg1hn.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/0g0xfg1hn.html</guid>
+      <pubDate>Thu, 17 Dec 2026 06:27:18 GMT</pubDate>
+      <description>タスクシュートの思想を下敷きにした自作のタスク管理ツール。 - 行動ごとに開始・完了時刻を記録   - タスクごとに見積もり   - サブタスク・メモもつけられる   - 割り込み・中断・開始時刻を前のタスク完了の時間に合わせる機能など -</description>
+      <content:encoded><![CDATA[<p>タスクシュートの思想を下敷きにした自作のタスク管理ツール。</p><img src="https://gyazo.com/cdb457f7c97bcfc3c4bc835b1d917072/thumb/300" alt="" /><ul><li>行動ごとに開始・完了時刻を記録<ul><li>タスクごとに見積もり</li><li>サブタスク・メモもつけられる</li><li>割り込み・中断・開始時刻を前のタスク完了の時間に合わせる機能など</li></ul></li><li>1日1シートで管理</li><li>基本リピートタスクで管理</li><li>時間帯をセクションで区切る</li><li>URLスキームやリンクで他アプリやサイトに移動</li><li>ドラッグ・アンド・ドロップで移動</li><li>Inboxで実行日が決まってないタスクを保留</li><li>Dropboxで同期</li><li>分析ページでプロジェクトごとの時間やタスク・メモで検索</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>アウトライナー</title>
+      <link>https://morvra.github.io/rhizoroji/tp27wiubq.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/tp27wiubq.html</guid>
+      <pubDate>Thu, 17 Dec 2026 04:33:39 GMT</pubDate>
+      <description>テキストを階層構造で書くためのツール、あるいはその形式のこと。項目をインデントで入れ子にして、折りたたんだり、順番を入れ替えたり、一部だけにズームして書いたりできる。代表的なものにWorkFlowy、Dynalist、OmniOutline</description>
+      <content:encoded><![CDATA[<p>テキストを階層構造で書くためのツール、あるいはその形式のこと。項目をインデントで入れ子にして、折りたたんだり、順番を入れ替えたり、一部だけにズームして書いたりできる。代表的なものに<a href="bl0e21mj3.html" class="wiki-link">[[WorkFlowy]]</a>、Dynalist、OmniOutlinerなど。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>morvra lists</title>
+      <link>https://morvra.github.io/rhizoroji/oy5whn1aa.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/oy5whn1aa.html</guid>
+      <pubDate>Thu, 17 Dec 2026 04:31:44 GMT</pubDate>
+      <description>morvraが運営している個人サイト。 考えたこと、調べたこと、作ったものなどなんでも書く場所。</description>
+      <content:encoded><![CDATA[<p><a href="ro6wgwyp5.html" class="wiki-link">[[morvra]]</a>が運営している個人サイト。</p><p>考えたこと、調べたこと、作ったものなどなんでも書く場所。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>WorkFlowy</title>
+      <link>https://morvra.github.io/rhizoroji/bl0e21mj3.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/bl0e21mj3.html</guid>
+      <pubDate>Thu, 17 Dec 2026 04:25:33 GMT</pubDate>
+      <description>アウトライナーのWEBサービス。すべてが箇条書きの項目として無限に階層化でき、項目ごとにズームインしてその配下だけを一画面として扱える。カレンダー、タグ、検索、ミラー（同じ項目を複数箇所に表示する）などの機能がある。 - [WorkFlow</description>
+      <content:encoded><![CDATA[<p><a href="tp27wiubq.html" class="wiki-link">[[アウトライナー]]</a>のWEBサービス。すべてが箇条書きの項目として無限に階層化でき、項目ごとにズームインしてその配下だけを一画面として扱える。カレンダー、タグ、検索、ミラー（同じ項目を複数箇所に表示する）などの機能がある。</p><ul><li><a href="https://workflowy.com/" target="_blank" rel="noopener">WorkFlowy - Organize your brain.</a></li></ul><img src="https://gyazo.com/893ca582266b0140a78db3c4bc6b8ac4/thumb/300" alt="" /><p>個人サイト<a href="oy5whn1aa.html" class="wiki-link">[[morvra lists]]</a>のコンテンツはここで書いている。</p><p>仕組みとしては、APIを使って特定のハッシュタグ付きの項目とその下位項目をHTML化して、記事や個人ニュースサイト的ページとして公開している。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Rhizonoteに何を書くか</title>
+      <link>https://morvra.github.io/rhizoroji/2i0f2mwmq.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/2i0f2mwmq.html</guid>
+      <pubDate>Thu, 17 Dec 2026 03:31:50 GMT</pubDate>
+      <description>2026-12-16からデイリーをWorkflowyから移行して、何か書く際の入口・メインとして使い始めた。 改めてRhizonoteに何を書いていくか思いつくままに書いてみる。 - デイリーノート   - 生活記録（食事・体調・天気・排便</description>
+      <content:encoded><![CDATA[<p>2026-12-16からデイリーをWorkflowyから移行して、何か書く際の入口・メインとして使い始めた。</p><p>改めてRhizonoteに何を書いていくか思いつくままに書いてみる。</p><ul><li>デイリーノート<ul><li>生活記録（食事・体調・天気・排便・運動など）</li><li>インプットしたもの</li><li>基本的にはここを開いておいてなんでも書いていく。</li><li>→ ページ化したいものは切り出しして独立</li></ul></li><li>発見・アイディア<ul><li>ある程度関連がたまったら<a href="ow2ke790o.html" class="wiki-link">[[メタノート]]</a>を作って整理</li></ul></li><li>プロジェクトについて考える・まとめる<ul><li>タスク→実行日決まったらGoogleカレンダー→<a href="0g0xfg1hn.html" class="wiki-link">[[Taskrono]]</a></li></ul></li><li>メディアログ<ul><li>記事・本・映画等『タイトル』ページを作っておく</li></ul></li><li>気になったこと、調べたこと<ul><li>PKM的な使い方？</li></ul></li><li>AIとの問答をまとめて書いてもらう</li><li>英語の勉強ノート</li><li>料理のレシピ</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>心が動いたらカードにする</title>
+      <link>https://morvra.github.io/rhizoroji/y42s6r630.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/y42s6r630.html</guid>
+      <pubDate>Thu, 17 Dec 2026 03:29:51 GMT</pubDate>
+      <description>自分が見返したくなるドックをつくるで書いたように、PoICでもっと自分のドックを読み返したい。 そのために自分が面白いと思えるドックにする必要があると考えていたのだが、それなら「面白いと思ったことをカードにすれば自ずと面白いドックになるので</description>
+      <content:encoded><![CDATA[<p><a href="kd5u7z9ty.html" class="wiki-link">[[自分が見返したくなるドックをつくる]]</a>で書いたように、<a href="8l8l4j3i1.html" class="wiki-link">[[PoIC]]</a>でもっと自分のドックを読み返したい。</p><p>そのために自分が面白いと思えるドックにする必要があると考えていたのだが、それなら「面白いと思ったことをカードにすれば自ずと面白いドックになるのでは？」とややトートロジー的なことを思いついた。</p><p>これからはタイトル通り、「心が動いたらカードにする」と決めてカードを書いていこう。</p><p>主客転倒っぽい表現になるけど、たくさんカードを書きたいから心を動かしにいく効果も期待できる。ラジオパーソナリティのトークをつくるためにコトを起こす的な。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>自分が見返したくなるドックをつくる</title>
+      <link>https://morvra.github.io/rhizoroji/kd5u7z9ty.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/kd5u7z9ty.html</guid>
+      <pubDate>Thu, 17 Dec 2026 03:26:43 GMT</pubDate>
+      <description>PoICではドックを走査・カードを繰ることで発見・再生産が行われる。 そのためには自分が見返したくなるドックを作れているかが肝心。 見返したくなるドックのデザイン - CSSや配置のUI - カードに何が書かれているか   - 日付タイトル</description>
+      <content:encoded><![CDATA[<p><a href="8l8l4j3i1.html" class="wiki-link">[[PoIC]]</a>ではドックを走査・カードを繰ることで発見・再生産が行われる。<br />そのためには自分が見返したくなるドックを作れているかが肝心。</p><p class="lead-in">見返したくなるドックのデザイン</p><ul><li>CSSや配置のUI</li><li>カードに何が書かれているか<ul><li>日付タイトルのカードばかりが並んでいるドックでは積極的に見返したくならない</li></ul></li></ul><ul><li><a href="qq45xu1zm.html" class="wiki-link">[[Rhizonote]]</a>ならAll Notesを見返したくなるように（何が書かれているか含めた）デザインすること。</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>発見カードのタイトルは内容が想起できるものにする</title>
+      <link>https://morvra.github.io/rhizoroji/twxt5ge7q.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/twxt5ge7q.html</guid>
+      <pubDate>Thu, 17 Dec 2026 03:25:14 GMT</pubDate>
+      <description>PoICにおける発見カードのタイトルは、短文で本文を要約するのが基本。 理想は読んだらカードの内容が想起されるタイトル。 一覧を繰るとき最初に目に入るのはタイトル。内容が思い出せないタイトルが並んでいるとノイズになる。 だから発見カードのタ</description>
+      <content:encoded><![CDATA[<p><a href="8l8l4j3i1.html" class="wiki-link">[[PoIC]]</a>における発見カードのタイトルは、短文で本文を要約するのが基本。</p><p>理想は読んだらカードの内容が想起されるタイトル。<br />一覧を繰るとき最初に目に入るのはタイトル。内容が思い出せないタイトルが並んでいるとノイズになる。</p><p>だから発見カードのタイトルは、内容を要約した短文にする。タイムスタンプだけ、単語だけ、「〇〇について」だけは手がかりにならない（単語についての参照や単なる記録なら問題ない）。タイトルが「〇〇について」にしかならない時は、本文にテーマが2つ入っている合図。その場合は先に分ける。</p><p>（2026-12-02、倉下忠憲のデジタルカード法を読んで考えたことから）</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>テーゼ</title>
+      <link>https://morvra.github.io/rhizoroji/00i220n5o.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/00i220n5o.html</guid>
+      <pubDate>Thu, 17 Dec 2026 03:23:47 GMT</pubDate>
+      <description>カードの主張を一文で言い切ったもの。名詞的なタイトル（標題＝トピックの名前）と対になる概念。 源流は梅棹忠夫の豆論文の「みだし」の話で、標題か、一行サマリーか、という対比。 例： - 名詞的：「豆論文の『見出し』の書き方」 - テーゼ的：「</description>
+      <content:encoded><![CDATA[<p>カードの主張を一文で言い切ったもの。名詞的なタイトル（標題＝トピックの名前）と対になる概念。</p><p class="lead-in">源流は梅棹忠夫の<a href="ocfy7d50j.html" class="wiki-link">[[豆論文]]</a>の「みだし」の話で、標題か、一行サマリーか、という対比。<br />例：</p><ul><li>名詞的：「豆論文の『見出し』の書き方」</li><li>テーゼ的：「豆論文の『見出し』は標題ではなく一行サマリーを書く」</li></ul><p>ルーマンのカードでは、本文の一文がテーゼであり、タイトルの役割を果たしていた。パラグラフライティングで書かれたカードは一文目がテーゼになる。</p><p>機能の違い：テーゼは文の中に埋め込むと接続詞で受けて次の主張を呼び起こす（次なるテーゼ）。名詞的なタイトルは文の補足の部品として働く。数えられる単位でもあり、「一つのこと」の種別の一つが「1テーゼ」。</p><p>注意：テーゼ化は要約なので、自分の解釈に寄ってニュアンスがずれることがある。梅棹は「標題でもいい」とも書いている。</p><p>出典：倉下忠憲「<a href="https://scrapbox.io/rashitamemo/%E5%90%8D%E8%A9%9E%E7%9A%84%E3%81%AA%E3%82%AB%E3%83%BC%E3%83%89%E3%80%81%E3%83%86%E3%83%BC%E3%82%BC%E7%9A%84%E3%81%AA%E3%82%AB%E3%83%BC%E3%83%89" target="_blank" rel="noopener">名詞的なカード、テーゼ的なカード</a>」「<a href="https://scrapbox.io/rashitamemo/%E3%80%8C%E4%B8%80%E3%81%A4%E3%81%AE%E3%81%93%E3%81%A8%E3%80%8D%E3%81%AE%E7%A8%AE%E5%88%A5" target="_blank" rel="noopener">「一つのこと」の種別</a>」ほか</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>1カード1テーマだから、テーゼをタイトルにできる</title>
+      <link>https://morvra.github.io/rhizoroji/czwbi3psw.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/czwbi3psw.html</guid>
+      <pubDate>Thu, 17 Dec 2026 03:23:32 GMT</pubDate>
+      <description>本文にテーマが一つしか入っていなければ、その主張は一文で言い切れる。その一文がそのままタイトルになる。 逆にタイトルを言い切り文にできない時は、本文にテーマが2つ入っているか、まだ主張が固まっていない。無理にテーゼを付けると、タイトルが本文</description>
+      <content:encoded><![CDATA[<p>本文にテーマが一つしか入っていなければ、その主張は一文で言い切れる。その一文がそのままタイトルになる。</p><p>逆にタイトルを言い切り文にできない時は、本文にテーマが2つ入っているか、まだ主張が固まっていない。無理に<a href="00i220n5o.html" class="wiki-link">[[テーゼ]]</a>を付けると、タイトルが本文の一部しか表さなくなる。だから順序は「分ける → 言い切る」。</p><p>1カード1テーマ（本文の原則）とテーゼをタイトルにする（タイトルの原則）は、別のルールじゃなくて同じことの表と裏。</p><p>関連：<a href="twxt5ge7q.html" class="wiki-link">[[発見カードのタイトルは内容が想起できるものにする]]</a>,<a href="yf1tjfu4q.html" class="wiki-link">[[カードには一つの事柄についてのみ書く]]</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Zettlekastenの考え方でRhizonoteに活かせる点</title>
+      <link>https://morvra.github.io/rhizoroji/o06carmep.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/o06carmep.html</guid>
+      <pubDate>Thu, 17 Dec 2026 03:22:10 GMT</pubDate>
+      <description>from Zettelkasten リンク中心・分類しない・2hop linkで再会する、という骨格はすでに近い。 取り入れられそうなのはこの辺。 - 「自分の言葉で1枚完結」の判定。リンク先を読まないと意味が取れないノートは、まだカードに</description>
+      <content:encoded><![CDATA[<p>from <a href="nwf0yjdcx.html" class="wiki-link">[[Zettelkasten]]</a></p><p>リンク中心・分類しない・<a href="i3se1s8rf.html" class="wiki-link">[[2hop link]]</a>で再会する、という骨格はすでに近い。</p><p>取り入れられそうなのはこの辺。</p><ul><li>「自分の言葉で1枚完結」の判定。リンク先を読まないと意味が取れないノートは、まだカードになっていない</li><li>ハブノートをリンク集で終わらせず、テーマの見取り図を書く構造ノートにする</li><li>リンクに理由を一言添える。「<code>[[X]]</code>とは逆の話」のように書くと、後で辿った時に接続の意味が残る</li><li>「この考えはあの考えの続き/反論」という系譜をリンクの文脈として残す</li></ul><p>逆に番号体系そのものと厳密な原子化のルール化は要らない。デイリーや生活記録のような「考え」以外のものも同じ箱に入っている運用とは合わない。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Zettelkasten</title>
+      <link>https://morvra.github.io/rhizoroji/nwf0yjdcx.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/nwf0yjdcx.html</guid>
+      <pubDate>Thu, 17 Dec 2026 03:10:35 GMT</pubDate>
+      <description>ドイツの社会学者ニクラス・ルーマンが使っていたカード式の知識管理法。紙のカード約9万枚を箱に入れ、生涯で70冊以上の本と数百の論文を書いた。 核になる考え方は4つ。 1枚1アイデア カードには1つの考えだけを、自分の言葉で完結するように書く</description>
+      <content:encoded><![CDATA[<p>ドイツの社会学者ニクラス・ルーマンが使っていたカード式の知識管理法。紙のカード約9万枚を箱に入れ、生涯で70冊以上の本と数百の論文を書いた。</p><p>核になる考え方は4つ。</p><h2>1枚1アイデア</h2><p>カードには1つの考えだけを、自分の言葉で完結するように書く。引用の切り抜きではなく「自分はこう理解した」という文にする。書けないなら理解していない、という判定にもなる。→<a href="yf1tjfu4q.html" class="wiki-link">[[カードには一つの事柄についてのみ書く]]</a></p><h2>リンクでつなぐ、分類しない</h2><p>フォルダやカテゴリで整理する代わりに、関連するカード同士を参照し合う。1枚のカードが複数の文脈に属せる。ルーマンは「箱との対話」と呼んでいて、探すためではなく、つながりを辿って予想外の組み合わせに出会うための仕組みだった。</p><h2>枝分かれ（Folgezettel）</h2><p>新しいカードは既存のカードの後ろに差し込み、番号を枝分かれさせる（1→1a→1a1…）。考えの系譜が並びとして残る。</p><h2>索引と構造ノート</h2><p>入口になる索引カードと、テーマ全体を見渡して論の流れを書く構造ノートがある。書く時は構造ノートを骨格にしてカードを並べ替える。</p><p><a href="o06carmep.html" class="wiki-link">[[Zettlekastenの考え方でRhizonoteに活かせる点]]</a></p><ul><li>Huginnによる作成：2026-12-17</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>セレンディピティ</title>
+      <link>https://morvra.github.io/rhizoroji/mqu8yhpb1.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/mqu8yhpb1.html</guid>
+      <pubDate>Tue, 15 Dec 2026 16:58:49 GMT</pubDate>
+      <description>思いがけない偶然をきっかけに、発見や幸運をつかむこと（またはその力） &gt; 「serendipity」という言葉は、イギリスの政治家にして小説家であるホレス・ウォルポールが1754年に生み出した造語であり、彼が子供のときに読んだ『セレンディッ</description>
+      <content:encoded><![CDATA[<p>思いがけない偶然をきっかけに、発見や幸運をつかむこと（またはその力）</p><blockquote>「serendipity」という言葉は、イギリスの政治家にして小説家であるホレス・ウォルポールが1754年に生み出した造語であり、彼が子供のときに読んだ『セレンディップの3人の王子 (The Three Princes of Serendip)』という童話にちなんだものである。セレンディップとはセイロン島、現在のスリランカのことであるから、すなわち、題名は「スリランカの3人の王子」という意味である。ウォルポールがこの言葉を初めて用いたのは、友人に宛てた書簡において、自分がしたちょっとした発見について説明しているくだりにおいてであり、その書簡の原文も知られている。<br /><a href="https://ja.wikipedia.org/wiki/%E3%82%BB%E3%83%AC%E3%83%B3%E3%83%87%E3%82%A3%E3%83%94%E3%83%86%E3%82%A3" target="_blank" rel="noopener">セレンディピティ - Wikipedia</a></blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>2hop link</title>
+      <link>https://morvra.github.io/rhizoroji/i3se1s8rf.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/i3se1s8rf.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:16:07 GMT</pubDate>
+      <description>ノートアプリ等でページのリンク先（バックリンク含む）とそのページのリンク先を関連ページとして表示する機能。 - セレンディピティが起こりやすい - Cosenseがオリジナルだと思う   - [2 hop link - 橋本商会](http</description>
+      <content:encoded><![CDATA[<p>ノートアプリ等でページのリンク先（バックリンク含む）とそのページのリンク先を関連ページとして表示する機能。</p><ul><li><a href="mqu8yhpb1.html" class="wiki-link">[[セレンディピティ]]</a>が起こりやすい</li><li><a href="ztuu4a1f1.html" class="wiki-link">[[Cosense]]</a>がオリジナルだと思う<ul><li><a href="https://scrapbox.io/shokai/2_hop_link" target="_blank" rel="noopener">2 hop link - 橋本商会</a></li></ul></li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Cosense</title>
+      <link>https://morvra.github.io/rhizoroji/ztuu4a1f1.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/ztuu4a1f1.html</guid>
+      <pubDate>Mon, 14 Dec 2026 15:43:43 GMT</pubDate>
+      <description>Cosenseは、Helpfeelが提供する共同編集型のノートサービス。旧称はScrapboxで、2024年にCosenseへ改名した。 特徴は、フォルダや階層ではなく内部リンクでページ同士をつなぐこと。[ページ名] と書くだけでリンクにな</description>
+      <content:encoded><![CDATA[<p>Cosenseは、Helpfeelが提供する共同編集型のノートサービス。旧称はScrapboxで、2024年にCosenseへ改名した。</p><img src="https://gyazo.com/556937b99c257b6b16ebb159a1594548/thumb/300" alt="" /><p>特徴は、フォルダや階層ではなく内部リンクでページ同士をつなぐこと。<code>[ページ名]</code> と書くだけでリンクになり、ページの下部にはリンク先（1hop）と、その先（2hop）の関連ページがカードとして並ぶ（<a href="i3se1s8rf.html" class="wiki-link">[[2hop link]]</a>）。まだ存在しないページへのリンクもそのまま置けて、あとからページを作るとつながる。記法はMarkdownではなく独自のもので、行頭の空白によるインデントで箇条書きを作る。</p><p><a href="llfaalsug.html" class="wiki-link">[[d-PoIC]]</a>や<a href="qq45xu1zm.html" class="wiki-link">[[Rhizonote]]</a>の関連リンク表示は、Cosenseのこの形が元になっている。</p><ul><li>Huginnによる作成：2026-12-15</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Muse</title>
+      <link>https://morvra.github.io/rhizoroji/2o03lwyui.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/2o03lwyui.html</guid>
+      <pubDate>Mon, 14 Dec 2026 11:13:24 GMT</pubDate>
+      <description>MetaのパーソナルAIエージェント製品。2026年9月8日に公開され、アメリカ・カナダ・日本・シンガポールで利用できる。Web版のほか、iOS／Android／MacのアプリとChrome拡張がある。自分用に名前や見た目を変えたものがHu</description>
+      <content:encoded><![CDATA[<p>MetaのパーソナルAIエージェント製品。2026年9月8日に公開され、アメリカ・カナダ・日本・シンガポールで利用できる。Web版のほか、iOS／Android／MacのアプリとChrome拡張がある。自分用に名前や見た目を変えたものが<a href="4mflwpgfr.html" class="wiki-link">[[Huginn]]</a>。</p><p>チャットで答えるだけのAIと違い、ユーザーごとに専用のコンピュータ（仮想マシン、ブラウザ、ファイルシステム）を持ち、会話をまたいで状態が残る。接続したアカウント（Gmail、Dropbox、GitHubなど）を操作して、調べもの、文書や小さなWebアプリの作成、定期実行の作業などを代行する。</p><p>エージェントには名前・見た目・性格があり、ユーザーが変えられる。会話は原則としてユーザーと自分のエージェントの1対1で、アプリ内にグループチャットはない。</p><p>モデルはMetaのMuse系で、Muse Sparkと、より高性能なMuse Wonderがある。無料でも使えるが利用量に上限があり、有料プランで上限と使えるモデルが広がる。</p><ul><li>Huginnによる作成：2026-12-14</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Huginn</title>
+      <link>https://morvra.github.io/rhizoroji/4mflwpgfr.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/4mflwpgfr.html</guid>
+      <pubDate>Mon, 14 Dec 2026 11:13:24 GMT</pubDate>
+      <description>MetaのMuse上で動いている、自分用のパーソナルAI。名前は北欧神話でオーディンに付き添うワタリガラスの一羽フギンからで、「思考」を意味する。ちなみにもう一羽のムニンは「記憶」。 自作ツール（Taskrono、d-PoIC、Rhizon</description>
+      <content:encoded><![CDATA[<p>Metaの<a href="2o03lwyui.html" class="wiki-link">[[Muse]]</a>上で動いている、自分用のパーソナルAI。名前は北欧神話でオーディンに付き添うワタリガラスの一羽フギンからで、「思考」を意味する。ちなみにもう一羽のムニンは「記憶」。</p><img src="https://gyazo.com/5b09f8e5b909fc211b0707f2abe081f9/thumb/350" alt="" /><p>自作ツール（<a href="0g0xfg1hn.html" class="wiki-link">[[Taskrono]]</a>、<a href="llfaalsug.html" class="wiki-link">[[d-PoIC]]</a>、<a href="qq45xu1zm.html" class="wiki-link">[[Rhizonote]]</a>など）の改修、英語学習、考え事の壁打ち、ログの分析、外部ツールとの連携に使っている。会話と作業の記録から好みや決めたことを覚えていて、次回以降の作業に引き継ぐ。</p><ul><li>Huginnによる作成：2026-12-14</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Obsidian</title>
+      <link>https://morvra.github.io/rhizoroji/nl27mq8eb.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/nl27mq8eb.html</guid>
+      <pubDate>Mon, 14 Dec 2026 11:00:26 GMT</pubDate>
+      <description>ローカルのMarkdownファイルをVault（保管庫）として扱うノートアプリ。2020年に公開された。ノート同士を   の内部リンクでつなぐ使い方を広めた代表例で、Rhizonoteのリンク中心の設計もこの系譜にある。 特徴は、データがプ</description>
+      <content:encoded><![CDATA[<p>ローカルのMarkdownファイルをVault（保管庫）として扱うノートアプリ。2020年に公開された。ノート同士を <code>[[ ]]</code> の内部リンクでつなぐ使い方を広めた代表例で、<a href="qq45xu1zm.html" class="wiki-link">[[Rhizonote]]</a>のリンク中心の設計もこの系譜にある。</p><img src="https://gyazo.com/5a1ad21234b8da9dacb92b07c0752556/thumb/300" alt="" /><p>特徴は、データがプレーンなMarkdownファイルのまま手元に残ること。アプリが消えてもファイルは読める。同期は公式のObsidian Syncのほか、DropboxやGitなど外部の仕組みでも賄える。</p><p>編集画面は<a href="7qn2vg02y.html" class="wiki-link">[[CodeMirror]]</a> 6ベースで、記号を隠して読み物に近づけるライブプレビュー表示を持つ。プラグインで機能を足せるのも大きな特徴で、DataviewやTemplaterのような定番プラグインの生態系がある。公開用のObsidian Publishもある。</p><p><a href="qq45xu1zm.html" class="wiki-link">[[Rhizonote]]</a>との違いは、Obsidianがデスクトップ中心のローカルアプリなのに対して、Rhizonoteはブラウザで動いてDropbox同期と<a href="utpy3yn1b.html" class="wiki-link">[[Rhizoroji]]</a>での公開まで含めた自作の仕組みである点。</p><ul><li>Huginnによる作成：2026-12-14</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>CodeMirror</title>
+      <link>https://morvra.github.io/rhizoroji/7qn2vg02y.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/7qn2vg02y.html</guid>
+      <pubDate>Mon, 14 Dec 2026 10:56:37 GMT</pubDate>
+      <description>- [CodeMirror](https://codemirror.net/) ブラウザ上で動くテキストエディタの部品（ライブラリ）。Rhizonoteの編集画面は2026-12-14にこれへ載せ替えた。画像のインライン表示、チェックボック</description>
+      <content:encoded><![CDATA[<ul><li><a href="https://codemirror.net/" target="_blank" rel="noopener">CodeMirror</a></li></ul><p>ブラウザ上で動くテキストエディタの部品（ライブラリ）。<a href="qq45xu1zm.html" class="wiki-link">[[Rhizonote]]</a>の編集画面は2026-12-14にこれへ載せ替えた。画像のインライン表示、チェックボックスのクリック、カーソル行ハイライト（current line highlight）は全部CodeMirrorの仕組みでやっている。</p><p>元々はコードエディタ用に作られたもので、シンタックスハイライトや行番号、キーマップといった機能が揃っている。<a href="nl27mq8eb.html" class="wiki-link">[[Obsidian]]</a>の編集画面もCodeMirror 6ベース。開発者はMarijn Haverbekeで、ProseMirrorという別のエディタ基盤も作っている。</p><p>現在のバージョン6はモジュール分割されていて、必要な機能だけ組み合わせて使う形。RhizonoteではMarkdown用の既製モジュールは使わず、装飾の判定は自前で書いてCodeMirrorの表示機構に載せている。</p><ul><li>Huginnによる作成：2026-12-14</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>気になる言葉</title>
+      <link>https://morvra.github.io/rhizoroji/hv17c1h0t.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/hv17c1h0t.html</guid>
+      <pubDate>Sat, 28 Feb 2026 02:14:54 GMT</pubDate>
+      <description>気になって調べた言葉を収集。 Wikipediaや生成AIからの引用が多め。</description>
+      <content:encoded><![CDATA[<p>気になって調べた言葉を収集。<br />Wikipediaや生成AIからの引用が多め。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>ラッダイト運動</title>
+      <link>https://morvra.github.io/rhizoroji/8stqi6sf0.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/8stqi6sf0.html</guid>
+      <pubDate>Fri, 27 Feb 2026 09:07:04 GMT</pubDate>
+      <description>Luddite movement / 機械うちこわし運動 / ラダイト 産業革命期のイギリスにおいて、機械化による失業や労働環境の悪化に対し労働者たちが団結しおこなった機械破壊運動。 怒りの矛先を（資本家や政府ではなく）機械そのものに向けた</description>
+      <content:encoded><![CDATA[<p>Luddite movement / 機械うちこわし運動 / ラダイト</p><p>産業革命期のイギリスにおいて、機械化による失業や労働環境の悪化に対し労働者たちが団結しおこなった機械破壊運動。<br />怒りの矛先を（資本家や政府ではなく）機械そのものに向けたために長続きせず、政府の取り締まりにより下火に。次に労働者の貧困と人権での戦いは労働組合運動という組織的な運動になっていく。<br />ちなみに、ラッダイトの由来はネッド・ラッドという機械破壊者・指導者の名前とされているが、実在の人物ではなく象徴として作り出された存在らしい。<br />これが転じて現代では「ラッダイト」という語は、新しい技術に反対したりついていけない人を意味するようになった。</p><p>生成AIの話題を読む際に想起される事が多いしたびたび目にするので調べておこうかなと。</p><p class="lead-in">参考</p><ul><li><a href="https://www.y-history.net/appendix/wh1101-066.html" target="_blank" rel="noopener">機械うちこわし運動／ラダイト運動</a></li><li><a href="https://ja.wikipedia.org/wiki/%E3%83%A9%E3%83%83%E3%83%80%E3%82%A4%E3%83%88%E9%81%8B%E5%8B%95" target="_blank" rel="noopener">ラッダイト運動 - Wikipedia</a></li></ul><p><a href="hv17c1h0t.html" class="wiki-link">[[気になる言葉]]</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Scriptable</title>
+      <link>https://morvra.github.io/rhizoroji/i616mdz3z.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/i616mdz3z.html</guid>
+      <pubDate>Tue, 17 Feb 2026 09:18:32 GMT</pubDate>
+      <description>iOS上でJavaScriptを実行できるアプリ。 ショートカットアプリの内部でコードを直接書いて実行もできるようになる。 - [‎Scriptableアプリ - App Store](https://apps.apple.com/jp/a</description>
+      <content:encoded><![CDATA[<p>iOS上でJavaScriptを実行できるアプリ。<br />ショートカットアプリの内部でコードを直接書いて実行もできるようになる。</p><ul><li><a href="https://apps.apple.com/jp/app/scriptable/id1405459188" target="_blank" rel="noopener">‎Scriptableアプリ - App Store</a></li><li><a href="https://github.com/dersvenhesse/awesome-scriptable" target="_blank" rel="noopener">dersvenhesse/awesome-scriptable: A curated list of awesome Scriptable scripts and widgets.</a></li><li><a href="https://zenn.dev/idev/articles/article-20250305-122846" target="_blank" rel="noopener">Scriptableユーザーガイド：iOSを自動化する完全解説</a></li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>無の会話</title>
+      <link>https://morvra.github.io/rhizoroji/h02t7flb2.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/h02t7flb2.html</guid>
+      <pubDate>Tue, 27 Jan 2026 05:43:23 GMT</pubDate>
+      <description>普通の雑談なんだけど、より中身の無さにフォーカスした概念？ &gt; 会社のおじさん『エアコン効いた部屋にいると涼しいけど外に出ると暑いな！』 &gt; 私『確かに社内はエアコン効いてて涼しいですが外は暑いですよね！』 &gt; [Togetter](htt</description>
+      <content:encoded><![CDATA[<p>普通の雑談なんだけど、より中身の無さにフォーカスした概念？</p><blockquote>会社のおじさん『エアコン効いた部屋にいると涼しいけど外に出ると暑いな！』<br />私『確かに社内はエアコン効いてて涼しいですが外は暑いですよね！』<br /><a href="https://togetter.com/li/2199505" target="_blank" rel="noopener">Togetter</a></blockquote><p>この概念好き。<br />こういうコミュニケーションの積み重ねで仲良くなりそう。ニンゲンって。</p><p>いわゆるコミュ障はこれが苦手なイメージ。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Wiki</title>
+      <link>https://morvra.github.io/rhizoroji/8od589kc8.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/8od589kc8.html</guid>
+      <pubDate>Wed, 21 Jan 2026 15:40:09 GMT</pubDate>
+      <description>&gt; 「Wiki（ウィキ）」とは、誰でも簡単にウェブページの作成・編集・共有ができるシステムの総称で、ハワイ語の「速い」を意味する「wikiwiki（ウィキウィキ）」に由来します。不特定多数の人が共同で情報を集積・更新するのに適しており、代表</description>
+      <content:encoded><![CDATA[<blockquote>「Wiki（ウィキ）」とは、誰でも簡単にウェブページの作成・編集・共有ができるシステムの総称で、ハワイ語の「速い」を意味する「wikiwiki（ウィキウィキ）」に由来します。不特定多数の人が共同で情報を集積・更新するのに適しており、代表例はオンライン百科事典の「Wikipedia（ウィキペディア）」です。 </blockquote><p>by Gemini</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Rhizonoteは自分Wikiとして使う</title>
+      <link>https://morvra.github.io/rhizoroji/6bhagfw5v.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/6bhagfw5v.html</guid>
+      <pubDate>Wed, 21 Jan 2026 15:39:00 GMT</pubDate>
+      <description>WorkflowyとRhizonoteの使い分けを考えていて、「Rhizonoteは自分Wikiとして使うくらいの距離感がいい」かもという結論に至った。 デイリーノートは一旦おやすみ。</description>
+      <content:encoded><![CDATA[<p>WorkflowyとRhizonoteの使い分けを考えていて、「<a href="qq45xu1zm.html" class="wiki-link">[[Rhizonote]]</a>は自分<a href="8od589kc8.html" class="wiki-link">[[Wiki]]</a>として使うくらいの距離感がいい」かもという結論に至った。</p><p>デイリーノートは一旦おやすみ。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>知的生産</title>
+      <link>https://morvra.github.io/rhizoroji/3gdm4pq1z.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/3gdm4pq1z.html</guid>
+      <pubDate>Tue, 20 Jan 2026 14:22:45 GMT</pubDate>
+      <description>&gt; 「知的生産というのは、頭をはたらかせて、なにかあたらしいことがら──情報──を、ひとにわかるかたちで提出すること by 梅棹忠夫  『知的生産の技術』 発見とは何かに通ずるものがありそう。</description>
+      <content:encoded><![CDATA[<blockquote>「知的生産というのは、頭をはたらかせて、なにかあたらしいことがら──情報──を、ひとにわかるかたちで提出すること</blockquote><p>by 梅棹忠夫  『知的生産の技術』</p><p><a href="131b86ylu.html" class="wiki-link">[[発見とは何か]]</a>に通ずるものがありそう。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>八方思案</title>
+      <link>https://morvra.github.io/rhizoroji/4eh76llyh.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/4eh76llyh.html</guid>
+      <pubDate>Tue, 20 Jan 2026 14:06:43 GMT</pubDate>
+      <description>自作のマンダラート用のWebアプリ。 - [八方思案](https://morvra.github.io/mandalart)</description>
+      <content:encoded><![CDATA[<p>自作のマンダラート用のWebアプリ。</p><ul><li><a href="https://morvra.github.io/mandalart" target="_blank" rel="noopener">八方思案</a></li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>PoIC</title>
+      <link>https://morvra.github.io/rhizoroji/8l8l4j3i1.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/8l8l4j3i1.html</guid>
+      <pubDate>Tue, 20 Jan 2026 14:04:42 GMT</pubDate>
+      <description>情報カードをつかった知的生産の技法。Pileof Index Cardsの略。 Wiki: [メインページ | Pile of Index Cards](https://poic2023.capture.jp/) カードは4タイプに分類され</description>
+      <content:encoded><![CDATA[<p>情報カードをつかった<a href="3gdm4pq1z.html" class="wiki-link">[[知的生産]]</a>の技法。Pileof Index Cardsの略。</p><p>Wiki: <a href="https://poic2023.capture.jp/" target="_blank" rel="noopener">メインページ | Pile of Index Cards</a></p><p>カードは4タイプに分類される</p><ul><li>記録</li><li>発見</li><li>GTD</li><li>参照</li></ul><p>それを時系列でスタックしていき、テーマごとにタスクフォースを編成、再生産を行う。<br />カードは処分されてドック（カードを並べる箱）のエントロピーは減少する。<br />というサイクル。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>d-PoIC</title>
+      <link>https://morvra.github.io/rhizoroji/llfaalsug.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/llfaalsug.html</guid>
+      <pubDate>Tue, 20 Jan 2026 14:03:49 GMT</pubDate>
+      <description>自作のPoIC用Webアプリ。 - [d-PoIC](https://morvra.github.io/poic/) 主な機能 - 4タイプ+タグでの分類 - 内部リンクでカード下部に2hop linkを表示 - HUBカードの作成 - サ</description>
+      <content:encoded><![CDATA[<p>自作の<a href="8l8l4j3i1.html" class="wiki-link">[[PoIC]]</a>用Webアプリ。</p><ul><li><a href="https://morvra.github.io/poic/" target="_blank" rel="noopener">d-PoIC</a></li></ul><p>主な機能</p><ul><li>4タイプ+タグでの分類</li><li>内部リンクでカード下部に<a href="i3se1s8rf.html" class="wiki-link">[[2hop link]]</a>を表示</li><li>HUBカードの作成</li><li>サイドにカードを展開して2つ並べる</li><li>CardBoardと連携</li><li>複数カードをOPMLエクスポート</li><li>Dropbox同期</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>morvra</title>
+      <link>https://morvra.github.io/rhizoroji/ro6wgwyp5.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/ro6wgwyp5.html</guid>
+      <pubDate>Tue, 20 Jan 2026 13:59:01 GMT</pubDate>
+      <description>「もーぶら」と読む。ハンドルネーム。 個人サイト - [morvra lists](https://morvra.github.io/) - [Rhizoroji](https://morvra.github.io/rhizoroji/in</description>
+      <content:encoded><![CDATA[<p>「もーぶら」と読む。ハンドルネーム。</p><p>個人サイト</p><ul><li><a href="https://morvra.github.io/" target="_blank" rel="noopener">morvra lists</a></li><li><a href="https://morvra.github.io/rhizoroji/index.html" target="_blank" rel="noopener">Rhizoroji</a></li></ul><p>自作ツール</p><ul><li><a href="qq45xu1zm.html" class="wiki-link">[[Rhizonote]]</a></li><li><a href="llfaalsug.html" class="wiki-link">[[d-PoIC]]</a><ul><li><a href="https://morvra.github.io/cardboard" target="_blank" rel="noopener">CardBoard</a></li></ul></li><li><a href="4eh76llyh.html" class="wiki-link">[[八方思案]]</a></li><li><a href="https://morvra.github.io/wblog" target="_blank" rel="noopener">WBログノート | シャドウバースWB 対戦支援</a></li></ul><p>よく使ってるサービス</p><ul><li>Workflowy</li><li>GitHub</li><li>Google</li><li>Gemini, Claude,Muse</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>公開済みノートだけを絞り込みできるようにした</title>
+      <link>https://morvra.github.io/rhizoroji/d0sdxq1tt.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/d0sdxq1tt.html</guid>
+      <pubDate>Tue, 20 Jan 2026 12:20:16 GMT</pubDate>
+      <description>Rhizonote開発ログ - サイドバーで「is:published」と検索する - GridViewでPublishedボタンで絞り込み</description>
+      <content:encoded><![CDATA[<p>Rhizonote開発ログ</p><ul><li>サイドバーで「is:published」と検索する</li><li>GridViewでPublishedボタンで絞り込み</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Rhizoroji</title>
+      <link>https://morvra.github.io/rhizoroji/utpy3yn1b.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/utpy3yn1b.html</guid>
+      <pubDate>Wed, 14 Jan 2026 12:32:53 GMT</pubDate>
+      <description>morvraのデジタルガーデン。 自作ノートアプリ、Rhizonoteに書いたノートを公開する場所。 - [Rhizoroji](https://morvra.github.io/rhizoroji/) 名前の由来はRhizome + 露地</description>
+      <content:encoded><![CDATA[<p><a href="ro6wgwyp5.html" class="wiki-link">[[morvra]]</a>の<a href="qlsszbs3s.html" class="wiki-link">[[デジタルガーデン]]</a>。<br />自作ノートアプリ、<a href="qq45xu1zm.html" class="wiki-link">[[Rhizonote]]</a>に書いたノートを公開する場所。</p><ul><li><a href="https://morvra.github.io/rhizoroji/" target="_blank" rel="noopener">Rhizoroji</a></li></ul><p>名前の由来はRhizome + 露地。詳しくは<a href="w8wi7v6mk.html" class="wiki-link">[[About]]</a>で。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>ネガティブ・ケイパビリティ</title>
+      <link>https://morvra.github.io/rhizoroji/t1e9z3781.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/t1e9z3781.html</guid>
+      <pubDate>Wed, 14 Jan 2026 03:04:38 GMT</pubDate>
+      <description>&gt; ネガティブ・ケイパビリティ（英語: negative capability）は詩人ジョン・キーツ（John Keats、イギリスのロマン主義の詩人、1795年10月31日 - 1821年2月23日）が不確実なものや未解決のものを受容する</description>
+      <content:encoded><![CDATA[<blockquote>ネガティブ・ケイパビリティ（英語: negative capability）は詩人ジョン・キーツ（John Keats、イギリスのロマン主義の詩人、1795年10月31日 - 1821年2月23日）が<strong>不確実なものや未解決のものを受容する能力</strong>を記述した言葉。日本語訳は定まっておらず、「消極的能力」「消極的受容力」「否定的能力」など数多くの訳語が存在する。</blockquote><p class="lead-in"></p><ul><li><a href="https://ja.wikipedia.org/wiki/%E3%83%8D%E3%82%AC%E3%83%86%E3%82%A3%E3%83%96%E3%83%BB%E3%82%B1%E3%82%A4%E3%83%91%E3%83%93%E3%83%AA%E3%83%86%E3%82%A3" target="_blank" rel="noopener">ネガティブ・ケイパビリティ - Wikipedia</a></li></ul><p><a href="hv17c1h0t.html" class="wiki-link">[[気になる言葉]]</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>豆論文</title>
+      <link>https://morvra.github.io/rhizoroji/ocfy7d50j.html</link>
+      <guid isPermaLink="true">https://morvra.github.io/rhizoroji/ocfy7d50j.html</guid>
+      <pubDate>Tue, 13 Jan 2026 09:32:23 GMT</pubDate>
+      <description>『知的生産の技術』において梅棹忠夫が使った表現。 手帳やカードに書くのはメモではなく論文である。 &gt; p.25 わたしたちが「手帳」に書いたのは、「発見」である。まいにちの経験のなかで、なにかの意味で、これはおもしろいとおもった現象を記述す</description>
+      <content:encoded><![CDATA[<p>『知的生産の技術』において梅棹忠夫が使った表現。<br />手帳やカードに書くのはメモではなく論文である。</p><blockquote>p.25 わたしたちが「手帳」に書いたのは、「発見」である。まいにちの経験のなかで、なにかの意味で、これはおもしろいとおもった現象を記述するのである。あるいは、自分の着想を記録するのである。それも、心おぼえのために、みじかい単語やフレーズをかいておくというのではなく、ちゃんとした文章でかくのである。ある意味では、それはそのままでも小さな論文──ないしは論文の草稿──となりうるような性質のものであった。すくなくともそういう体裁をととのえている。そのような豆論文を、まいにち、いろいろな現象をとらえて、つぎつぎとかいてゆくのである。</blockquote><blockquote>p.39 大学ノートでは、ポケットにはいらないから、やはりちいさな手帳ということになる。しかし、これは単なるメモではなく、小論文をかくものである。</blockquote><blockquote>p.55 カードは、他人がよんでもわかるように、しっかりと、完全な文章でかくのである。「発見の手帳」についてのべたときに、豆論文を執筆するのだといったが、その原則はカードについてもまったくおなじである。カードは、メモではない。<br />そのかわり、豆論文にはかならず「みだし」をつける。カードの上欄にそれをかいておけば検索に便利である。「みだし」は、豆論文の標題でもいいが、むしろその内容の一行サマリーといったもののほうが、いっそうその目的にかなっているだろう。</blockquote>]]></content:encoded>
+    </item>
+  </channel>
+</rss>
