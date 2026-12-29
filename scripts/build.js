@@ -51,6 +51,33 @@ const xPostUrlFromLine = (line) => {
   const t = line.trim();
   return /^https?:\/\/(?:www\.)?(?:x\.com|twitter\.com)\/[^/]+\/status\/\d+/.test(t) ? t : null;
 };
+// A line of only 2+ images (linked images included) renders as a
+// horizontal row (.img-row): equal height, no cropping, wraps when it
+// doesn't fit. Fenced code is already extracted to placeholders before
+// this runs, so rows inside fences never convert.
+const IMAGE_ROW_ITEM = /\[!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)\]\(([^)\s]+)\)|!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
+const imageRowHtml = (line) => {
+  const items = [];
+  let covered = '';
+  let lastEnd = 0;
+  IMAGE_ROW_ITEM.lastIndex = 0;
+  let match;
+  while ((match = IMAGE_ROW_ITEM.exec(line)) !== null) {
+    covered += line.slice(lastEnd, match.index);
+    lastEnd = match.index + match[0].length;
+    if (match[3] !== undefined) items.push({ alt: match[1], src: match[2], href: match[3] });
+    else items.push({ alt: match[4], src: match[5] });
+  }
+  covered += line.slice(lastEnd);
+  if (items.length < 2 || covered.trim() !== '') return null;
+  const imgs = items.map((item) => {
+    const img = `<img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt)}" loading="lazy">`;
+    return item.href
+      ? `<a href="${escapeHtml(item.href)}" target="_blank" rel="noopener">${img}</a>`
+      : img;
+  }).join('');
+  return `<div class="img-row">${imgs}</div>`;
+};
 // X oEmbed HTML prefetched at build time (static embed, no widgets.js).
 const xEmbeds = new Map();
 async function prefetchXEmbeds(notes) {
@@ -102,6 +129,8 @@ function renderMarkdownToHTML(content, allNotes) {
     if (yt) return `<div class="yt-embed" style="position:relative;aspect-ratio:16/9;max-width:100%;margin:8px 0"><iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="YouTube" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px"></iframe></div>`;
     const x = xPostUrlFromLine(line);
     if (x && xEmbeds.has(x)) return xEmbeds.get(x);
+    const imgRow = imageRowHtml(line);
+    if (imgRow) return imgRow;
     return line;
   }).join('\n');
 
@@ -1625,6 +1654,22 @@ notes.forEach(note => {
       height: auto;
       border-radius: 4px;
       margin: 0.5rem 0;
+    }
+    .img-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      line-height: 0;
+      margin: 0.5rem 0;
+    }
+    .img-row img {
+      height: 240px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--border-primary);
+      margin: 0;
     }
     table {
       border-collapse: collapse;
